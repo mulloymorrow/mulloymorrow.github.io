@@ -1,6 +1,6 @@
 ---
 interface Props {
-  kind: 'agents' | 'safety' | 'hitl' | 'spotify' | 'ltv';
+  kind: 'agents' | 'safety' | 'hitl' | 'spotify' | 'ltv' | 'llm';
 }
 
 const { kind } = Astro.props;
@@ -181,6 +181,57 @@ const { kind } = Astro.props;
       <!-- north-star annotation -->
       <path d="M40 70 H400" class="star-line" />
       <text x="392" y="64" text-anchor="end" class="star-label">User-LTV</text>
+    </svg>
+  )}
+
+  {kind === 'llm' && (
+    <svg viewBox="0 0 440 200" role="img" aria-labelledby="vis-llm-title vis-llm-caption">
+      <title id="vis-llm-title">LLMs and ML in three places: the customer product, product development and operations, on shared evals, guardrails and cost controls</title>
+      <rect x="0" y="0" width="440" height="200" rx="12" fill="var(--color-bg-elevated)" />
+      <text x="16" y="22" class="label-kicker">One platform, three fronts</text>
+      <text x="16" y="52" class="label-kicker">Product</text>
+      <g class="chip" transform="translate(16,62)">
+        <rect width="128" height="28" rx="8" />
+        <text x="64" y="18" text-anchor="middle">Assistant</text>
+      </g>
+      <g class="chip" transform="translate(16,96)">
+        <rect width="128" height="28" rx="8" />
+        <text x="64" y="18" text-anchor="middle">Search</text>
+      </g>
+      <g class="chip" transform="translate(16,130)">
+        <rect width="128" height="28" rx="8" />
+        <text x="64" y="18" text-anchor="middle">Personalization</text>
+      </g>
+      <text x="156" y="52" class="label-kicker">Building</text>
+      <g class="chip" transform="translate(156,62)">
+        <rect width="128" height="28" rx="8" />
+        <text x="64" y="18" text-anchor="middle">Coding agents</text>
+      </g>
+      <g class="chip" transform="translate(156,96)">
+        <rect width="128" height="28" rx="8" />
+        <text x="64" y="18" text-anchor="middle">Evals</text>
+      </g>
+      <g class="chip" transform="translate(156,130)">
+        <rect width="128" height="28" rx="8" />
+        <text x="64" y="18" text-anchor="middle">Code review</text>
+      </g>
+      <text x="296" y="52" class="label-kicker">Operations</text>
+      <g class="chip" transform="translate(296,62)">
+        <rect width="128" height="28" rx="8" />
+        <text x="64" y="18" text-anchor="middle">Triage</text>
+      </g>
+      <g class="chip" transform="translate(296,96)">
+        <rect width="128" height="28" rx="8" />
+        <text x="64" y="18" text-anchor="middle">Support</text>
+      </g>
+      <g class="chip" transform="translate(296,130)">
+        <rect width="128" height="28" rx="8" />
+        <text x="64" y="18" text-anchor="middle">Review queues</text>
+      </g>
+      <g class="chip" transform="translate(16,166)">
+        <rect width="408" height="24" rx="8" />
+        <text x="204" y="16" text-anchor="middle">Shared evals · guardrails · cost controls</text>
+      </g>
     </svg>
   )}
 

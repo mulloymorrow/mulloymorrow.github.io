@@ -21,6 +21,14 @@ const offerings = [
     proof: 'At Trellis Health I built a multi-agent development system in which persona agents with distinct contexts move work through shared engineering, legal, and visual QA registries, from design to production.',
   },
   {
+    title: 'Scaling LLMs and ML across your product, your builds and your operations',
+    format: 'Talk, workshop or advisory',
+    visual: 'llm',
+    problem: 'Teams can demo LLM features quickly, but scaling them is harder: quality, cost and latency in front of customers, getting engineers and agents to use LLMs well in day-to-day product development, and running operations like triage, support and review on ML or LLMs without losing control.',
+    help: 'I help you take LLM and ML features from prototype to production for customers, roll out LLMs and agents internally so product development gets faster, and design operations where traditional ML and LLMs do the routine work while people own the exceptions.',
+    proof: 'At Trellis Health I am building a customer-facing agentic health assistant and an internal multi-agent development system. At a legal-tech joint venture, production agentic systems ran document review for veterans’ claims.',
+  },
+  {
     title: 'Managing risk when you put generative AI in front of customers',
     format: 'Talk or webinar',
     visual: 'safety',
@@ -37,9 +45,17 @@ const offerings = [
     proof: 'At a legal-tech joint venture, production agentic systems analyzed legal, environmental, and medical documents for veterans\' claims and accelerated $24M in settlements in 6 months, in a HIPAA- and HITECH-compliant environment.',
   },
   {
+    title: 'Recommendation systems and traditional ML that hold up in production',
+    format: 'Advisory or workshop',
+    visual: 'spotify',
+    problem: 'Ranking, recommendations, search, forecasting and classification still drive most of the value in consumer products, yet many teams struggle to turn a promising model into a reliable system that moves the metrics that matter.',
+    help: 'I help teams design the data, features, models, experimentation and serving behind recommendation and other classic ML systems, and decide where a simpler model beats a bigger one.',
+    proof: 'I led large-scale recommendation systems at Spotify, was the first ML hire and later Head of ML at OfferUp, and was a founding ML engineer at Compass.',
+  },
+  {
     title: 'Knowing whether AI and personalization are actually moving the business',
     format: 'Talk or workshop',
-    visual: 'spotify',
+    visual: 'ltv',
     problem: 'Teams ship models and personalization features, then struggle to prove they changed customer behavior or the P&L. Vanity metrics make it hard to decide what to double down on — and what to stop.',
     help: 'I work with leaders on causal metrics and experimentation so AI and personalization investments can be judged by long-term business impact, not just short-term engagement.',
     proof: 'At Spotify I created the User-LTV metric, adopted company-wide as the north star for long-term causal impact (Investor Day 2022). The Home personalization work drove a $10M/month lift in user margins, a 26% boost in discovery, and a $4M/year cost cut.',
@@ -59,9 +75,27 @@ const offerings = [
       <p class="consulting__label">Consulting</p>
       <h1 class="consulting__title">Talks, webinars, and paid advisory</h1>
       <p class="consulting__lede">
-        I work with founders, executives, and product and engineering leaders on the problems AI creates for the business: shipping faster without growing headcount in lockstep, managing risk when models face customers, freeing people for judgment instead of grunt work, and knowing whether the investment is actually paying off. Book a talk, webinar, or advisory session below, or start with my latest talk on spending decision energy where it matters.
+        I work with founders, executives, and product and engineering leaders on the problems AI creates for the business: shipping faster without growing headcount in lockstep, scaling LLMs and ML in products, product development and operations, building recommendation and ML systems that hold up in production, managing risk when models face customers, freeing people for judgment instead of grunt work, and knowing whether the investment is actually paying off. Book a talk, webinar, or advisory session below, or start with my latest talk on spending decision energy where it matters.
       </p>
     </header>
+
+    <section class="consulting__talk container" aria-labelledby="talk-heading">
+      <h2 id="talk-heading" class="consulting__section-title">Featured talk</h2>
+      <div class="talk-card">
+        <a class="talk-card__image" href="/work/decisioning-scales-with-energy/">
+          <img src="/images/decisioning/paths-fan.png" alt="" width="1600" height="900" loading="lazy" />
+        </a>
+        <div class="talk-card__copy">
+          <h3 class="talk-card__title">Decisioning Scales with Energy</h3>
+          <p class="talk-card__text">Every decision burns energy: compute, attention, spend and time. This talk shows how to spend it where it matters, how people and AI agents make decisions cheaper with every lap, and how to choose direction when there are more paths than ever. It’s a good starting point for a talk or workshop with your team.</p>
+          <p class="talk-card__links">
+            <a href={deckUrl} target="_blank" rel="noopener noreferrer">Open the slides</a>
+            <span aria-hidden="true">·</span>
+            <a href="/work/decisioning-scales-with-energy/">Read the summary</a>
+          </p>
+        </div>
+      </div>
+    </section>
 
     <section class="consulting__offerings container" aria-labelledby="offerings-heading">
       <h2 id="offerings-heading" class="consulting__section-title">Problems I help with</h2>
@@ -83,24 +117,6 @@ const offerings = [
           </li>
         ))}
       </ul>
-    </section>
-
-    <section class="consulting__talk container" aria-labelledby="talk-heading">
-      <h2 id="talk-heading" class="consulting__section-title">Featured talk</h2>
-      <div class="talk-card">
-        <a class="talk-card__image" href="/work/decisioning-scales-with-energy/">
-          <img src="/images/decisioning/paths-fan.png" alt="" width="1600" height="900" loading="lazy" />
-        </a>
-        <div class="talk-card__copy">
-          <h3 class="talk-card__title">Decisioning Scales with Energy</h3>
-          <p class="talk-card__text">Every decision burns energy: compute, attention, spend and time. This talk shows how to spend it where it matters, how people and AI agents make decisions cheaper with every lap, and how to choose direction when there are more paths than ever. It’s a good starting point for a talk or workshop with your team.</p>
-          <p class="talk-card__links">
-            <a href={deckUrl} target="_blank" rel="noopener noreferrer">Open the slides</a>
-            <span aria-hidden="true">·</span>
-            <a href="/work/decisioning-scales-with-energy/">Read the summary</a>
-          </p>
-        </div>
-      </div>
     </section>
 
     <section class="consulting__booking container" id="book" aria-labelledby="booking-heading">
