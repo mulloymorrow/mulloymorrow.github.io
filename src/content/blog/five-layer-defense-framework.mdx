@@ -13,12 +13,6 @@ draft: false
 import FiveLayerArchitecture from '../../components/FiveLayerArchitecture.svelte';
 import IndustryFlowDiagram from '../../components/IndustryFlowDiagram.svelte';
 
-# The Five-Layer Defense Architecture for AI Agents in Regulated, Evidence-Bound Industries
-
-
-## A Generic Framework with Worked Examples in Healthcare, Legal, and Financial Services
-
-
 > **Bottom line up front.** A defensible AI agent in any regulated, evidence-bound industry is not "an LLM with a safety filter." It is a five-layer defense-in-depth system in which a deterministic router/triage layer is the most reliable component, retrieval over a versioned corpus of authoritative sources is the only path to substantive content, generation is constrained to cite-or-refuse, and licensed humans (always-on triage plus async expert review) close the loop. The same architecture instantiates across healthcare, legal, financial advisory, tax, insurance, and compliance — only the content of each layer changes. The structure is invariant.
 >
 > **Note on scope.** This document presents the architecture in the abstract first, then works it through three examples in detail: consumer healthcare, consumer legal advice, and consumer financial advice. The cross-industry comparison at the end shows how the same five layers absorb very different regulatory regimes, corpora, professional licensing structures, and failure modes without the architecture itself bending.

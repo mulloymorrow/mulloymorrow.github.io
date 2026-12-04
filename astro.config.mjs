@@ -17,6 +17,13 @@ export default defineConfig({
       customPages: essaySitemapUrls,
     }),
   ],
+  markdown: {
+    // Emit both palettes as CSS variables; blog CSS picks one per site theme.
+    shikiConfig: {
+      themes: { light: 'github-light', dark: 'github-dark' },
+      defaultColor: false,
+    },
+  },
   build: {
     assets: '_assets'
   }

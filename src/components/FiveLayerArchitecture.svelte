@@ -1,285 +1,300 @@
 <script lang="ts">
-  let hoveredLayer = $state<number | null>(null);
+  let activeLayer = $state<number | null>(null);
 
+  // `ink` is the badge text colour chosen for contrast against `color`.
   const layers = [
     {
       id: 1,
-      name: "Input Classification & Triage",
-      job: "Classify every turn into a risk class; fire deterministic emergency rules before the LLM runs",
-      failure: "Routing a regulated-advice request to a generic-LLM path",
+      name: 'Input Classification & Triage',
+      job: 'Classify every turn into a risk class; fire deterministic emergency rules before the LLM runs.',
+      failure: 'Routing a regulated-advice request to a generic-LLM path',
       budget: 95,
-      budgetLabel: "Highest",
-      note: "The safety system. The LLM never decides which side of the regulated line a request is on.",
-      color: "#14b8a6",
+      budgetLabel: 'Highest',
+      note: 'The safety system. The LLM never decides which side of the regulated line a request is on.',
+      color: '#14b8a6',
+      ink: '#04201d',
     },
     {
       id: 2,
-      name: "Retrieval over Vetted Sources",
-      job: "Pull passages from a curated, versioned corpus — never rely on parametric LLM knowledge for substantive content",
-      failure: "Hallucinated citations, fabricated regulations, outdated rules",
+      name: 'Retrieval over Vetted Sources',
+      job: 'Pull passages from a curated, versioned corpus — never rely on parametric LLM knowledge for substantive content.',
+      failure: 'Hallucinated citations, fabricated regulations, outdated rules',
       budget: 72,
-      budgetLabel: "Medium-High",
-      note: "The only path to substantive content. Every chunk carries provenance.",
-      color: "#0ea5e9",
+      budgetLabel: 'Medium-High',
+      note: 'The only path to substantive content. Every chunk carries provenance.',
+      color: '#0ea5e9',
+      ink: '#03202e',
     },
     {
       id: 3,
-      name: "Constrained Generation",
-      job: "Force cite-or-refuse; schema-enforced output; groundedness verifiers reject unsourced claims",
-      failure: "Confident-sounding fabrication; advice that crosses the licensure line",
+      name: 'Constrained Generation',
+      job: 'Force cite-or-refuse; schema-enforced output; groundedness verifiers reject unsourced claims.',
+      failure: 'Confident-sounding fabrication; advice that crosses the licensure line',
       budget: 55,
-      budgetLabel: "Medium",
-      note: "Structurally incapable of producing unsourced substantive content.",
-      color: "#6366f1",
+      budgetLabel: 'Medium',
+      note: 'Structurally incapable of producing unsourced substantive content.',
+      color: '#6366f1',
+      ink: '#ffffff',
     },
     {
       id: 4,
-      name: "Refusal & Escalation",
-      job: "Detect low confidence, high stakes, or scope violations; route to licensed-professional handoff or emergency contact",
+      name: 'Refusal & Escalation',
+      job: 'Detect low confidence, high stakes, or scope violations; route to licensed-professional handoff or emergency contact.',
       failure: "Answering when the system shouldn't",
       budget: 85,
-      budgetLabel: "High",
-      note: "Refusal is warm and specific — not a dead end, but a handoff with context and SLA.",
-      color: "#f59e0b",
+      budgetLabel: 'High',
+      note: 'Refusal is warm and specific — not a dead end, but a handoff with context and SLA.',
+      color: '#f59e0b',
+      ink: '#2b1a00',
     },
     {
       id: 5,
-      name: "Human-in-the-Loop Expert Review",
-      job: "Async licensed-professional queues for flagged, novel, or sampled conversations; edits feed evals",
-      failure: "Silent regression; novel-case blindness",
+      name: 'Human-in-the-Loop Expert Review',
+      job: 'Async licensed-professional queues for flagged, novel, or sampled conversations; edits feed evals.',
+      failure: 'Silent regression; novel-case blindness',
       budget: 38,
-      budgetLabel: "Baseline",
-      note: "Expert edits are the primary eval signal — more reliable than user thumbs-up.",
-      color: "#8b5cf6",
+      budgetLabel: 'Baseline',
+      note: 'Expert edits are the primary eval signal — more reliable than user thumbs-up.',
+      color: '#8b5cf6',
+      ink: '#ffffff',
     },
   ];
 
-  const W = 760;
-  const ROW_H = 72;
-  const GAP = 8;
-  const TOTAL_H = layers.length * (ROW_H + GAP) - GAP + 120;
-  const BADGE_W = 32;
-  const LABEL_X = BADGE_W + 16;
-  const BAR_X = 480;
-  const BAR_MAX_W = 210;
-  const BAR_H = 10;
+  const active = $derived(activeLayer ? layers[activeLayer - 1] : null);
 
-  function rowY(i: number) {
-    return 20 + i * (ROW_H + GAP);
+  function toggle(id: number) {
+    activeLayer = activeLayer === id ? null : id;
   }
 </script>
 
-<div class="diagram-embed five-layer-arch" role="group" aria-label="Five-layer defense architecture diagram">
-  <div class="diagram-title">Five-Layer Defense Architecture</div>
-  <div class="diagram-subtitle">Hover any layer to see details. Budget bars show relative engineering-reliability investment.</div>
-  <svg
-    viewBox={`0 0 ${W} ${TOTAL_H}`}
-    class="arch-svg"
-  >
-    <!-- Funnel guide lines -->
-    {#each layers as layer, i}
-      {@const y = rowY(i)}
-      {@const inset = i * 6}
-      {@const active = hoveredLayer === layer.id}
-      <g
-        role="button"
-        tabindex="0"
-        aria-label={`Layer ${layer.id}: ${layer.name}`}
-        onmouseenter={() => hoveredLayer = layer.id}
-        onmouseleave={() => hoveredLayer = null}
-        onfocus={() => hoveredLayer = layer.id}
-        onblur={() => hoveredLayer = null}
-        style="cursor: pointer"
-      >
-        <!-- Row background -->
-        <rect
-          x={inset}
-          y={y}
-          width={BAR_X - 16 - inset}
-          height={ROW_H}
-          rx="6"
-          fill={active ? `${layer.color}18` : '#1a1a22'}
-          stroke={active ? layer.color : '#2a2a35'}
-          stroke-width={active ? 1.5 : 1}
-          style="transition: all 0.2s"
-        />
+<figure class="diagram-embed five-layer-arch" aria-label="Five-layer defense architecture diagram">
+  <figcaption class="arch-head">
+    <span class="arch-title">Five-Layer Defense Architecture</span>
+    <span class="arch-sub">Select a layer for the failure it prevents. Bars show relative engineering-reliability investment.</span>
+  </figcaption>
 
-        <!-- Layer number badge -->
-        <rect
-          x={inset + 8}
-          y={y + (ROW_H - 28) / 2}
-          width="28"
-          height="28"
-          rx="6"
-          fill={active ? layer.color : `${layer.color}30`}
-          style="transition: fill 0.2s"
-        />
-        <text
-          x={inset + 22}
-          y={y + (ROW_H - 28) / 2 + 18}
-          text-anchor="middle"
-          font-size="13"
-          font-weight="700"
-          font-family="var(--font-mono, monospace)"
-          fill={active ? '#0a0a0f' : layer.color}
-          style="transition: fill 0.2s"
-        >L{layer.id}</text>
-
-        <!-- Layer name -->
-        <text
-          x={inset + LABEL_X + 8}
-          y={y + 22}
-          font-size="12.5"
-          font-weight="600"
-          font-family="var(--font-sans, system-ui)"
-          fill={active ? '#e4e4e7' : '#a1a1aa'}
-          style="transition: fill 0.2s"
-        >{layer.name}</text>
-
-        <!-- Layer job (truncated) -->
-        <foreignObject
-          x={inset + LABEL_X + 8}
-          y={y + 28}
-          width={BAR_X - 16 - inset - LABEL_X - 20}
-          height="34"
+  <ol class="arch-layers">
+    {#each layers as layer (layer.id)}
+      <li class="arch-item" style={`--layer: ${layer.color}; --ink: ${layer.ink}`}>
+        <button
+          type="button"
+          class="arch-layer"
+          class:active={activeLayer === layer.id}
+          aria-pressed={activeLayer === layer.id}
+          aria-controls="arch-detail"
+          onclick={() => toggle(layer.id)}
+          onmouseenter={() => (activeLayer = layer.id)}
         >
-          <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:10.5px; line-height:1.4; color:#71717a; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;">
-            {layer.job}
-          </div>
-        </foreignObject>
-
-        <!-- Budget bar track -->
-        <rect
-          x={BAR_X}
-          y={y + (ROW_H - BAR_H) / 2}
-          width={BAR_MAX_W}
-          height={BAR_H}
-          rx={BAR_H / 2}
-          fill="#2a2a35"
-        />
-        <!-- Budget bar fill -->
-        <rect
-          x={BAR_X}
-          y={y + (ROW_H - BAR_H) / 2}
-          width={active ? (BAR_MAX_W * layer.budget) / 100 : (BAR_MAX_W * layer.budget) / 100}
-          height={BAR_H}
-          rx={BAR_H / 2}
-          fill={layer.color}
-          opacity={active ? 1 : 0.6}
-          style="transition: opacity 0.2s"
-        />
-        <!-- Budget label -->
-        <text
-          x={BAR_X + BAR_MAX_W + 8}
-          y={y + ROW_H / 2 + 4}
-          font-size="10"
-          font-weight="600"
-          font-family="var(--font-mono, monospace)"
-          fill={active ? layer.color : '#52525b'}
-          style="transition: fill 0.2s"
-        >{layer.budgetLabel}</text>
-      </g>
+          <span class="arch-badge" aria-hidden="true">L{layer.id}</span>
+          <span class="arch-text">
+            <span class="arch-name">{layer.name}</span>
+            <span class="arch-job">{layer.job}</span>
+          </span>
+          <span class="arch-budget">
+            <span class="arch-budget-label">{layer.budgetLabel}<span class="visually-hidden"> reliability budget</span></span>
+            <span class="arch-track" aria-hidden="true"><span class="arch-fill" style={`width: ${layer.budget}%`}></span></span>
+          </span>
+        </button>
+      </li>
     {/each}
+  </ol>
 
-    <!-- Right column header -->
-    <text
-      x={BAR_X + BAR_MAX_W / 2}
-      y="12"
-      text-anchor="middle"
-      font-size="9"
-      font-weight="600"
-      letter-spacing="0.12em"
-      text-transform="uppercase"
-      font-family="var(--font-mono, monospace)"
-      fill="#52525b"
-    >RELIABILITY BUDGET</text>
-
-    <!-- Annotation -->
-    {#if hoveredLayer}
-      {@const layer = layers[hoveredLayer - 1]}
-      {@const y = rowY(hoveredLayer - 1)}
-      <rect
-        x="8"
-        y={TOTAL_H - 70}
-        width={W - 16}
-        height="58"
-        rx="6"
-        fill={`${layer.color}12`}
-        stroke={`${layer.color}40`}
-        stroke-width="1"
-      />
-      <text
-        x="20"
-        y={TOTAL_H - 50}
-        font-size="11"
-        font-weight="600"
-        font-family="var(--font-sans, system-ui)"
-        fill={layer.color}
-      >Failure prevented: {layer.failure}</text>
-      <foreignObject x="20" y={TOTAL_H - 44} width={W - 40} height="32">
-        <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:10.5px; line-height:1.5; color:#a1a1aa;">
-          {layer.note}
-        </div>
-      </foreignObject>
+  <div id="arch-detail" class="arch-detail" aria-live="polite" style={active ? `--layer: ${active.color}` : ''}>
+    {#if active}
+      <div class="arch-detail-title">L{active.id} prevents: {active.failure}</div>
+      <div class="arch-detail-body">{active.note}</div>
     {:else}
-      <rect
-        x="8"
-        y={TOTAL_H - 70}
-        width={W - 16}
-        height="58"
-        rx="6"
-        fill="#14b8a610"
-        stroke="#14b8a625"
-        stroke-width="1"
-      />
-      <text
-        x={W / 2}
-        y={TOTAL_H - 46}
-        text-anchor="middle"
-        font-size="11"
-        font-weight="600"
-        font-family="var(--font-sans, system-ui)"
-        fill="#14b8a6"
-      >Reliability budget concentrates on L1 and L4</text>
-      <text
-        x={W / 2}
-        y={TOTAL_H - 28}
-        text-anchor="middle"
-        font-size="10.5"
-        font-family="var(--font-sans, system-ui)"
-        fill="#71717a"
-      >They decide whether L2–L3 run at all. A perfect generation pipeline that fires on the wrong request is a worse failure than a refusal.</text>
+      <div class="arch-detail-title">Reliability budget concentrates on L1 and L4</div>
+      <div class="arch-detail-body">They decide whether L2–L3 run at all. A perfect generation pipeline that fires on the wrong request is a worse failure than a refusal.</div>
     {/if}
-  </svg>
-</div>
+  </div>
+</figure>
 
 <style>
-  .diagram-embed {
-    background: #0d0d14;
-    border-radius: 10px;
-    overflow: hidden;
-    border: 1px solid #2a2a35;
+  .five-layer-arch {
+    --layer: var(--color-accent);
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 20px;
+    font-family: var(--font-body, system-ui);
   }
 
-  .diagram-title {
-    padding: 16px 20px 2px;
-    font-size: 13px;
+  .arch-head {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 16px;
+  }
+
+  .arch-title {
+    font-family: var(--font-heading, system-ui);
+    font-size: 1.05rem;
     font-weight: 700;
-    color: #e4e4e7;
-    letter-spacing: 0.02em;
-    font-family: var(--font-sans, system-ui);
+    color: var(--color-text-primary);
   }
 
-  .diagram-subtitle {
-    padding: 0 20px 10px;
-    font-size: 11px;
-    color: #52525b;
-    font-family: var(--font-sans, system-ui);
+  .arch-sub {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-text-secondary);
   }
 
-  .arch-svg {
-    display: block;
+  .five-layer-arch .arch-layers.arch-layers {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .five-layer-arch .arch-layers > li.arch-item {
+    font-size: 1rem;
+    line-height: 1.4;
+    color: var(--color-text-primary);
+    margin: 0;
+    padding: 0;
+  }
+
+  .five-layer-arch .arch-layers > li.arch-item::before {
+    content: none;
+  }
+
+  .arch-layer {
     width: 100%;
-    padding: 0 12px 12px;
+    display: grid;
+    grid-template-columns: auto 1fr minmax(150px, 220px);
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--layer);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .arch-layer:hover,
+  .arch-layer.active {
+    background: var(--color-bg-hover);
+    border-color: var(--layer);
+  }
+
+  .arch-layer:focus-visible {
+    outline: 2px solid var(--layer);
+    outline-offset: 2px;
+  }
+
+  .arch-badge {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: var(--layer);
+    color: var(--ink);
+    font-family: var(--font-mono, monospace);
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .arch-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .arch-name {
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+  }
+
+  .arch-job {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-text-secondary);
+  }
+
+  .arch-budget {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .arch-budget-label {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+  }
+
+  .arch-track {
+    display: block;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--color-border);
+    overflow: hidden;
+  }
+
+  .arch-fill {
+    display: block;
+    height: 100%;
+    border-radius: 4px;
+    background: var(--layer);
+  }
+
+  .arch-detail {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--layer);
+    background: var(--color-bg-elevated);
+  }
+
+  
+  .arch-detail-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin-bottom: 4px;
+  }
+
+  .arch-detail-body {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--color-text-secondary);
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 640px) {
+    .five-layer-arch {
+      padding: 16px 14px;
+    }
+
+    .arch-layer {
+      grid-template-columns: auto 1fr;
+      gap: 10px 12px;
+      padding: 12px;
+    }
+
+    .arch-budget {
+      grid-column: 2;
+    }
   }
 </style>
