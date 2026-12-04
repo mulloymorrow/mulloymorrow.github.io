@@ -12,9 +12,17 @@
 <meta property="og:title" content="Training and Fuelling for Female Physiology">
 <meta property="og:description" content="Seven places default training advice gets it wrong for active women, and what to do instead.">
 <meta property="og:url" content="https://mulloymorrow.com/blog/training-and-fuelling-for-female-physiology/">
+<meta property="og:image" content="https://mulloymorrow.com/og-home.png">
+<meta property="article:published_time" content="2026-08-27">
+<meta property="article:author" content="Mulloy Morrow">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Training and Fuelling for Female Physiology">
 <meta name="twitter:description" content="Seven places default training advice gets it wrong for active women, and what to do instead.">
+<meta name="twitter:image" content="https://mulloymorrow.com/og-home.png">
+<link rel="alternate" type="application/rss+xml" title="Mulloy Morrow - Blog" href="/blog/rss.xml">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Training and Fuelling for Female Physiology","description":"Seven places default training advice gets it wrong for active women, and what to do instead.","datePublished":"2026-08-27","author":{"@type":"Person","name":"Mulloy Morrow","url":"https://mulloymorrow.com"},"publisher":{"@type":"Person","name":"Mulloy Morrow"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://mulloymorrow.com/blog/training-and-fuelling-for-female-physiology/"},"image":"https://mulloymorrow.com/og-home.png"}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -225,6 +233,94 @@
   }
   [data-panel][data-open="false"] { display: none; }
 
+  .lv-click-hint {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-height: 10rem;
+    padding: 20px 18px;
+    border: 1px dashed var(--color-border);
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--color-bg-primary) 70%, transparent);
+    pointer-events: none;
+    animation: lv-slot-breathe 3.2s ease-in-out infinite;
+  }
+  .lv-click-hint__ghost {
+    width: min(100%, 420px);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .lv-click-hint__bar {
+    display: block;
+    height: 9px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--color-border) 0%, var(--color-border-hover) 45%, var(--color-border) 90%);
+    background-size: 220% 100%;
+    animation: lv-shimmer 2.4s ease-in-out infinite;
+    opacity: 0.7;
+  }
+  .lv-click-hint__bar:nth-child(1) { width: 58%; }
+  .lv-click-hint__bar:nth-child(2) { width: 86%; }
+  .lv-click-hint__bar:nth-child(3) { width: 44%; animation-delay: 0.4s; }
+  .lv-click-hint__cue {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .lv-click-hint__arrow {
+    font-size: 1.2rem;
+    color: var(--color-accent);
+    line-height: 1;
+    animation: lv-bounce 1.35s ease-in-out infinite;
+  }
+  .lv-click-hint__label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    text-align: center;
+    line-height: 1.45;
+  }
+  @keyframes lv-bounce {
+    0%, 100% { transform: translateY(6px); opacity: 0.45; }
+    50% { transform: translateY(-5px); opacity: 1; }
+  }
+  @keyframes lv-shimmer {
+    0% { background-position: 100% 0; }
+    100% { background-position: -100% 0; }
+  }
+  @keyframes lv-slot-breathe {
+    0%, 100% { border-color: var(--color-border); }
+    50% { border-color: var(--color-accent); }
+  }
+  @keyframes lv-invite {
+    0%, 72%, 100% { box-shadow: 0 0 0 0 transparent; }
+    14% { box-shadow: 0 0 0 3px var(--color-accent), var(--shadow-glow); }
+  }
+  .lv-choice-grid:not(:has([data-active="true"])):not(:has([aria-pressed="true"])) > *:nth-child(1) {
+    animation: lv-invite 3.2s ease-in-out infinite;
+  }
+  .lv-choice-grid:not(:has([data-active="true"])):not(:has([aria-pressed="true"])) > *:nth-child(2) {
+    animation: lv-invite 3.2s ease-in-out 0.4s infinite;
+  }
+  .lv-choice-grid:not(:has([data-active="true"])):not(:has([aria-pressed="true"])) > *:nth-child(3) {
+    animation: lv-invite 3.2s ease-in-out 0.8s infinite;
+  }
+  .lv-choice-grid:not(:has([data-active="true"])):not(:has([aria-pressed="true"])) > *:nth-child(4) {
+    animation: lv-invite 3.2s ease-in-out 1.2s infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lv-click-hint,
+    .lv-click-hint__bar,
+    .lv-click-hint__arrow,
+    .lv-choice-grid > * { animation: none !important; }
+  }
+
   .toc {
     border: 1px solid var(--color-border);
     background: var(--color-bg-surface);
@@ -433,11 +529,21 @@
     line-height: 1.35;
   }
   .fp-map__detail {
-    margin-top: 14px;
+    margin-top: 18px;
+    min-height: 0;
+    border: none;
+    padding: 0;
+    background: transparent;
+  }
+  .fp-map__detail:has([data-open="true"]) {
+    min-height: 0;
     border: 1px dashed var(--color-border);
     border-radius: 14px;
     padding: 16px 18px 10px;
     background: var(--color-bg-primary);
+  }
+  .fp-map__detail:has([data-open="true"]) .lv-click-hint {
+    display: none;
   }
   .fp-map__detail h3 { margin-top: 0; }
   .fp-map__detail ul { margin-bottom: 0.6rem; }
@@ -503,43 +609,116 @@
     padding: 6px 10px;
   }
 
-  .fp-dose {
+  .fp-mps {
+    --fp-dump: #e07b54;
+    --fp-spread: #14b8a6;
+    --fp-band: rgba(244, 162, 97, 0.08);
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 10px;
   }
-  .fp-dose__row { display: flex; flex-direction: column; gap: 6px; }
-  .fp-dose__label {
-    font-size: 0.8rem;
+  :root.theme-warm .fp-mps {
+    --fp-dump: #6b7280;
+    --fp-spread: #c45a38;
+    --fp-band: rgba(244, 162, 97, 0.12);
+  }
+  .fp-mps__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+  }
+  .fp-mps__swatch {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .fp-mps__key {
+    width: 22px;
+    height: 3px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+  .fp-mps__key--dump { background: var(--fp-dump); }
+  .fp-mps__key--spread { background: var(--fp-spread); }
+  .fp-mps__key--thresh {
+    height: 0;
+    width: 22px;
+    border-top: 1.6px dashed var(--color-warn);
+    background: none;
+  }
+  .fp-mps__key--on {
+    height: 10px;
+    width: 16px;
+    border-radius: 2px;
+    background: var(--fp-spread);
+    opacity: 0.35;
+  }
+  .fp-mps__bars {
+    display: grid;
+    gap: 8px;
+    margin-top: 2px;
+  }
+  .fp-mps__bar-row {
+    display: grid;
+    grid-template-columns: 88px 1fr 88px;
+    gap: 10px;
+    align-items: center;
+  }
+  .fp-mps__bar-label {
+    font-size: 0.75rem;
     font-weight: 600;
     color: var(--color-text-primary);
   }
-  .fp-dose__track {
-    position: relative;
-    height: 36px;
-    border-radius: 8px;
-    background: var(--color-bg-elevated);
+  .fp-mps__bar-track {
+    height: 10px;
+    border-radius: 999px;
+    background: var(--color-bg-hover);
     overflow: hidden;
-    display: flex;
-    gap: 6px;
-    padding: 6px;
   }
-  .fp-dose__bar {
+  .fp-mps__bar-fill {
     height: 100%;
-    border-radius: 4px;
-    background: var(--color-accent);
+    border-radius: 999px;
   }
-  .fp-dose__bar--dump { width: 100%; opacity: 0.45; }
-  .fp-dose__bar--dose { flex: 1; }
-  .fp-dose__line {
-    position: absolute;
-    left: 6px; right: 6px; top: 50%;
-    border-top: 1.5px dashed var(--color-warn);
-    pointer-events: none;
+  .fp-mps__bar-fill--dump { background: var(--fp-dump); }
+  .fp-mps__bar-fill--spread { background: var(--fp-spread); }
+  .fp-mps__bar-meta {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--color-text-muted);
+    text-align: right;
   }
-  .fp-dose__caption {
+  .fp-mps__plot {
+    overflow-x: auto;
+    margin: 0 -4px;
+  }
+  .fp-mps svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-width: 0;
+  }
+  .fp-mps__note {
+    font-size: 0.72rem;
+    color: var(--color-text-muted);
+    font-style: italic;
+  }
+  .fp-mps__captions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 18px;
+  }
+  .fp-mps__cap {
     font-size: 0.75rem;
     color: var(--color-text-muted);
+    line-height: 1.45;
+  }
+  .fp-mps__cap strong {
+    display: block;
+    color: var(--color-text-primary);
+    font-size: 0.8rem;
+    margin-bottom: 2px;
   }
 
   .fp-polar { display: flex; flex-direction: column; gap: 14px; }
@@ -639,6 +818,15 @@
     gap: 12px;
     margin: 8px 0 0;
   }
+  .fp-plan-slot {
+    min-height: 10rem;
+  }
+  .fp-plan-slot:has(.fp-week) .lv-click-hint {
+    display: none;
+  }
+  .fp-weeks:empty {
+    display: none;
+  }
   .fp-week {
     border: 1px solid var(--color-border);
     border-top: 3px solid var(--color-accent);
@@ -669,6 +857,13 @@
     color: var(--color-text-muted);
     background: var(--color-bg-surface);
   }
+  .lv-also { margin: 32px 0 0; padding: 20px 0 0; border-top: 1px solid var(--color-border); }
+  .lv-also h2 { font-size: 1.15rem; margin: 0 0 10px; color: var(--color-text-primary); }
+  .lv-also ul { margin: 0 0 14px; padding-left: 18px; }
+  .lv-also a { color: var(--color-accent); }
+  .lv-share { display: flex; flex-wrap: wrap; gap: 14px; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  .lv-share a { color: var(--color-text-secondary); }
+  .lv-share a:hover { color: var(--color-accent); }
 
   @media (max-width: 900px) {
     .lv-wrap { padding: 24px 18px 64px; }
@@ -681,6 +876,8 @@
     .fp-cascade { grid-template-columns: 1fr; }
     .fp-swap { grid-template-columns: 1fr; }
     .fp-arrow { display: none; }
+    .fp-mps__captions { grid-template-columns: 1fr; }
+    .fp-mps__bar-row { grid-template-columns: 72px 1fr 72px; }
   }
 </style>
 <script>
@@ -715,9 +912,10 @@
     var key = t.getAttribute("data-key");
     var rt = t.getRootNode();
     var target = rt.querySelector('[data-panel="' + group + '"][data-key="' + key + '"]');
+    var alreadyOpen = target && target.getAttribute("data-open") === "true";
     rt.querySelectorAll('[data-panel="' + group + '"]').forEach(function(p) { p.setAttribute("data-open", "false"); });
     rt.querySelectorAll('[data-toggle="' + group + '"]').forEach(function(c) { c.setAttribute("data-active", "false"); });
-    if (target) {
+    if (target && !alreadyOpen) {
       target.setAttribute("data-open", "true");
       t.setAttribute("data-active", "true");
       if (window.innerWidth <= 720) {
@@ -762,12 +960,6 @@
     reds: "Run the LEAF-Q. Escalate early for labs (ferritin, thyroid, vitamin D). Fix energy availability by eating more, not training less.",
     cycle: "Log three cycles: cycle day, sleep, session RPE, top-set load, mood, symptoms. Adjust only what your data supports."
   };
-  var DEFAULT_WEEKS = [
-    { title: "Fuel", body: "Eat before training and hit your protein target. Highest-leverage change; everything downstream works better." },
-    { title: "Load", body: "Move lifting to heavy compounds at 1–3 RIR. Add two minutes of jumps three times a week." },
-    { title: "Distribute", body: "Audit your cardio. Push the moderate middle out toward the easy and hard ends." },
-    { title: "Measure", body: "Start a cycle and session log. Get ferritin, thyroid, and vitamin D tested so you are working from data." }
-  ];
   var ORDER = ["fuel", "load", "distribute", "measure"];
 
   function renderPlan() {
@@ -783,19 +975,19 @@
         .map(function(f) { return COPY[f.key]; });
       if (bits.length) weeks.push({ title: BUCKET_TITLE[bucket], body: bits.join(" ") });
     });
-    var usingDefault = weeks.length === 0;
-    if (usingDefault) weeks = DEFAULT_WEEKS;
     var hint = document.getElementById("fp-plan-hint");
-    if (hint) {
-      hint.textContent = usingDefault
-        ? "Nothing toggled yet, so this is the default four-week sequence. Mark what is true of you today to compress it."
-        : "Your sequence, in order of leverage — only the gaps you marked.";
-    }
     var grid = document.getElementById("fp-plan-grid");
+    if (hint) {
+      hint.textContent = weeks.length
+        ? "Your sequence, in order of leverage — only the gaps you marked."
+        : "Mark what is true of you today. The plan appears here.";
+    }
     if (!grid) return;
-    grid.innerHTML = weeks.map(function(w, i) {
-      return '<div class="fp-week"><div class="fp-week__n">Week ' + (i + 1) + '</div><h3>' + w.title + '</h3><p>' + w.body + '</p></div>';
-    }).join("");
+    grid.innerHTML = weeks.length
+      ? weeks.map(function(w, i) {
+          return '<div class="fp-week"><div class="fp-week__n">Week ' + (i + 1) + '</div><h3>' + w.title + '</h3><p>' + w.body + '</p></div>';
+        }).join("")
+      : "";
   }
 
   document.addEventListener("click", function(ev) {
@@ -818,7 +1010,7 @@
     <p class="lv-eyebrow">Protocol Review</p>
     <h1 class="lv-title">Training and Fuelling for Female Physiology</h1>
     <div class="lv-meta">
-      <span>Aug 2026 · 12 min read</span>
+      <span><time datetime="2026-08-27">Aug 2026</time> · 12 min read</span>
       <span class="lv-badge-featured">Featured</span>
     </div>
     <div class="lv-tags">
@@ -880,8 +1072,8 @@
           <span><span class="fp-swatch" style="background:#f4a261;"></span>Reasonably supported</span>
           <span><span class="fp-swatch" style="background:#e07b54;"></span>Contested &mdash; individualize</span>
         </div>
-        <div class="fp-map__grid">
-          <div data-toggle="correction" data-key="fuel" data-active="true" role="button" tabindex="0" class="fp-node" aria-label="Correction 1, Fasting">
+        <div class="fp-map__grid lv-choice-grid">
+          <div data-toggle="correction" data-key="fuel" data-active="false" role="button" tabindex="0" class="fp-node" aria-label="Correction 1, Fasting">
             <span class="fp-node__num">01</span>
             <span class="fp-node__body">
               <span class="fp-node__row">
@@ -982,7 +1174,18 @@
         </div>
 
         <div class="fp-map__detail">
-          <div data-panel="correction" data-key="fuel" data-open="true">
+          <div class="lv-click-hint" aria-hidden="true">
+            <div class="lv-click-hint__ghost">
+              <span class="lv-click-hint__bar"></span>
+              <span class="lv-click-hint__bar"></span>
+              <span class="lv-click-hint__bar"></span>
+            </div>
+            <div class="lv-click-hint__cue">
+              <span class="lv-click-hint__arrow">↑</span>
+              <span class="lv-click-hint__label">Tap a node — the protocol appears here</span>
+            </div>
+          </div>
+          <div data-panel="correction" data-key="fuel" data-open="false">
             <h3>01 · Fuel before you train</h3>
             <p>Most fasting research was run in men or in sedentary populations. In active women, chronically training under-fuelled suppresses the hypothalamic&ndash;pituitary&ndash;ovarian axis and downshifts thyroid output. The body reads low energy availability as a threat and conserves &mdash; the opposite of the adaptation you trained for.<sup><a href="#ref4">4</a>,<a href="#ref5">5</a></sup></p>
             <ul>
@@ -1128,32 +1331,84 @@
           <p>The RDA prevents deficiency in sedentary adults &mdash; it was never an optimum for people who train. Active adults do better at roughly double that. Per-meal distribution matters: muscle protein synthesis responds to a leucine threshold, so four moderate doses beat one large one. Anabolic resistance in the menopausal transition pushes the useful range higher.<sup><a href="#ref2">2</a>,<a href="#ref3">3</a>,<a href="#ref5">5</a></sup></p>
         </div>
       </div>
-      <figure class="fp-fig" aria-label="Protein distribution: four threshold doses versus one large dump">
+      <figure class="fp-fig" aria-label="Two stacked schematic graphs comparing one large protein dump with four moderate doses across the day">
         <div class="lv-fignum">Fig 3 · protein across the day</div>
-        <div class="fp-fig__title">Four 30&ndash;40 g doses beat one large dump <span>(leucine threshold as the dashed line)</span></div>
-        <div class="fp-dose">
-          <div class="fp-dose__row">
-            <div class="fp-dose__label">One sitting</div>
-            <div class="fp-dose__track">
-              <div class="fp-dose__bar fp-dose__bar--dump"></div>
-              <div class="fp-dose__line" aria-hidden="true"></div>
-            </div>
-            <div class="fp-dose__caption">Daily total can look fine while most of the day sits below the threshold that actually drives muscle protein synthesis.</div>
+        <div class="fp-fig__title">Same daily total. Four crossings beat one spike. <span>(schematic MPS stimulus)</span></div>
+        <div class="fp-mps">
+          <div class="fp-mps__legend" aria-hidden="true">
+            <span class="fp-mps__swatch"><span class="fp-mps__key fp-mps__key--dump"></span>One dump</span>
+            <span class="fp-mps__swatch"><span class="fp-mps__key fp-mps__key--spread"></span>Four doses</span>
+            <span class="fp-mps__swatch"><span class="fp-mps__key fp-mps__key--thresh"></span>Leucine threshold</span>
+            <span class="fp-mps__swatch"><span class="fp-mps__key fp-mps__key--on"></span>Hours above the line</span>
           </div>
-          <div class="fp-dose__row">
-            <div class="fp-dose__label">Spread: breakfast · lunch · training · dinner</div>
-            <div class="fp-dose__track">
-              <div class="fp-dose__bar fp-dose__bar--dose"></div>
-              <div class="fp-dose__bar fp-dose__bar--dose"></div>
-              <div class="fp-dose__bar fp-dose__bar--dose"></div>
-              <div class="fp-dose__bar fp-dose__bar--dose"></div>
-              <div class="fp-dose__line" aria-hidden="true"></div>
+          <div class="fp-mps__plot">
+          <svg viewBox="0 0 720 372" width="100%" role="img" aria-label="Two stacked schematic graphs from 7am to 10pm. Top: one dinner protein dump crosses the leucine threshold once. Bottom: four moderate doses cross the threshold at breakfast, lunch, training, and dinner, keeping more hours above the line.">
+            <defs>
+              <clipPath id="fp-mps-above-dump"><rect x="64" y="36" width="636" height="84"/></clipPath>
+              <clipPath id="fp-mps-above-spread"><rect x="64" y="200" width="636" height="84"/></clipPath>
+            </defs>
+            <g stroke="var(--color-border)" stroke-width="1" stroke-dasharray="2 5" opacity="0.7">
+              <line x1="108.5" y1="36" x2="108.5" y2="336"/>
+              <line x1="295.1" y1="36" x2="295.1" y2="336"/>
+              <line x1="464.7" y1="36" x2="464.7" y2="336"/>
+              <line x1="591.9" y1="36" x2="591.9" y2="336"/>
+            </g>
+            <rect x="64" y="36" width="636" height="84" fill="var(--fp-band)"></rect>
+            <rect x="64" y="200" width="636" height="84" fill="var(--fp-band)"></rect>
+            <text x="64" y="28" fill="var(--fp-dump)" font-size="12" font-family="var(--font-heading)" font-weight="600">One dump · dinner only</text>
+            <text x="700" y="28" text-anchor="end" fill="var(--color-text-muted)" font-size="11" font-family="var(--font-body)">1 crossing</text>
+            <g fill="none" stroke="var(--color-border)" stroke-width="1">
+              <line x1="64" y1="172" x2="700" y2="172"/>
+            </g>
+            <path d="M64.0,172.0 L77.2,172.0 L90.5,172.0 L103.8,172.0 L117.0,172.0 L130.2,172.0 L143.5,172.0 L156.8,172.0 L170.0,172.0 L183.2,172.0 L196.5,172.0 L209.8,172.0 L223.0,172.0 L236.2,172.0 L249.5,172.0 L262.8,172.0 L276.0,172.0 L289.2,172.0 L302.5,172.0 L315.8,172.0 L329.0,172.0 L342.2,172.0 L355.5,172.0 L368.8,172.0 L382.0,172.0 L395.2,172.0 L408.5,172.0 L421.8,172.0 L435.0,172.0 L448.2,172.0 L461.5,172.0 L474.8,172.0 L488.0,172.0 L501.2,172.0 L514.5,172.0 L527.8,171.8 L541.0,157.8 L554.2,126.3 L567.5,89.7 L580.8,62.2 L594.0,54.3 L607.2,69.2 L620.5,101.1 L633.8,137.6 L647.0,164.6 L660.2,172.0 L673.5,172.0 L686.8,172.0 L700.0,172.0 L700.0,172.0 L64.0,172.0 Z" fill="var(--fp-dump)" fill-opacity="0.12"/>
+            <path d="M64.0,172.0 L77.2,172.0 L90.5,172.0 L103.8,172.0 L117.0,172.0 L130.2,172.0 L143.5,172.0 L156.8,172.0 L170.0,172.0 L183.2,172.0 L196.5,172.0 L209.8,172.0 L223.0,172.0 L236.2,172.0 L249.5,172.0 L262.8,172.0 L276.0,172.0 L289.2,172.0 L302.5,172.0 L315.8,172.0 L329.0,172.0 L342.2,172.0 L355.5,172.0 L368.8,172.0 L382.0,172.0 L395.2,172.0 L408.5,172.0 L421.8,172.0 L435.0,172.0 L448.2,172.0 L461.5,172.0 L474.8,172.0 L488.0,172.0 L501.2,172.0 L514.5,172.0 L527.8,171.8 L541.0,157.8 L554.2,126.3 L567.5,89.7 L580.8,62.2 L594.0,54.3 L607.2,69.2 L620.5,101.1 L633.8,137.6 L647.0,164.6 L660.2,172.0 L673.5,172.0 L686.8,172.0 L700.0,172.0 L700.0,172.0 L64.0,172.0 Z" fill="var(--fp-dump)" fill-opacity="0.28" clip-path="url(#fp-mps-above-dump)"/>
+            <path d="M64.0,172.0 L77.2,172.0 L90.5,172.0 L103.8,172.0 L117.0,172.0 L130.2,172.0 L143.5,172.0 L156.8,172.0 L170.0,172.0 L183.2,172.0 L196.5,172.0 L209.8,172.0 L223.0,172.0 L236.2,172.0 L249.5,172.0 L262.8,172.0 L276.0,172.0 L289.2,172.0 L302.5,172.0 L315.8,172.0 L329.0,172.0 L342.2,172.0 L355.5,172.0 L368.8,172.0 L382.0,172.0 L395.2,172.0 L408.5,172.0 L421.8,172.0 L435.0,172.0 L448.2,172.0 L461.5,172.0 L474.8,172.0 L488.0,172.0 L501.2,172.0 L514.5,172.0 L527.8,171.8 L541.0,157.8 L554.2,126.3 L567.5,89.7 L580.8,62.2 L594.0,54.3 L607.2,69.2 L620.5,101.1 L633.8,137.6 L647.0,164.6 L660.2,172.0 L673.5,172.0 L686.8,172.0 L700.0,172.0" fill="none" stroke="var(--fp-dump)" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+            <line x1="64" y1="120" x2="700" y2="120" stroke="var(--color-warn)" stroke-width="1.5" stroke-dasharray="5 4"/>
+            <text x="700" y="114" text-anchor="end" fill="var(--color-warn)" font-size="10" font-family="var(--font-body)">leucine threshold</text>
+
+            <text x="64" y="192" fill="var(--fp-spread)" font-size="12" font-family="var(--font-heading)" font-weight="600">Four doses · same daily total</text>
+            <text x="700" y="192" text-anchor="end" fill="var(--color-text-muted)" font-size="11" font-family="var(--font-body)">4 crossings</text>
+            <g fill="none" stroke="var(--color-border)" stroke-width="1">
+              <line x1="64" y1="336" x2="700" y2="336"/>
+            </g>
+            <path d="M64.0,336.0 L77.2,319.2 L90.5,282.5 L103.8,255.7 L117.0,260.6 L130.2,293.2 L143.5,327.0 L156.8,336.0 L170.0,336.0 L183.2,336.0 L196.5,336.0 L209.8,336.0 L223.0,336.0 L236.2,336.0 L249.5,336.0 L262.8,321.6 L276.0,285.5 L289.2,256.8 L302.5,258.9 L315.8,290.1 L329.0,325.0 L342.2,336.0 L355.5,336.0 L368.8,336.0 L382.0,336.0 L395.2,336.0 L408.5,336.0 L421.8,335.7 L435.0,314.2 L448.2,274.9 L461.5,249.8 L474.8,259.2 L488.0,295.6 L501.2,329.3 L514.5,336.0 L527.8,336.0 L541.0,336.0 L554.2,331.2 L567.5,300.9 L580.8,265.5 L594.0,253.9 L607.2,275.4 L620.5,312.6 L633.8,335.3 L647.0,336.0 L660.2,336.0 L673.5,336.0 L686.8,336.0 L700.0,336.0 L700.0,336.0 L64.0,336.0 Z" fill="var(--fp-spread)" fill-opacity="0.12"/>
+            <path d="M64.0,336.0 L77.2,319.2 L90.5,282.5 L103.8,255.7 L117.0,260.6 L130.2,293.2 L143.5,327.0 L156.8,336.0 L170.0,336.0 L183.2,336.0 L196.5,336.0 L209.8,336.0 L223.0,336.0 L236.2,336.0 L249.5,336.0 L262.8,321.6 L276.0,285.5 L289.2,256.8 L302.5,258.9 L315.8,290.1 L329.0,325.0 L342.2,336.0 L355.5,336.0 L368.8,336.0 L382.0,336.0 L395.2,336.0 L408.5,336.0 L421.8,335.7 L435.0,314.2 L448.2,274.9 L461.5,249.8 L474.8,259.2 L488.0,295.6 L501.2,329.3 L514.5,336.0 L527.8,336.0 L541.0,336.0 L554.2,331.2 L567.5,300.9 L580.8,265.5 L594.0,253.9 L607.2,275.4 L620.5,312.6 L633.8,335.3 L647.0,336.0 L660.2,336.0 L673.5,336.0 L686.8,336.0 L700.0,336.0 L700.0,336.0 L64.0,336.0 Z" fill="var(--fp-spread)" fill-opacity="0.30" clip-path="url(#fp-mps-above-spread)"/>
+            <path d="M64.0,336.0 L77.2,319.2 L90.5,282.5 L103.8,255.7 L117.0,260.6 L130.2,293.2 L143.5,327.0 L156.8,336.0 L170.0,336.0 L183.2,336.0 L196.5,336.0 L209.8,336.0 L223.0,336.0 L236.2,336.0 L249.5,336.0 L262.8,321.6 L276.0,285.5 L289.2,256.8 L302.5,258.9 L315.8,290.1 L329.0,325.0 L342.2,336.0 L355.5,336.0 L368.8,336.0 L382.0,336.0 L395.2,336.0 L408.5,336.0 L421.8,335.7 L435.0,314.2 L448.2,274.9 L461.5,249.8 L474.8,259.2 L488.0,295.6 L501.2,329.3 L514.5,336.0 L527.8,336.0 L541.0,336.0 L554.2,331.2 L567.5,300.9 L580.8,265.5 L594.0,253.9 L607.2,275.4 L620.5,312.6 L633.8,335.3 L647.0,336.0 L660.2,336.0 L673.5,336.0 L686.8,336.0 L700.0,336.0" fill="none" stroke="var(--fp-spread)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+            <line x1="64" y1="284" x2="700" y2="284" stroke="var(--color-warn)" stroke-width="1.5" stroke-dasharray="5 4"/>
+            <text x="700" y="278" text-anchor="end" fill="var(--color-warn)" font-size="10" font-family="var(--font-body)">leucine threshold</text>
+
+            <g fill="var(--color-text-muted)" font-size="11" font-family="var(--font-body)" text-anchor="middle">
+              <text x="108.5" y="356">Breakfast</text>
+              <text x="295.1" y="356">Lunch</text>
+              <text x="464.7" y="356">Train</text>
+              <text x="591.9" y="356">Dinner</text>
+            </g>
+            <g fill="var(--color-text-muted)" font-size="10" font-family="var(--font-mono)">
+              <text x="64" y="370">7am</text>
+              <text x="700" y="370" text-anchor="end">10pm</text>
+            </g>
+          </svg>
+          </div>
+          <div class="fp-mps__bars" aria-hidden="true">
+            <div class="fp-mps__bar-row">
+              <span class="fp-mps__bar-label">One dump</span>
+              <div class="fp-mps__bar-track"><div class="fp-mps__bar-fill fp-mps__bar-fill--dump" style="width:22%"></div></div>
+              <span class="fp-mps__bar-meta">~2 h above</span>
             </div>
-            <div class="fp-dose__caption">Each 30&ndash;40 g dose (~2.5&ndash;3 g leucine) crosses the line. Aim for 1.6&ndash;2.2 g/kg across the day.</div>
+            <div class="fp-mps__bar-row">
+              <span class="fp-mps__bar-label">Four doses</span>
+              <div class="fp-mps__bar-track"><div class="fp-mps__bar-fill fp-mps__bar-fill--spread" style="width:80%"></div></div>
+              <span class="fp-mps__bar-meta">~8 h above</span>
+            </div>
+          </div>
+          <div class="fp-mps__note">Schematic, not a blood-draw. Peak height is not the win &mdash; hours above the leucine threshold are.</div>
+          <div class="fp-mps__captions">
+            <div class="fp-mps__cap"><strong>One dump</strong>Daily total can look fine while most of the day sits below the line. Extra grams in that sitting do not keep synthesis running.</div>
+            <div class="fp-mps__cap"><strong>Four doses</strong>Each 30&ndash;40 g dose (~2.5&ndash;3 g leucine) crosses the line. Aim for 1.6&ndash;2.2 g/kg across the day.</div>
           </div>
         </div>
       </figure>
-      <div class="fp-do">
+            <div class="fp-do">
         <div class="fp-do__label">Do this</div>
         <ul>
           <li><strong>Daily total:</strong> 1.6&ndash;2.2 g/kg body weight. Go toward the top of that range in a calorie deficit, or post-menopause.</li>
@@ -1286,7 +1541,7 @@
       <p>Trying to change seven things at once is how programmes fail. Mark what is true of you <em>today</em> &mdash; the plan below keeps only those gaps, in order of leverage.</p>
       <div class="fp-planner">
         <div class="fp-planner__label">True of me today</div>
-        <div class="fp-facts">
+        <div class="fp-facts lv-choice-grid">
           <button type="button" class="fp-fact" data-fact="fasted" aria-pressed="false">
             <span>I often train fasted or skip food before sessions</span>
             <span class="fp-fact__switch">False</span>
@@ -1316,28 +1571,20 @@
             <span class="fp-fact__switch">False</span>
           </button>
         </div>
-        <p class="fp-plan-hint" id="fp-plan-hint">Nothing toggled yet, so this is the default four-week sequence. Mark what is true of you today to compress it.</p>
-        <div class="fp-weeks" id="fp-plan-grid">
-          <div class="fp-week">
-            <div class="fp-week__n">Week 1</div>
-            <h3>Fuel</h3>
-            <p>Eat before training and hit your protein target. Highest-leverage change; everything downstream works better.</p>
+        <p class="fp-plan-hint" id="fp-plan-hint">Mark what is true of you today. The plan appears here.</p>
+        <div class="fp-plan-slot">
+          <div class="lv-click-hint" aria-hidden="true">
+            <div class="lv-click-hint__ghost">
+              <span class="lv-click-hint__bar"></span>
+              <span class="lv-click-hint__bar"></span>
+              <span class="lv-click-hint__bar"></span>
+            </div>
+            <div class="lv-click-hint__cue">
+              <span class="lv-click-hint__arrow">↑</span>
+              <span class="lv-click-hint__label">Mark a fact — your weeks appear here</span>
+            </div>
           </div>
-          <div class="fp-week">
-            <div class="fp-week__n">Week 2</div>
-            <h3>Load</h3>
-            <p>Move lifting to heavy compounds at 1&ndash;3 RIR. Add two minutes of jumps three times a week.</p>
-          </div>
-          <div class="fp-week">
-            <div class="fp-week__n">Week 3</div>
-            <h3>Distribute</h3>
-            <p>Audit your cardio. Push the moderate middle out toward the easy and hard ends.</p>
-          </div>
-          <div class="fp-week">
-            <div class="fp-week__n">Week 4</div>
-            <h3>Measure</h3>
-            <p>Start a cycle and session log. Get ferritin, thyroid, and vitamin D tested so you are working from data.</p>
-          </div>
+          <div class="fp-weeks" id="fp-plan-grid" aria-live="polite"></div>
         </div>
       </div>
 
@@ -1352,6 +1599,18 @@
         <li id="ref5">Huberman Lab podcast with Dr Stacy Sims. <a href="https://www.hubermanlab.com/episode/dr-stacy-sims-female-specific-exercise-nutrition-for-health-performance-longevity" target="_blank" rel="noopener noreferrer">hubermanlab.com</a></li>
       </ol>
       <p class="fp-disclaimer">This article summarizes general evidence and is not individual medical advice. Decisions about contraception, iron supplementation, thyroid function, and suspected energy deficiency should be made with a qualified clinician.</p>
+      <div class="lv-also">
+        <h2>Also read</h2>
+        <ul>
+          <li><a href="/blog/the-body-beneath-the-feeling/">The Body Beneath the Feeling</a></li>
+          <li><a href="/blog/longevity-diet-research/">The longevity diet, decoded</a></li>
+          <li><a href="/blog/">All writing</a></li>
+        </ul>
+        <div class="lv-share">
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmulloymorrow.com%2Fblog%2Ftraining-and-fuelling-for-female-physiology%2F" target="_blank" rel="noopener noreferrer">Share on LinkedIn</a>
+          <a href="https://x.com/intent/tweet?url=https%3A%2F%2Fmulloymorrow.com%2Fblog%2Ftraining-and-fuelling-for-female-physiology%2F&amp;text=Training%20and%20Fuelling%20for%20Female%20Physiology" target="_blank" rel="noopener noreferrer">Share on X</a>
+        </div>
+      </div>
     </div>
   </article>
 </div>

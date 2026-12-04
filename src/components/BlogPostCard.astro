@@ -86,7 +86,15 @@ const href = isExternal ? slug : `/blog/${slug}/`;
           <path d="M48 36L26 58M48 36L70 58M34 66h28" stroke="var(--color-accent)" stroke-width="2" opacity="0.55"/>
         </svg>
       )}
-      {visual !== 'physiology' && visual !== 'longevity' && visual !== 'feeling' && visual !== 'defense' && visual !== 'trellis' && visual !== 'spotify' && visual !== 'philosophy' && (
+      {visual === 'paths' && (
+        <svg viewBox="0 0 96 96" fill="none">
+          <path d="M6 58 C14 56 20 54 30 52" stroke="var(--color-text-primary)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M30 52 L90 18 M30 52 L90 34 M30 52 L90 50 M30 52 L90 66 M30 52 L90 82" stroke="var(--color-accent)" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+          <path d="M30 52 L90 50" stroke="var(--color-accent)" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="30" cy="52" r="5" fill="var(--color-text-primary)"/>
+        </svg>
+      )}
+      {visual !== 'physiology' && visual !== 'longevity' && visual !== 'feeling' && visual !== 'defense' && visual !== 'trellis' && visual !== 'spotify' && visual !== 'philosophy' && visual !== 'paths' && (
         <svg viewBox="0 0 96 96" fill="none">
           <defs>
             <pattern id="card-hash" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
