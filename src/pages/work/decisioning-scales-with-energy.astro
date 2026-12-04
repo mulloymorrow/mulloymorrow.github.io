@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import Footer from '../../components/Footer.astro';
 const deckUrl = 'https://claude.ai/artifact/AiZ4kwEY7zBUjR61fELbsE';
+const bookingPageUrl = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ3Ne5A2TEsWIIGzEI1aw74pxSIB-T5SLUmi0uTo--Up0eknZCSxrJI4LkgmrO8CEVjwiJWFnnwa';
 ---
 
 <Layout
@@ -55,6 +56,34 @@ const deckUrl = 'https://claude.ai/artifact/AiZ4kwEY7zBUjR61fELbsE';
             <span class="deck-card__cta">Open slides →</span>
           </span>
         </a>
+
+        <aside class="talk-book" aria-labelledby="talk-book-heading">
+          <div class="talk-book__text">
+            <h2 id="talk-book-heading">Talk it through with me</h2>
+            <p>Want to apply these ideas to your team, your agents or your operation? Book a conversation.</p>
+          </div>
+          <div class="talk-book__action">
+            <link href="https://calendar.google.com/calendar/scheduling-button-script.css" rel="stylesheet" />
+            <script is:inline src="https://calendar.google.com/calendar/scheduling-button-script.js" async></script>
+            <script is:inline>
+              (function() {
+                var target = document.currentScript;
+                window.addEventListener('load', function() {
+                  if (!window.calendar || !calendar.schedulingButton) return;
+                  calendar.schedulingButton.load({
+                    url: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ3Ne5A2TEsWIIGzEI1aw74pxSIB-T5SLUmi0uTo--Up0eknZCSxrJI4LkgmrO8CEVjwiJWFnnwa?gv=true',
+                    color: '#F04A22',
+                    label: "Let's chat",
+                    target,
+                  });
+                  var fallback = document.querySelector('.talk-book__fallback');
+                  if (fallback) fallback.hidden = true;
+                });
+              })();
+            </script>
+            <a class="talk-book__fallback" href={bookingPageUrl} target="_blank" rel="noopener noreferrer">Let's chat</a>
+          </div>
+        </aside>
 
         <section class="talk-section">
           <h2>The talk in five parts</h2>
@@ -738,6 +767,14 @@ const deckUrl = 'https://claude.ai/artifact/AiZ4kwEY7zBUjR61fELbsE';
   .deck-card__bar { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); padding: var(--space-4) var(--space-6); background: #111111; color: #ffffff; }
   .deck-card__label { font-weight: 600; }
   .deck-card__cta { color: #F47A57; font-weight: 600; white-space: nowrap; }
+  .talk-book { display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); flex-wrap: wrap; margin-top: var(--space-6); padding: var(--space-6); border: 1px solid var(--color-border); border-left: 4px solid #F04A22; border-radius: 12px; background: var(--color-bg-elevated); }
+  .talk-book__text { flex: 1 1 320px; }
+  .talk-book__text h2 { margin: 0 0 var(--space-2); font-size: 1.35rem; }
+  .talk-book__text p { margin: 0; color: var(--color-text-secondary, inherit); }
+  .talk-book__action { flex: 0 0 auto; }
+  .talk-book__fallback { display: inline-block; padding: 10px 22px; border-radius: 999px; background: #F04A22; color: #ffffff; font-weight: 600; text-decoration: none; }
+  .talk-book__fallback:hover { background: #d63d18; }
+  .talk-book__fallback[hidden] { display: none; }
   .talk-section { margin-top: var(--space-12); }
   .talk-section h2 { margin-bottom: var(--space-4); }
   .talk-acts { display: grid; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
