@@ -7,6 +7,7 @@ const title = 'Consulting | Mulloy Morrow';
 const description = 'Paid advisory, talks, and webinars for leaders facing AI problems: scaling product velocity, managing risk in front of customers, elevating teams to judgment over grunt work, and knowing whether personalization is moving the business. Book a time that works for you.';
 const canonicalUrl = new URL('/consulting/', Astro.site).toString();
 
+const deckUrl = 'https://claude.ai/artifact/AiZ4kwEY7zBUjR61fELbsE';
 const bookingPageUrl = 'https://calendar.app.google/Tak6NqBNFPbW1v3u8';
 const bookingEmbedUrl = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ2Vj_aiZs3dnsGq4hdKKHSpRMRApWWQPDsgop3pBXqUvJyjxx9M8AwGKM3r-G84Hz7o5v0AlP0r?gv=true';
 
@@ -58,7 +59,7 @@ const offerings = [
       <p class="consulting__label">Consulting</p>
       <h1 class="consulting__title">Talks, webinars, and paid advisory</h1>
       <p class="consulting__lede">
-        I work with founders, executives, and product and engineering leaders on the problems AI creates for the business: shipping faster without growing headcount in lockstep, managing risk when models face customers, freeing people for judgment instead of grunt work, and knowing whether the investment is actually paying off. Book a talk, webinar, or advisory session below.
+        I work with founders, executives, and product and engineering leaders on the problems AI creates for the business: shipping faster without growing headcount in lockstep, managing risk when models face customers, freeing people for judgment instead of grunt work, and knowing whether the investment is actually paying off. Book a talk, webinar, or advisory session below, or start with my latest talk on spending decision energy where it matters.
       </p>
     </header>
 
@@ -82,6 +83,24 @@ const offerings = [
           </li>
         ))}
       </ul>
+    </section>
+
+    <section class="consulting__talk container" aria-labelledby="talk-heading">
+      <h2 id="talk-heading" class="consulting__section-title">Featured talk</h2>
+      <div class="talk-card">
+        <a class="talk-card__image" href="/work/decisioning-scales-with-energy/">
+          <img src="/images/decisioning/paths-fan.png" alt="" width="1600" height="900" loading="lazy" />
+        </a>
+        <div class="talk-card__copy">
+          <h3 class="talk-card__title">Decisioning Scales with Energy</h3>
+          <p class="talk-card__text">Every decision burns energy: compute, attention, spend and time. This talk shows how to spend it where it matters, how people and AI agents make decisions cheaper with every lap, and how to choose direction when there are more paths than ever. It’s a good starting point for a talk or workshop with your team.</p>
+          <p class="talk-card__links">
+            <a href={deckUrl} target="_blank" rel="noopener noreferrer">Open the slides</a>
+            <span aria-hidden="true">·</span>
+            <a href="/work/decisioning-scales-with-energy/">Read the summary</a>
+          </p>
+        </div>
+      </div>
     </section>
 
     <section class="consulting__booking container" id="book" aria-labelledby="booking-heading">
@@ -173,6 +192,61 @@ const offerings = [
     margin: 0 auto;
     padding-top: var(--space-8);
     padding-bottom: var(--space-8);
+  }
+
+  .consulting__talk {
+    max-width: 960px;
+    margin: 0 auto;
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-8);
+  }
+
+  .talk-card {
+    display: grid;
+    grid-template-columns: minmax(220px, 46%) 1fr;
+    gap: var(--space-5);
+    align-items: center;
+    padding: var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    background: var(--color-bg-elevated);
+  }
+
+  .talk-card__image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background: #ffffff;
+  }
+
+  .talk-card__title {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin: 0 0 var(--space-3);
+  }
+
+  .talk-card__text {
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+    margin: 0 0 var(--space-4);
+  }
+
+  .talk-card__links {
+    display: flex;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+    margin: 0;
+  }
+
+  .talk-card__links a {
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+
+  @media (max-width: 720px) {
+    .talk-card { grid-template-columns: 1fr; }
   }
 
   .consulting__booking {
