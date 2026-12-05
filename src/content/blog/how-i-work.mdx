@@ -1,6 +1,6 @@
 ---
 title: "How I Work Right Now: Agent Seats, a Work Registry, and Two Sonos Fives"
-description: "A look at my actual daily setup: four Claude Ultra seats, a work registry that passes items between agents and humans like a hot potato, GCP for CI and deploys, two MacBooks for iOS, and the soundtrack underneath it all."
+description: "A look at my actual daily setup: four Claude Ultra seats, a work registry that passes items between agents and humans like a hot potato, GCP for CI and deploys, two MacBooks and local simulators for iOS, the one piece still missing, and the soundtrack underneath it all."
 publishedAt: 2026-12-05
 tags:
   - AI Agents
@@ -25,7 +25,7 @@ People keep asking what my day actually looks like now that most of my engineeri
 
 **GCP.** Every pull request on the backend triggers Cloud Build, which fans the test suite out across Linux Docker containers. Vertex AI handles models on the Google side, and GCP is where verified work deploys.
 
-**Two MacBooks.** The iOS app needs real compile and test cycles on real hardware. Two machines means one can be building or running the simulator while the other is on a different branch.
+**Two MacBooks and local iOS simulators.** The iOS app needs real compile and test cycles on real hardware. The simulators run locally on the MacBooks, so agents can check a UI change without a device in hand. Two machines means one can be building or running simulators while the other is on a different branch.
 
 **The soundtrack.** Two Sonos Five speakers and a Spotify playlist on repeat. Not technically part of the system, but definitely part of the workday.
 
@@ -43,6 +43,10 @@ A few things I've learned running it this way:
 - **Break work down early.** Big items stall. Splitting them into child items small enough for one session to finish is what keeps four seats busy instead of four seats waiting.
 - **Keep humans on the irreversible steps.** Agents brainstorm, plan, build, test and review. I approve plans, read the reviews and merge. Deploys follow the plan that was approved, not whatever the last agent thought was a good idea.
 - **Close the loop.** The last stage is measuring whether the outcome happened. When it didn't, that's not a failure of the system; it's the next work item.
+
+## What's missing
+
+A good local LLM. Everything in the agent column today is a hosted model. I'd like a local model in the loop for the cheap, high-volume jobs (triage, summarizing logs, first-pass review) and for anything I'd rather not send off the machine. I haven't found a setup that's good enough to earn a seat yet. If you have one you trust, I want to hear about it.
 
 ## What it costs
 

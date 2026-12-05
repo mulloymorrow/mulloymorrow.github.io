@@ -6,19 +6,21 @@
  * Edit the arrays below to change what the diagram shows.
  */
 
-type Node = { name: string; detail: string; count?: string };
+type Node = { name: string; detail: string; count?: string; gap?: boolean };
 
 const seats: Node[] = [
   { name: 'Claude Ultra', count: '×4', detail: 'Four Anthropic accounts at $200/mo each. Parallel Claude Code sessions, each with its own persona and context.' },
   { name: 'Clawdbot', detail: 'Always-on bot agent that picks up and nudges work between sessions.' },
   { name: 'Google Antigravity', detail: "Google's agentic IDE, a second opinion and a second pair of hands." },
+  { name: 'Local LLM', gap: true, detail: "Still missing. I haven't found a local model setup good enough to put in the loop." },
 ];
 
 const compute: Node[] = [
   { name: 'GCP Cloud Build', detail: 'Every backend pull request fans out into Linux Docker containers that run the test suite.' },
   { name: 'Vertex AI', detail: 'Models and AI services on GCP.' },
   { name: 'GCP deploy', detail: 'Where verified work ships to production.' },
-  { name: 'MacBook', count: '×2', detail: 'Compile, simulator and device testing for the iOS app.' },
+  { name: 'MacBook', count: '×2', detail: 'Compile and on-device testing for the iOS app.' },
+  { name: 'iOS Simulators', detail: 'Run locally on the MacBooks, so agents can check UI changes without a device.' },
 ];
 
 const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review', 'PR', 'Deploy', 'Measure'];
@@ -45,8 +47,8 @@ const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review'
     <section class="wsd-lane wsd-seats" aria-label="Agent seats">
       <h4 class="wsd-lane-title">Agent seats</h4>
       {seats.map((n) => (
-        <div class="wsd-node">
-          <span class="wsd-tag">Agent</span>
+        <div class:list={['wsd-node', { 'wsd-node--gap': n.gap }]}>
+          <span class:list={['wsd-tag', { 'wsd-tag--gap': n.gap }]}>{n.gap ? 'Gap' : 'Agent'}</span>
           <span class="wsd-name">{n.name}{n.count && <span class="wsd-count">{n.count}</span>}</span>
           <span class="wsd-detail">{n.detail}</span>
         </div>
@@ -144,6 +146,14 @@ const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review'
   }
   .wsd-node--human { --c: var(--wsd-human); }
   .wsd-node--infra { --c: var(--wsd-infra); }
+  .wsd-node--gap {
+    --c: var(--color-text-muted);
+    background: transparent;
+    border-style: dashed;
+    border-left-style: dashed;
+  }
+  .wsd-node--gap .wsd-name { color: var(--color-text-secondary); }
+  .wsd-tag--gap { color: var(--color-text-muted); }
   .wsd-node--hub {
     border: 1px solid var(--color-accent);
     border-left-width: 3px;
