@@ -76,9 +76,37 @@ const offerings = [
       <p class="consulting__label">Consulting</p>
       <h1 class="consulting__title">Talks, webinars, and paid advisory</h1>
       <p class="consulting__lede">
-        I work with founders, executives, and product and engineering leaders on the problems AI creates for the business: shipping faster without growing headcount in lockstep, scaling LLMs and ML in products, product development and operations, building recommendation and ML systems that hold up in production, managing risk when models face customers, freeing people for judgment instead of grunt work, and knowing whether the investment is actually paying off. Book a talk, webinar, or advisory session below, or start with one of my talks: spending decision energy where it matters, or putting AI agents safely in front of customers in regulated industries.
+        I help founders and product and engineering leaders with the problems AI creates for the business: shipping faster without hiring in lockstep, putting AI in front of customers safely, and proving the investment pays off. Book a talk, webinar or advisory session, or start with one of the talks below.
+      </p>
+      <p class="consulting__cta">
+        <a class="consulting__chat" href={bookingPageUrl} target="_blank" rel="noopener noreferrer" data-booking-open>Let's chat</a>
       </p>
     </header>
+
+    <dialog class="booking-dialog" id="booking-dialog" aria-label="Book a conversation with Mulloy Morrow">
+      <div class="booking-dialog__head">
+        <span class="booking-dialog__title">Book a conversation</span>
+        <button type="button" class="booking-dialog__close" data-booking-close aria-label="Close">×</button>
+      </div>
+      <iframe class="booking-dialog__frame" data-src={bookingEmbedUrl} title="Book a conversation with Mulloy Morrow"></iframe>
+    </dialog>
+    <script is:inline>
+      (function() {
+        var dialog = document.getElementById('booking-dialog');
+        var open = document.querySelector('[data-booking-open]');
+        if (!dialog || !open || typeof dialog.showModal !== 'function') return;
+        var frame = dialog.querySelector('iframe');
+        open.addEventListener('click', function(e) {
+          e.preventDefault();
+          if (!frame.src) frame.src = frame.dataset.src;
+          dialog.showModal();
+          document.documentElement.style.overflow = 'hidden';
+        });
+        dialog.querySelector('[data-booking-close]').addEventListener('click', function() { dialog.close(); });
+        dialog.addEventListener('click', function(e) { if (e.target === dialog) dialog.close(); });
+        dialog.addEventListener('close', function() { document.documentElement.style.overflow = ''; });
+      })();
+    </script>
 
     <section class="consulting__talk container" aria-labelledby="talk-heading">
       <h2 id="talk-heading" class="consulting__section-title">Featured talks</h2>
@@ -107,6 +135,18 @@ const offerings = [
             <a href={fiveLayerDeckUrl} target="_blank" rel="noopener noreferrer">Open the slides</a>
             <span aria-hidden="true">·</span>
             <a href="/work/five-layer-defense/">Read the summary</a>
+          </p>
+        </div>
+      </div>
+      <div class="talk-card">
+        <a class="talk-card__image" href="/work/spotify-presentation/">
+          <img src="/images/spotify/talk-card.png" alt="" width="1600" height="900" loading="lazy" />
+        </a>
+        <div class="talk-card__copy">
+          <h3 class="talk-card__title">Reinventing Spotify’s Discovery</h3>
+          <p class="talk-card__text">How the Spotify Home feed was rebuilt for 600M+ users: two-stage retrieval and ranking across music, podcasts and audiobooks, a company-wide lifetime-value metric, and the operating model behind a $10M-a-month margin lift. Available as a leadership narrative or a technical deep dive.</p>
+          <p class="talk-card__links">
+            <a href="/work/spotify-presentation/">View the slides</a>
           </p>
         </div>
       </div>
@@ -218,6 +258,32 @@ const offerings = [
     margin: 0;
   }
 
+  .consulting__cta {
+    margin: var(--space-6) 0 0;
+  }
+
+  .consulting__chat {
+    display: inline-block;
+    padding: 12px 26px;
+    border-radius: 999px;
+    background: #F04A22;
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .consulting__chat:hover {
+    background: #d63d18;
+  }
+
+  .booking-dialog { position: fixed; inset: 0; margin: auto; width: min(1100px, calc(100vw - 32px)); height: min(820px, calc(100dvh - 32px)); max-width: none; max-height: none; padding: 0; border: 0; border-radius: 16px; background: #ffffff; color: #1f2937; color-scheme: light; overflow: hidden; box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45); }
+  .booking-dialog[open] { display: flex; flex-direction: column; }
+  .booking-dialog::backdrop { background: rgba(8, 8, 12, 0.72); backdrop-filter: blur(2px); }
+  .booking-dialog__head { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px 12px 24px; border-bottom: 1px solid #e5e7eb; }
+  .booking-dialog__title { font-weight: 600; color: #111111; }
+  .booking-dialog__close { width: 36px; height: 36px; border: 0; border-radius: 999px; background: #f3f4f6; color: #111111; font-size: 22px; line-height: 1; cursor: pointer; }
+  .booking-dialog__close:hover { background: #e5e7eb; }
+  .booking-dialog__frame { flex: 1; width: 100%; border: 0; background: #ffffff; }
   .consulting__offerings {
     max-width: 960px;
     margin: 0 auto;
