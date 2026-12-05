@@ -1,6 +1,9 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Footer from '../../components/Footer.astro';
+import LinerHead from '../../components/LinerHead.astro';
+import StyleSwitch from '../../components/StyleSwitch.astro';
+import '../../styles/liner.css';
 const deckUrl = 'https://claude.ai/artifact/AiZ4kwEY7zBUjR61fELbsE';
 const bookingPageUrl = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ3Ne5A2TEsWIIGzEI1aw74pxSIB-T5SLUmi0uTo--Up0eknZCSxrJI4LkgmrO8CEVjwiJWFnnwa';
 const bookingEmbedUrl = `${bookingPageUrl}?gv=true`;
@@ -13,6 +16,7 @@ const bookingEmbedUrl = `${bookingPageUrl}?gv=true`;
   ogImage="https://mulloymorrow.com/images/decisioning/og-decisioning.png"
   ogImageAlt="Decisioning scales with energy — a tech talk by Mulloy Morrow"
 >
+  <LinerHead slot="head" />
   <main class="article">
     <div class="article__background">
       <div class="article__blob article__blob--1"></div>
@@ -21,6 +25,7 @@ const bookingEmbedUrl = `${bookingPageUrl}?gv=true`;
     </div>
 
     <article class="container">
+      <StyleSwitch />
       <header class="article__header">
         <nav class="article__nav">
           <a href="/" class="article__back">
@@ -46,6 +51,12 @@ const bookingEmbedUrl = `${bookingPageUrl}?gv=true`;
         <a class="deck-card" href={deckUrl} target="_blank" rel="noopener">
           <span class="deck-card__frame">
             <img class="deck-card__image" src="/images/decisioning/paths-fan.png" alt="" width="1600" height="900" loading="lazy" />
+            <span class="lsleeve" aria-hidden="true">
+              <span class="lsleeve__disc lsleeve__disc--orange" style="left:0;top:8%;width:52%"></span>
+              <span class="lsleeve__disc lsleeve__disc--teal" style="left:24%;top:8%;width:52%"></span>
+              <span class="lsleeve__disc lsleeve__disc--orange" style="left:48%;top:8%;width:46%"></span>
+              <span class="lsleeve__code">MM-01</span>
+            </span>
             <span class="deck-card__cover">
               <span class="deck-card__title">Decisioning scales<br /><span class="deck-card__accent">with energy</span></span>
               <span class="deck-card__subtitle">Decisions are data. Deciding costs energy. That energy can be optimized.</span>

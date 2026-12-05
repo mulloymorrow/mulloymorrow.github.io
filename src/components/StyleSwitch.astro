@@ -1,0 +1,73 @@
+---
+// Liner notes / Classic switch. The choice is shared across every page that offers it.
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+<div class={`style-switch ${className}`} role="group" aria-label="Page style">
+  <span class="style-switch__label">Style</span>
+  <button type="button" class="style-switch__btn" data-style="liner" aria-pressed="true">Liner notes</button>
+  <button type="button" class="style-switch__btn" data-style="classic" aria-pressed="false">Classic</button>
+</div>
+<script is:inline>
+  (function () {
+    var html = document.documentElement;
+    var buttons = document.querySelectorAll('.style-switch__btn');
+    function sync() {
+      var liner = html.classList.contains('style-liner');
+      buttons.forEach(function (b) {
+        b.setAttribute('aria-pressed', String((b.getAttribute('data-style') === 'liner') === liner));
+      });
+    }
+    buttons.forEach(function (b) {
+      if (b.dataset.bound) return;
+      b.dataset.bound = '1';
+      b.addEventListener('click', function () {
+        var style = b.getAttribute('data-style');
+        html.classList.toggle('style-liner', style === 'liner');
+        try {
+          localStorage.setItem('site-style', style);
+          localStorage.removeItem('consulting-style');
+        } catch (e) {}
+        sync();
+      });
+    });
+    sync();
+  })();
+</script>
+
+<style>
+  .style-switch {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+  }
+  .style-switch__label {
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-right: var(--space-1);
+  }
+  .style-switch__btn {
+    min-height: 36px;
+    padding: 0 14px;
+    border: 1px solid var(--color-border-hover);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--color-text-secondary);
+    font: inherit;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+  }
+  .style-switch__btn:hover { color: var(--color-text-primary); border-color: var(--color-accent); }
+  .style-switch__btn[aria-pressed='true'] {
+    background: var(--color-text-primary);
+    border-color: var(--color-text-primary);
+    color: var(--color-bg-primary);
+  }
+  .style-switch__btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+</style>

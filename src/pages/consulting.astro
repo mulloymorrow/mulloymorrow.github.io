@@ -1,6 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Footer from '../components/Footer.astro';
+import LinerHead from '../components/LinerHead.astro';
+import StyleSwitch from '../components/StyleSwitch.astro';
+import '../styles/liner.css';
 import ConsultingVisual from '../components/ConsultingVisual.astro';
 
 const title = 'Consulting | Mulloy Morrow';
@@ -65,29 +68,14 @@ const offerings = [
 ---
 
 <Layout title={title} description={description} canonicalUrl={canonicalUrl}>
-  <Fragment slot="head">
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-    <script is:inline>
-      (function () {
-        var style = 'liner';
-        try { if (localStorage.getItem('consulting-style') === 'classic') style = 'classic'; } catch (e) {}
-        if (style === 'liner') document.documentElement.classList.add('style-liner');
-      })();
-    </script>
-  </Fragment>
+  <LinerHead slot="head" />
   <div class="consulting-page">
     <nav class="breadcrumb container" aria-label="Breadcrumb">
       <a href="/">Home</a>
       <span class="breadcrumb__separator" aria-hidden="true">/</span>
       <span class="breadcrumb__current">Consulting</span>
     </nav>
-    <div class="style-switch container" role="group" aria-label="Page style">
-      <span class="style-switch__label">Style</span>
-      <button type="button" class="style-switch__btn" data-style="liner" aria-pressed="true">Liner notes</button>
-      <button type="button" class="style-switch__btn" data-style="classic" aria-pressed="false">Classic</button>
-    </div>
+    <StyleSwitch class="container" />
 
     <header class="consulting__header container">
       <div class="liner-art" aria-hidden="true">
@@ -130,28 +118,6 @@ const offerings = [
         dialog.addEventListener('close', function() { document.documentElement.style.overflow = ''; });
       })();
     </script>
-    <script is:inline>
-      (function () {
-        var html = document.documentElement;
-        var buttons = document.querySelectorAll('.style-switch__btn');
-        function sync() {
-          var liner = html.classList.contains('style-liner');
-          buttons.forEach(function (b) {
-            b.setAttribute('aria-pressed', String((b.getAttribute('data-style') === 'liner') === liner));
-          });
-        }
-        buttons.forEach(function (b) {
-          b.addEventListener('click', function () {
-            var style = b.getAttribute('data-style');
-            html.classList.toggle('style-liner', style === 'liner');
-            try { localStorage.setItem('consulting-style', style); } catch (e) {}
-            sync();
-          });
-        });
-        sync();
-      })();
-    </script>
-
     <section class="consulting__talk container" aria-labelledby="talk-heading">
       <h2 id="talk-heading" class="consulting__section-title">Featured talks</h2>
       <div class="talk-card">
@@ -596,77 +562,13 @@ const offerings = [
     }
   }
 
-  /* ---------- Style switch (both styles) ---------- */
-  .style-switch {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: var(--space-2);
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-  }
-  .style-switch__label {
-    color: var(--color-text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    margin-right: var(--space-1);
-  }
-  .style-switch__btn {
-    min-height: 36px;
-    padding: 0 14px;
-    border: 1px solid var(--color-border-hover);
-    border-radius: 999px;
-    background: transparent;
-    color: var(--color-text-secondary);
-    font: inherit;
-    letter-spacing: 0.04em;
-    cursor: pointer;
-  }
-  .style-switch__btn:hover { color: var(--color-text-primary); border-color: var(--color-accent); }
-  .style-switch__btn[aria-pressed='true'] {
-    background: var(--color-text-primary);
-    border-color: var(--color-text-primary);
-    color: var(--color-bg-primary);
-  }
-  .style-switch__btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
-
   /* Liner-only pieces stay hidden in the classic style */
   .liner-art,
   .sleeve,
   .talk-card__kicker,
   .liner-credits { display: none; }
 
-  /* ---------- Liner notes style (default) ---------- */
-  :global(:root.style-liner),
-  :global(:root.style-liner.theme-warm) {
-    --color-bg-primary: #f2ece0;
-    --color-bg-secondary: #e9e1d1;
-    --color-bg-surface: #f8f4ec;
-    --color-bg-elevated: #f8f4ec;
-    --color-bg-hover: #ece4d4;
-    --color-accent: #006a70;
-    --color-accent-dim: #00575c;
-    --color-accent-glow: rgba(255, 106, 43, 0.14);
-    --color-text-primary: #13302f;
-    --color-text-secondary: #2c403f;
-    --color-text-muted: #5c5649;
-    --color-border: #c9c0ad;
-    --color-border-hover: #13302f;
-    --gradient-bg: none;
-    --shadow-lg: 0 12px 24px rgba(19, 48, 47, 0.12);
-    --font-heading: 'Archivo Black', 'Space Grotesk', system-ui, sans-serif;
-    --font-body: 'DM Sans', 'Inter', system-ui, sans-serif;
-    --font-mono: 'IBM Plex Mono', 'JetBrains Mono', monospace;
-  }
-  /* The light/dark switch doesn't apply to this paper style */
-  :global(html.style-liner .theme-toggle-wrapper) { display: none; }
-  :global(html.style-liner .nav-floating) {
-    background: rgba(242, 236, 224, 0.94) !important;
-    border-color: #13302f !important;
-  }
-  :global(html.style-liner .nav-floating .nav-icon),
-  :global(html.style-liner .nav-floating .nav-link) { color: #13302f !important; }
-
+  /* ---------- Liner notes style (shared tokens live in src/styles/liner.css) ---------- */
   :global(html.style-liner) .breadcrumb a { color: var(--color-text-primary); }
 
   /* Header: copy left, record sleeve right */
