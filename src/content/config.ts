@@ -11,6 +11,8 @@ const blog = defineCollection({
     image: z.string().optional(),
     imageAlt: z.string().optional(),
     draft: z.boolean().default(false),
+    /** Optional "Also read" links; when set, they replace the default essay list. */
+    related: z.array(z.object({ title: z.string(), href: z.string() })).optional(),
   }),
 });
 

@@ -3,8 +3,8 @@ import { coffeeIcon } from '../data/icons';
 
 /**
  * System map of Mulloy's daily working setup.
- * Static (no JS). Desktop: three lanes feeding a central registry.
- * Mobile: lanes stack vertically with down arrows.
+ * "Me" and the fuel cards are shared; the setups below switch by tab.
+ * Tabs need a few lines of JS; without it the first setup shows.
  * Edit the arrays below to change what the diagram shows.
  */
 
@@ -22,11 +22,15 @@ const fuel = {
   playlistId: '37i9dQZF1EIg9T5j8MS8aN',
   spotifyLogo: '/logos/spotify.png',
   coffeeUrl: 'https://buymeacoffee.com/mulloymorrow',
-  // A burrito is priced at two coffees. Until a "Burrito" item exists on
-  // Buy Me a Coffee, this opens the same page and the label asks for 2 coffees.
-  // Paste the item's direct link here once it's created.
+  // A burrito is meant to cost two coffees. Until a "Burrito" item exists on
+  // Buy Me a Coffee, this opens the same page. Paste the item's direct link here once it's created.
   burritoUrl: 'https://buymeacoffee.com/mulloymorrow',
+  // Both QR codes open buymeacoffee.com/mulloymorrow (colour on paper, mono in dark mode).
+  qrColor: '/images/qr/buymeacoffee-color.png',
+  qrMono: '/images/qr/buymeacoffee-mono.png',
 };
+const focusUrl = 'https://open.spotify.com/genre/0JQ5DAqbMKFCbimwdOYlsl'; // Spotify's public Focus category
+const talkUrl = '/work/decisioning-scales-with-energy/';
 const playlistEmbed = `https://open.spotify.com/embed/playlist/${fuel.playlistId}?utm_source=generator&theme=0`;
 
 const seats: Node[] = [
@@ -45,40 +49,94 @@ const compute: Node[] = [
 
 const governance = ['Rules', 'Laws', 'Tests', 'Code owners', 'Risk tiers', 'Skills repo', 'Design systems'];
 
+// Lighter setups, shown in the other tabs.
+type Simple = { id: string; label: string; blurb: string; seats: Node[]; hardware: Node[] };
+const simpleSetups: Simple[] = [
+  {
+    id: 'consulting',
+    label: 'Consulting & personal',
+    blurb: 'Consulting work and personal projects run on one machine.',
+    seats: [
+      { name: 'Claude Ultra', detail: "Anthropic's $200/mo plan, running Claude Code sessions." },
+      { name: 'Grok Bot', detail: 'Orchestrator. Spins up agents to build features, run code reviews and fix bugs.' },
+    ],
+    hardware: [{ name: 'Mac mini', detail: 'A single Mac mini for consulting and personal projects.' }],
+  },
+  {
+    id: 'small',
+    label: 'Small projects',
+    blurb: 'Smaller personal projects, like this website.',
+    seats: [
+      { name: 'Claude Ultra', detail: "Anthropic's $200/mo plan, running Claude Code sessions." },
+      { name: 'Grok Bot', detail: 'Orchestrator. Spins up agents to build features, run code reviews and fix bugs.' },
+      { name: 'Claude Pro', count: '×1', detail: 'One Claude Pro account, shared across both devices.' },
+    ],
+    hardware: [
+      { name: 'MacBook', detail: 'Builds and ships small projects like this site.' },
+      { name: 'Phone', detail: 'The same Claude account, away from the desk.' },
+    ],
+  },
+];
+
 const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review', 'PR', 'Deploy', 'Measure'];
 ---
 
 <figure class="diagram-embed wsd" aria-labelledby="wsd-title">
   <figcaption class="wsd-head">
     <span id="wsd-title" class="wsd-title">My workday, as a system</span>
-    <span class="wsd-sub">A governance layer sets what agents may do on their own. Agent seats pull work from the registries; compute verifies and ships it. I sit on top, running on music, Brazilian coffee and Mexican burritos.</span>
+    <span class="wsd-sub">I stay the same, and so does the fuel. Pick a setup to see what runs underneath.</span>
   </figcaption>
 
-  <div class="wsd-grid">
+  <div class="wsd-top">
     <!-- Me -->
     <div class="wsd-me">
       <div class="wsd-node wsd-node--human">
         <span class="wsd-tag wsd-tag--human">Human</span>
         <span class="wsd-name">Me</span>
-        <span class="wsd-detail">Sets outcomes, approves plans, reviews PRs and designs, makes the calls agents shouldn't.</span>
+        <span class="wsd-detail">Spends my energy on the novel, the new and the ambiguous: the decisions no rule covers yet. Agents route everything else to the cheapest decider that's good enough, and bring me novel decisions with the evidence and context to make them. My job is connecting agents to human judgement. <a class="wsd-inline-link" href={talkUrl}>From my talk, Decisioning Scales with Energy →</a></span>
       </div>
       <div class="wsd-fuel" aria-label="What keeps me going">
         <figure class="wsd-fuel-card wsd-fuel-card--music">
           <figcaption class="wsd-fuel-label"><img class="wsd-logo" src={fuel.spotifyLogo} alt="" width="16" height="16" loading="lazy" />On the speakers · 2× Sonos Five</figcaption>
           <iframe src={playlistEmbed} title="Spotify playlist: what's playing while I work" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+          <a class="wsd-inline-link" href={focusUrl} target="_blank" rel="noopener noreferrer">More focus music on Spotify →</a>
         </figure>
         <div class="wsd-fuel-card wsd-fuel-card--coffee">
           <span class="wsd-fuel-label"><span class="wsd-icon" aria-hidden="true" set:html={coffeeIcon} />Fuel</span>
           <span class="wsd-name">Brazilian coffee &amp; Mexican burritos</span>
           <span class="wsd-detail">The other things this whole system runs on. If the post helped, top up the tank.</span>
+          <div class="wsd-cta-wrap">
           <div class="wsd-cta-row">
             <a class="wsd-coffee-btn" href={fuel.coffeeUrl} target="_blank" rel="noopener noreferrer"><span class="wsd-icon wsd-icon--btn" aria-hidden="true" set:html={coffeeIcon} />Buy me a coffee</a>
-            <a class="wsd-coffee-btn wsd-coffee-btn--alt" href={fuel.burritoUrl} target="_blank" rel="noopener noreferrer"><span class="wsd-emoji" aria-hidden="true">🌯</span>Buy me a burrito<span class="wsd-btn-note">2 coffees</span></a>
+            <a class="wsd-coffee-btn wsd-coffee-btn--alt" href={fuel.burritoUrl} target="_blank" rel="noopener noreferrer"><span class="wsd-emoji" aria-hidden="true">🌯</span>Buy me a burrito</a>
           </div>
+          <button type="button" class="wsd-qr-thumb" data-qr-open aria-label="Show the Buy Me a Coffee QR code larger">
+            <img class="wsd-qr wsd-qr--color" src={fuel.qrColor} alt="" width="64" height="64" loading="lazy" />
+            <img class="wsd-qr wsd-qr--mono" src={fuel.qrMono} alt="" width="64" height="64" loading="lazy" />
+          </button>
+          </div>
+          <dialog class="wsd-qr-dialog" aria-label="Buy Me a Coffee QR code">
+            <img class="wsd-qr wsd-qr--color" src={fuel.qrColor} alt="QR code that opens buymeacoffee.com/mulloymorrow" width="320" height="320" loading="lazy" />
+            <img class="wsd-qr wsd-qr--mono" src={fuel.qrMono} alt="QR code that opens buymeacoffee.com/mulloymorrow" width="320" height="320" loading="lazy" />
+            <p class="wsd-qr-caption">Scan to buy me a coffee or a burrito</p>
+            <button type="button" class="wsd-coffee-btn" data-qr-close>Close</button>
+          </dialog>
         </div>
       </div>
-      <span class="wsd-arrow wsd-arrow--down" aria-hidden="true">writes the rules · creates &amp; claims work ↓</span>
+      <span class="wsd-arrow wsd-arrow--down" aria-hidden="true">judgement ↓ · ↑ evidence &amp; novel decisions</span>
     </div>
+  </div>
+
+  <div class="wsd-tabs" role="tablist" aria-label="Setups">
+    <button type="button" role="tab" class="wsd-tab" id="wsd-tab-company" aria-controls="wsd-panel-company" aria-selected="true">Product &amp; engineering</button>
+    {simpleSetups.map((t) => (
+      <button type="button" role="tab" class="wsd-tab" id={`wsd-tab-${t.id}`} aria-controls={`wsd-panel-${t.id}`} aria-selected="false" tabindex="-1">{t.label}</button>
+    ))}
+  </div>
+
+  <div class="wsd-panel" role="tabpanel" id="wsd-panel-company" aria-labelledby="wsd-tab-company">
+  <p class="wsd-panel-blurb">The company where I run product and engineering.</p>
+  <div class="wsd-grid">
 
     <!-- Governance -->
     <section class="wsd-gov" aria-label="Governance layer">
@@ -137,9 +195,70 @@ const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review'
         </div>
       ))}
     </section>
-
   </div>
+  </div>
+
+  {simpleSetups.map((t) => (
+    <div class="wsd-panel" role="tabpanel" id={`wsd-panel-${t.id}`} aria-labelledby={`wsd-tab-${t.id}`} hidden>
+      <p class="wsd-panel-blurb">{t.blurb}</p>
+      <div class="wsd-simple">
+        {t.seats.length > 0 && (
+          <section class="wsd-lane" aria-label="Agent seats">
+            <h4 class="wsd-lane-title">Agent seats</h4>
+            {t.seats.map((n) => (
+              <div class="wsd-node">
+                <span class="wsd-tag">Agent</span>
+                <span class="wsd-name">{n.name}{n.count && <span class="wsd-count">{n.count}</span>}</span>
+                <span class="wsd-detail">{n.detail}</span>
+              </div>
+            ))}
+          </section>
+        )}
+        <section class="wsd-lane" aria-label="Hardware">
+          <h4 class="wsd-lane-title">Hardware</h4>
+          {t.hardware.map((n) => (
+            <div class="wsd-node wsd-node--infra">
+              <span class="wsd-tag wsd-tag--infra">Infra</span>
+              <span class="wsd-name">{n.name}{n.count && <span class="wsd-count">{n.count}</span>}</span>
+              <span class="wsd-detail">{n.detail}</span>
+            </div>
+          ))}
+        </section>
+      </div>
+    </div>
+  ))}
 </figure>
+
+<script>
+  document.querySelectorAll('.wsd').forEach((root) => {
+    const dialog = root.querySelector<HTMLDialogElement>('.wsd-qr-dialog');
+    root.querySelector('[data-qr-open]')?.addEventListener('click', () => dialog?.showModal());
+    root.querySelector('[data-qr-close]')?.addEventListener('click', () => dialog?.close());
+    // Clicking the backdrop (outside the dialog box) closes it too.
+    dialog?.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const select = (tab: HTMLButtonElement) => {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        const panel = root.querySelector<HTMLElement>(`#${t.getAttribute('aria-controls')}`);
+        if (panel) panel.hidden = !on;
+      });
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab));
+      tab.addEventListener('keydown', (e) => {
+        const key = (e as KeyboardEvent).key;
+        if (key !== 'ArrowRight' && key !== 'ArrowLeft') return;
+        const next = tabs[(i + (key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        select(next);
+        next.focus();
+      });
+    });
+  });
+</script>
 
 <style>
   .wsd {
@@ -223,6 +342,40 @@ const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review'
     text-transform: uppercase;
     opacity: 0.8;
   }
+  .wsd-cta-wrap { display: flex; align-items: flex-end; gap: 12px; margin-top: auto; }
+  .wsd-cta-wrap .wsd-cta-row { flex: 1; min-width: 0; }
+  .wsd-qr { display: block; margin: 0 !important; border-radius: 4px !important; max-width: 100%; height: auto; }
+  .wsd-qr--mono { display: none; }
+  :global(html:not(.theme-warm)) .wsd-qr--color { display: none; }
+  :global(html:not(.theme-warm)) .wsd-qr--mono { display: block; }
+  .wsd-qr-thumb {
+    flex: none;
+    padding: 4px;
+    background: #fff;
+    border: 1px solid var(--color-border-hover);
+    border-radius: 6px;
+    cursor: zoom-in;
+    line-height: 0;
+  }
+  .wsd-qr-thumb:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  .wsd-qr-thumb .wsd-qr { width: 64px; height: 64px; }
+  .wsd-qr-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto !important;
+    height: fit-content;
+    border: 1.5px solid var(--color-text-primary);
+    border-radius: 8px;
+    padding: 20px;
+    background: #fff;
+    color: #13302f;
+    text-align: center;
+    max-width: min(92vw, 380px);
+  }
+  .wsd-qr-dialog::backdrop { background: rgba(8, 26, 25, 0.6); }
+  .wsd-qr-dialog .wsd-qr { width: 320px; max-width: 100%; margin: 0 auto !important; }
+  .wsd-qr-caption { margin: 12px 0 !important; font-size: 0.9rem !important; color: #13302f !important; }
+  .wsd-qr-dialog .wsd-coffee-btn { background: #13302f !important; color: #f2ece0 !important; border: 0; cursor: pointer; margin: 0 auto; }
   .wsd-coffee-btn--alt {
     background: transparent;
     color: var(--color-text-primary) !important;
@@ -231,6 +384,45 @@ const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review'
   .wsd-coffee-btn:hover { background: #ff6a2b; color: #13302f !important; }
   @container (min-width: 560px) {
     .wsd-fuel { grid-template-columns: 1fr 1fr; }
+  }
+
+  .wsd-top { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+  .wsd-inline-link {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.72rem;
+    color: var(--color-accent) !important;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .wsd-detail .wsd-inline-link { display: inline-block; margin-top: 4px; }
+  .wsd-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .wsd-tab {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--color-border-hover);
+    background: transparent;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
+  }
+  .wsd-tab[aria-selected='true'] { background: var(--color-text-primary); color: var(--color-bg-primary); border-color: var(--color-text-primary); }
+  .wsd-tab:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  .wsd-panel[hidden] { display: none; }
+  .wsd-panel-blurb { margin: 0 0 12px !important; font-size: 0.85rem !important; color: var(--color-text-secondary); }
+  .wsd-simple { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @container (min-width: 560px) {
+    .wsd-simple { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
   .wsd-lane, .wsd-hub { display: flex; flex-direction: column; gap: 8px; margin: 0; }
@@ -370,13 +562,11 @@ const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review'
     .wsd-grid {
       grid-template-columns: 1fr auto 1.25fr auto 1fr;
       grid-template-areas:
-        'me me me me me'
         'gov gov gov gov gov'
         'seats a1 hub a2 compute';
       column-gap: 10px;
       row-gap: 14px;
     }
-    .wsd-me { grid-area: me; }
     .wsd-gov { grid-area: gov; }
     .wsd-seats { grid-area: seats; }
     .wsd-a1 { grid-area: a1; }
@@ -438,6 +628,11 @@ const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review'
   :global(html.style-liner) .wsd-coffee-btn { background: var(--ln-ink); color: var(--ln-paper) !important; }
   :global(html.style-liner) .wsd-coffee-btn--alt { background: transparent; color: var(--ln-ink) !important; box-shadow: inset 0 0 0 1.5px var(--ln-ink); }
   :global(html.style-liner) .wsd-coffee-btn:hover { background: #ff6a2b; color: #13302f !important; box-shadow: none; }
+  :global(html.style-liner) .wsd-tab { border-color: var(--ln-ink); color: var(--ln-ink); border-radius: 2px; }
+  :global(html.style-liner) .wsd-tab[aria-selected='true'] { background: var(--ln-ink); color: var(--ln-paper); }
+  :global(html.style-liner) .wsd-tabs { border-bottom-color: var(--ln-rule); }
+  :global(html.style-liner) .wsd-inline-link { color: var(--ln-accent-text) !important; }
+  :global(html.style-liner) .wsd-panel-blurb { color: var(--ln-ink-soft); }
   :global(html.style-liner) .wsd-stage { color: var(--ln-ink); }
   :global(html.style-liner) .wsd-stage-sep { color: #ff6a2b; }
   :global(html.style-liner) .wsd-arrow { color: var(--ln-proof); }
