@@ -1,0 +1,20 @@
+import { test, expect } from '@playwright/test';
+import { pages, styles, useStyle } from './pages';
+
+// Screenshot comparison against committed baselines in tests/visual.spec.ts-snapshots/.
+// Refresh them after an intended design change: run the CI workflow with "update screenshots",
+// or locally with `npx playwright test tests/visual.spec.ts --update-snapshots`
+// (baselines are made on Linux in CI, so local ones from macOS won't match).
+for (const style of styles) {
+  for (const p of pages.filter((x) => x.name !== 'home')) {
+    test(`visual: ${p.name} (${style})`, async ({ page }) => {
+      await useStyle(page, style);
+      await page.goto(p.path, { waitUntil: 'networkidle' });
+      await page.evaluate(() => document.fonts.ready);
+      await expect(page).toHaveScreenshot(`${p.name}-${style}.png`, {
+        fullPage: true,
+        mask: [page.locator('iframe'), page.locator('video')],
+      });
+    });
+  }
+}

@@ -37,7 +37,7 @@
   {/if}
 
   <div class="tab-toggle" role="tablist" aria-label="Demo selector">
-    <span class="tab-pill" class:right={activeTab === 'discover'} aria-hidden></span>
+    <span class="tab-pill" class:right={activeTab === 'discover'} aria-hidden="true"></span>
     <button
       type="button"
       role="tab"

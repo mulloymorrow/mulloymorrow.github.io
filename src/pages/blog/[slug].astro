@@ -3,7 +3,6 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Footer from '../../components/Footer.astro';
 import { standaloneEssays } from '../../data/writing';
-import { standaloneEssays } from '../../data/writing';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -106,6 +105,12 @@ const articleSchema = {
     <div class="blog-post__content container">
       <Content />
     </div>
+    <script is:inline>
+      // Wide tables scroll sideways on phones; make them reachable by keyboard.
+      document.querySelectorAll('.blog-post__content table').forEach(function (t) {
+        if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '0');
+      });
+    </script>
 
     <footer class="blog-post__footer container">
       <div class="blog-post__author">

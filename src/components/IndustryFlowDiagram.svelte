@@ -145,12 +145,13 @@
   </div>
 
   <div class="flow-body">
-    <ol
-      class="flow-steps"
+    <div
+      class="flow-panel"
       id={panelId}
       role="tabpanel"
       aria-labelledby={`${panelId}-${activeFlow === 'education' ? 'edu' : 'emg'}`}
     >
+    <ol class="flow-steps">
       {#each nodes as node, i (activeFlow + i)}
         {@const c = node.color ?? (node.layer ? LAYER[node.layer] : 'var(--color-border-hover)')}
         <li class={`flow-step ${node.kind}`} style={`--c: ${c}`}>
@@ -167,6 +168,7 @@
         </li>
       {/each}
     </ol>
+    </div>
 
     <div class="budget">
       <div class="budget-title">Reliability budget allocation</div>

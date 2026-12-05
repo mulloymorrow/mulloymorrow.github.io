@@ -92,12 +92,6 @@
     isExpanded = !isExpanded;
   }
   
-  function handleKeydown(event: KeyboardEvent) {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      toggle();
-    }
-  }
 </script>
 
 <div class="timeline-card" class:expanded={isExpanded}>
@@ -106,13 +100,13 @@
     <div class="timeline-line"></div>
   </div>
   
+  <!-- Clicking anywhere on the card toggles it for mouse users; keyboard and
+       screen-reader users get the real button at the bottom. -->
+  <!-- svelte-ignore a11y_click_events_have_key_events -->
+  <!-- svelte-ignore a11y_no_static_element_interactions -->
   <div 
     class="timeline-content"
-    role="button"
-    tabindex="0"
     on:click={toggle}
-    on:keydown={handleKeydown}
-    aria-expanded={isExpanded}
   >
     <div class="timeline-header">
       <div class="timeline-meta">
@@ -336,7 +330,12 @@
         </div>
       {/if}
 
-      <div class="timeline-expand-hint">
+      <button
+        type="button"
+        class="timeline-expand-hint"
+        aria-expanded={isExpanded}
+        on:click|stopPropagation={toggle}
+      >
         <span>{isExpanded ? 'Click to collapse' : 'Click to expand'}</span>
         <svg 
           class="timeline-chevron" 
@@ -351,7 +350,7 @@
         >
           <path d="M6 9l6 6 6-6"/>
         </svg>
-      </div>
+      </button>
     </div>
     
     {#if isExpanded}
@@ -770,6 +769,11 @@
   }
 
   .timeline-expand-hint {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
     display: flex;
     align-items: center;
     gap: 0.5rem;

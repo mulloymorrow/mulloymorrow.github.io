@@ -64,7 +64,7 @@ const offerings = [
     help: 'I work with leaders on causal metrics and experimentation so AI and personalization investments can be judged by long-term business impact, not just short-term engagement.',
     proof: 'At Spotify I created the User-LTV metric, adopted company-wide as the north star for long-term causal impact (Investor Day 2022). The Home personalization work drove a $10M/month lift in user margins, a 26% boost in discovery, and a $4M/year cost cut.',
   },
-];
+] as const;
 ---
 
 <Layout title={title} description={description} canonicalUrl={canonicalUrl}>
@@ -122,8 +122,8 @@ const offerings = [
       <h2 id="talk-heading" class="consulting__section-title">Featured talks</h2>
       <div class="talk-card">
         <a class="talk-card__image" href="/work/decisioning-scales-with-energy/">
-          <img src="/images/decisioning/paths-fan.png" alt="" width="1600" height="900" loading="lazy" />
-          <span class="sleeve" aria-hidden="true">
+          <img src="/images/decisioning/paths-fan.png" alt="Decisioning Scales with Energy talk" width="1600" height="900" loading="lazy" />
+          <span class="sleeve">
             <span class="sleeve__disc sleeve__disc--orange" style="left:10%;top:14%;width:46%"></span>
             <span class="sleeve__disc sleeve__disc--teal" style="left:30%;top:14%;width:46%"></span>
             <span class="sleeve__disc sleeve__disc--orange" style="left:50%;top:14%;width:40%"></span>
@@ -144,8 +144,8 @@ const offerings = [
       </div>
       <div class="talk-card">
         <a class="talk-card__image" href="/work/five-layer-defense/">
-          <img src="/images/five-layer/layers-stack.png" alt="" width="1600" height="900" loading="lazy" />
-          <span class="sleeve" aria-hidden="true">
+          <img src="/images/five-layer/layers-stack.png" alt="Five Layers of Defense for AI Agents talk" width="1600" height="900" loading="lazy" />
+          <span class="sleeve">
             <span class="sleeve__bar" style="left:12%;right:12%;top:10%"></span>
             <span class="sleeve__bar" style="left:16%;right:16%;top:22%"></span>
             <span class="sleeve__bar sleeve__bar--hot" style="left:20%;right:20%;top:34%"></span>
@@ -168,8 +168,8 @@ const offerings = [
       </div>
       <div class="talk-card">
         <a class="talk-card__image" href="/work/spotify-presentation/">
-          <img src="/images/spotify/talk-card.png" alt="" width="1600" height="900" loading="lazy" />
-          <span class="sleeve" aria-hidden="true">
+          <img src="/images/spotify/talk-card.png" alt="Reinventing Spotify’s Discovery talk" width="1600" height="900" loading="lazy" />
+          <span class="sleeve">
             <span class="sleeve__disc sleeve__disc--teal" style="left:18%;top:8%;width:64%"></span>
             <span class="sleeve__ring" style="left:30%;top:20%;width:40%"></span>
             <span class="sleeve__dot" style="left:44%;top:34%;width:12%"></span>
@@ -308,14 +308,14 @@ const offerings = [
     display: inline-block;
     padding: 12px 26px;
     border-radius: 999px;
-    background: #F04A22;
+    background: #c9361a;
     color: #ffffff;
     font-weight: 600;
     text-decoration: none;
   }
 
   .consulting__chat:hover {
-    background: #d63d18;
+    background: #b03314;
   }
 
   .booking-dialog { position: fixed; inset: 0; margin: auto; width: min(1100px, calc(100vw - 32px)); height: min(820px, calc(100dvh - 32px)); max-width: none; max-height: none; padding: 0; border: 0; border-radius: 16px; background: #ffffff; color: #1f2937; color-scheme: light; overflow: hidden; box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45); }
@@ -569,7 +569,7 @@ const offerings = [
   .liner-credits { display: none; }
 
   /* ---------- Liner notes style (shared tokens live in src/styles/liner.css) ---------- */
-  :global(html.style-liner) .breadcrumb a { color: var(--color-text-primary); }
+  :global(html.style-liner) .breadcrumb a { color: var(--color-text-primary); text-decoration: underline; text-underline-offset: 3px; }
 
   /* Header: copy left, record sleeve right */
   :global(html.style-liner) .consulting__header {
