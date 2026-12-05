@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Footer from '../../components/Footer.astro';
+import Glyph from '../../components/Glyph.astro';
 const deckUrl = 'https://claude.ai/artifact/AiZ4kwEY7zBUjR61fELbsE';
 const bookingPageUrl = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ3Ne5A2TEsWIIGzEI1aw74pxSIB-T5SLUmi0uTo--Up0eknZCSxrJI4LkgmrO8CEVjwiJWFnnwa';
 const bookingEmbedUrl = `${bookingPageUrl}?gv=true`;
@@ -102,11 +103,11 @@ const bookingEmbedUrl = `${bookingPageUrl}?gv=true`;
         <section class="talk-section">
           <h2>The talk in five parts</h2>
           <ol class="talk-acts">
-            <li><strong>The cost of deciding</strong>Every decision burns compute, attention, spend and time. How much depends on how much data we already have.</li>
-            <li><strong>What reasoning is</strong>Energy spent to reduce uncertainty: framing the question, inferring from what we have, and acquiring only the data that pays for itself.</li>
-            <li><strong>Making decisions cheaper</strong>Route each decision to the cheapest decider that’s good enough, and build the foundation that holds up the small decisions above it.</li>
-            <li><strong>Choosing direction</strong>When paths are cheap, coordination is the cost. Prune by reach, destination, role and cost to find the one path worth taking.</li>
-            <li><strong>Measure and act</strong>Log every decision with its expected outcome, let the flywheel turn them into rules, and watch where decision energy actually goes.</li>
+            <li><Glyph name="meter" /><strong>The cost of deciding</strong><span class="talk-act__body">Every decision burns compute, attention, spend and time. How much depends on how much data we already have.</span></li>
+            <li><Glyph name="spark" /><strong>What reasoning is</strong><span class="talk-act__body">Energy spent to reduce uncertainty: framing the question, inferring from what we have, and acquiring only the data that pays for itself.</span></li>
+            <li><Glyph name="fork" /><strong>Making decisions cheaper</strong><span class="talk-act__body">Route each decision to the cheapest decider that’s good enough, and build the foundation that holds up the small decisions above it.</span></li>
+            <li><Glyph name="balance" /><strong>Choosing direction</strong><span class="talk-act__body">When paths are cheap, coordination is the cost. Prune by reach, destination, role and cost to find the one path worth taking.</span></li>
+            <li><Glyph name="target" /><strong>Measure and act</strong><span class="talk-act__body">Log every decision with its expected outcome, let the flywheel turn them into rules, and watch where decision energy actually goes.</span></li>
           </ol>
         </section>
       </div>

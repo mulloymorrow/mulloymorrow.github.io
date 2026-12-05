@@ -1,0 +1,11 @@
+---
+// Decorative Liner-notes glyph. Names live in src/lib/glyphs.mjs.
+import { glyphSvg, layersShapes } from '../lib/glyphs.mjs';
+interface Props { name: string; layer?: number; class?: string }
+const { name, layer, class: extra = '' } = Astro.props;
+const svg = glyphSvg(name, {
+  className: `glyph glyph--${name} ${extra}`.trim(),
+  shapes: name === 'layers' && layer ? layersShapes(layer) : undefined,
+});
+---
+<Fragment set:html={svg} />

@@ -494,3 +494,173 @@ html.style-liner.style-liner:root .breadcrumb a { color: var(--ln-ink); text-dec
   text-transform: uppercase; color: var(--ln-accent-text);
 }
 .home-head__aside a { color: var(--ln-accent-text); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ─────────────────────────────────────────────────────────────
+   Long-read glyphs (src/lib/glyphs.mjs, rehype-glyphs.mjs, Glyph.astro)
+   ───────────────────────────────────────────────────────────── */
+.glyph { display: block; flex: none; width: 2.75rem; height: 2.75rem; color: var(--ln-ink); overflow: visible; }
+.glyph .k, .glyph .d, .glyph .kw, .glyph .ko, .glyph .k-inv { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.glyph .k { stroke: currentColor; }
+.glyph .d { stroke: currentColor; stroke-dasharray: 3 4; }
+.glyph .kw { stroke: currentColor; stroke-width: 3.5; }
+.glyph .ko { stroke: #ff6a2b; stroke-width: 3.5; }
+.glyph .k-inv { stroke: var(--ln-paper); }
+.glyph .kf { fill: currentColor; }
+.glyph .o { fill: #ff6a2b; }
+.glyph .t { fill: #00838a; }
+.glyph .vb { mix-blend-mode: multiply; }
+html.style-liner:not(.theme-warm) .glyph .vb { mix-blend-mode: screen; }
+
+/* h2 / layer h3 with a glyph */
+html.style-liner.style-liner:root .glyph-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+html.style-liner.style-liner:root .glyph-head .glyph-head__text { min-width: 0; }
+html.style-liner.style-liner:root .glyph-head--sm .glyph { width: 2rem; height: 2rem; }
+
+/* Section-code chips: H.2.1, 3, P14 */
+html.style-liner.style-liner:root .sec-code {
+  display: inline-block;
+  margin-right: 0.6em;
+  padding: 0.15em 0.5em;
+  vertical-align: 0.15em;
+  font-family: var(--font-mono);
+  font-size: 0.6em;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  color: var(--ln-paper);
+  background: var(--ln-ink);
+}
+
+/* Part dividers: numbered disc + eyebrow + title */
+html.style-liner.style-liner:root .blog-post__content .part-head,
+html.style-liner.style-liner:root .philosophy__content .part-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  margin: var(--space-6) 0 var(--space-8);
+  padding: var(--space-6) 0;
+  border-top: 1.5px solid var(--ln-rule-strong);
+  border-bottom: 1px solid var(--ln-rule);
+  color: var(--ln-ink);
+  font-size: var(--text-2xl);
+}
+html.style-liner.style-liner:root .part-head__disc {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ff6a2b 0 28%, var(--ln-ink) 29% 100%);
+  color: var(--ln-paper);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #13302f;
+}
+html.style-liner.style-liner:root .part-head__text { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+html.style-liner.style-liner:root .part-head__eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ln-accent-text);
+}
+html.style-liner.style-liner:root .part-head__title { line-height: 1.15; }
+
+/* TL;DR key points become numbered cards */
+html.style-liner.style-liner:root .blog-post__content ul.glyph-points,
+html.style-liner.style-liner:root .philosophy__content ul.glyph-points {
+  list-style: none;
+  padding: 0;
+  counter-reset: pt;
+  display: grid;
+  gap: var(--space-4);
+}
+html.style-liner.style-liner:root ul.glyph-points > li {
+  counter-increment: pt;
+  position: relative;
+  margin: 0;
+  padding: var(--space-5) var(--space-5) var(--space-5) 4.25rem;
+  background: var(--ln-card);
+  border: 1px solid var(--ln-rule);
+  border-left: 4px solid #ff6a2b;
+}
+html.style-liner.style-liner:root ul.glyph-points > li:nth-child(2) { border-left-color: #00838a; }
+html.style-liner.style-liner:root ul.glyph-points > li:nth-child(3) { border-left-color: var(--ln-ink); }
+html.style-liner.style-liner:root ul.glyph-points > li::before {
+  content: counter(pt, decimal-leading-zero);
+  position: absolute;
+  left: var(--space-4);
+  top: var(--space-5);
+  width: auto; height: auto; background: none; border-radius: 0;
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--ln-ink);
+}
+
+/* Section breaks: three discs instead of a hairline */
+html.style-liner.style-liner:root .blog-post__content hr,
+html.style-liner.style-liner:root .philosophy__content hr {
+  height: 14px;
+  border: 0;
+  margin: var(--space-12) auto;
+  background:
+    radial-gradient(circle 7px at 7px 7px, #ff6a2b 98%, transparent) 0 0 / 14px 14px no-repeat,
+    radial-gradient(circle 7px at 7px 7px, #00838a 98%, transparent) 22px 0 / 14px 14px no-repeat,
+    radial-gradient(circle 7px at 7px 7px, var(--ln-ink) 98%, transparent) 44px 0 / 14px 14px no-repeat;
+  width: 58px;
+}
+
+/* Blockquotes get a quote mark glyph */
+html.style-liner.style-liner:root .blog-post__content blockquote,
+html.style-liner.style-liner:root .philosophy__content blockquote {
+  position: relative;
+  padding-left: 4.5rem;
+  border-left: 0;
+  border-top: 1.5px solid var(--ln-rule-strong);
+  background: var(--ln-sleeve);
+}
+html.style-liner.style-liner:root .blog-post__content blockquote::before,
+html.style-liner.style-liner:root .philosophy__content blockquote::before {
+  content: '';
+  position: absolute;
+  left: var(--space-5);
+  top: var(--space-5);
+  width: 2rem; height: 2rem;
+  background:
+    radial-gradient(circle 7px at 7px 7px, #ff6a2b 98%, transparent) 0 0 / 16px 16px no-repeat,
+    radial-gradient(circle 7px at 7px 7px, #00838a 98%, transparent) 16px 0 / 16px 16px no-repeat;
+}
+
+/* Talk tracklists: a glyph per act */
+html.style-liner.style-liner:root .talk-acts li:has(.glyph) {
+  grid-template-columns: 4.5rem 3.25rem minmax(0, 1fr);
+}
+html.style-liner.style-liner:root .talk-acts li .glyph {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  width: 2.75rem; height: 2.75rem;
+}
+html.style-liner.style-liner:root .talk-acts li:has(.glyph) strong,
+html.style-liner.style-liner:root .talk-acts li:has(.glyph) .talk-act__body { grid-column: 3; }
+
+/* Case-study section titles */
+html.style-liner.style-liner:root .section-title.glyph-head { justify-content: flex-start; }
+
+@media (max-width: 600px) {
+  .glyph { width: 2.25rem; height: 2.25rem; }
+  html.style-liner.style-liner:root .glyph-head { gap: var(--space-3); align-items: flex-start; }
+  html.style-liner.style-liner:root .part-head__disc { width: 3.25rem; height: 3.25rem; font-size: 0.75rem; }
+  html.style-liner.style-liner:root .blog-post__content .part-head { font-size: var(--text-xl); gap: var(--space-4); }
+  html.style-liner.style-liner:root ul.glyph-points > li { padding-left: 3.5rem; }
+  html.style-liner.style-liner:root .talk-acts li:has(.glyph) { grid-template-columns: 3rem 2.5rem minmax(0, 1fr); column-gap: var(--space-3); }
+  html.style-liner.style-liner:root .talk-acts li .glyph { width: 2.25rem; height: 2.25rem; }
+}

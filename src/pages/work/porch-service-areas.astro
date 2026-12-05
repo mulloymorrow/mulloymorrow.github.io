@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Footer from '../../components/Footer.astro';
+import Glyph from '../../components/Glyph.astro';
 ---
 
 <Layout 
@@ -43,7 +44,7 @@ import Footer from '../../components/Footer.astro';
       <div class="article__content">
         <!-- Problem Statement -->
         <section class="content-section">
-          <h2 class="section-title">The Problem</h2>
+          <h2 class="section-title glyph-head"><Glyph name="alert" /><span class="glyph-head__text">The Problem</span></h2>
           <div class="problem-context">
             <p>Porch.com connects homeowners with local service professionals—electricians, plumbers, roofers, painters, and more. When a homeowner searches for help, the platform needs to rank professionals by relevance, availability, and <strong>proximity</strong>.</p>
             
@@ -87,7 +88,7 @@ import Footer from '../../components/Footer.astro';
 
         <!-- Approach -->
         <section class="content-section">
-          <h2 class="section-title">The Approach</h2>
+          <h2 class="section-title glyph-head"><Glyph name="fork" /><span class="glyph-head__text">The Approach</span></h2>
           <p class="section-intro">We combined multiple unsupervised learning techniques to build a service area scoring system that improves with each completed job.</p>
           
           <div class="approach-grid">
@@ -140,7 +141,7 @@ import Footer from '../../components/Footer.astro';
 
         <!-- Technical Methods -->
         <section class="content-section">
-          <h2 class="section-title">Technical Methods</h2>
+          <h2 class="section-title glyph-head"><Glyph name="grid" /><span class="glyph-head__text">Technical Methods</span></h2>
           
           <div class="method-section">
             <h3 class="method-title">Unsupervised Clustering for Service Boundaries</h3>
@@ -229,7 +230,7 @@ import Footer from '../../components/Footer.astro';
 
         <!-- Impact -->
         <section class="content-section">
-          <h2 class="section-title">Impact</h2>
+          <h2 class="section-title glyph-head"><Glyph name="meter" /><span class="glyph-head__text">Impact</span></h2>
           <div class="impact-grid">
             <div class="impact-card">
               <div class="impact-card__metric">↑ Search Relevance</div>
