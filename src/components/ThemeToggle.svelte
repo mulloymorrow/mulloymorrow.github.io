@@ -28,7 +28,7 @@
     mounted = true;
 
     // Keep the icon right when something else changes the mode
-    // (the visitor's system switching to dark at night, or the Style switch).
+    // (the visitor's system switching to dark at night).
     const observer = new MutationObserver(() => {
       theme = document.documentElement.classList.contains('theme-warm') ? 'light' : 'dark';
     });
