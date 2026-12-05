@@ -1,8 +1,25 @@
 ---
+import { getAlbum, sized, fadeKeyframes } from '../../data/album';
+
+// A small version of the Beyond Work album carousel.
+const album = await getAlbum();
+const photos = album.photos.map((u) => sized(u, 600, 400));
+const keyframes = fadeKeyframes('bt-fade', photos.length);
 ---
 <section class="section beyond-teaser" aria-label="Beyond work">
   <div class="container">
+    {keyframes && <style is:inline set:html={keyframes}></style>}
     <a class="bt" href="/beyond/">
+      <span class:list={['bt__photos', { 'bt__photos--carousel': photos.length > 1 }]} style={`--n: ${photos.length}`} aria-hidden="true">
+        {photos.length
+          ? photos.map((src, i) => (
+              <img src={src} alt="" width="600" height="400" loading="lazy" decoding="async" referrerpolicy="no-referrer" style={`--i: ${i}`} />
+            ))
+          : (<>
+              <span class="d d--t" style="left:10%;top:16%;width:46%"></span>
+              <span class="d d--o" style="left:40%;top:30%;width:44%"></span>
+            </>)}
+      </span>
       <span class="bt__text">
         <span class="bt__eyebrow">Side B</span>
         <span class="bt__title">Beyond work</span>
@@ -14,11 +31,32 @@
 </section>
 
 <style>
-  .bt { display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: center; justify-content: space-between; background: var(--ln-sleeve); border: 1.5px solid var(--ln-rule-strong); padding: var(--space-8); color: var(--ln-ink); text-decoration: none; transition: box-shadow 150ms ease; }
+  .bt { display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: center; background: var(--ln-sleeve); border: 1.5px solid var(--ln-rule-strong); padding: var(--space-6); color: var(--ln-ink); text-decoration: none; transition: box-shadow 150ms ease; }
   .bt:hover { box-shadow: 8px 8px 0 var(--ln-rule-strong); }
-  .bt__text { display: flex; flex-direction: column; gap: var(--space-2); }
+
+  .bt__photos { position: relative; flex: none; width: 210px; aspect-ratio: 3 / 2; overflow: hidden; background: #e9e1d1; border: 1.5px solid var(--ln-rule-strong); }
+  .bt__photos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .bt__photos--carousel img { opacity: 0; animation: bt-fade calc(var(--n) * 4s) linear infinite; animation-delay: calc(var(--i) * 4s - 0.6s); }
+  .bt__photos--carousel img:first-child { opacity: 1; }
+  .bt:hover .bt__photos--carousel img,
+  .bt:focus-visible .bt__photos--carousel img { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) {
+    .bt__photos--carousel img { animation: none; opacity: 0; }
+    .bt__photos--carousel img:first-child { opacity: 1; }
+  }
+  .bt__photos .d { position: absolute; aspect-ratio: 1; border-radius: 50%; mix-blend-mode: multiply; }
+  .bt__photos .d--o { background: #ff6a2b; }
+  .bt__photos .d--t { background: #00838a; }
+
+  .bt__text { flex: 1 1 260px; display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
   .bt__eyebrow { font-family: var(--font-mono); font-size: var(--text-sm); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ln-accent-text); }
   .bt__title { font-family: var(--font-heading); font-size: clamp(1.75rem, 4vw, 2.25rem); text-transform: uppercase; line-height: 1; }
   .bt__desc { color: var(--ln-ink-soft); }
   .bt__cta { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; background: var(--ln-ink); color: var(--ln-paper); border-radius: 999px; font-weight: 700; }
+
+  @media (max-width: 600px) {
+    .bt { padding: var(--space-4); gap: var(--space-4); }
+    .bt__photos { width: 100%; aspect-ratio: 2 / 1; }
+    .bt__text { flex-basis: 100%; }
+  }
 </style>
