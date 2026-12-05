@@ -1,0 +1,448 @@
+---
+import { coffeeIcon } from '../data/icons';
+
+/**
+ * System map of Mulloy's daily working setup.
+ * Static (no JS). Desktop: three lanes feeding a central registry.
+ * Mobile: lanes stack vertically with down arrows.
+ * Edit the arrays below to change what the diagram shows.
+ */
+
+/**
+ * Logos: set `logo` to a file in public/logos/ to show a brand mark beside a name.
+ * Use each company's official asset from its press or brand page, e.g.
+ * claude.svg, grok.svg, cursor.svg, antigravity.svg, gcp.svg, apple.svg, sonos.svg.
+ * Boxes without a logo render exactly as before.
+ */
+type Node = { name: string; detail: string; count?: string; gap?: boolean; logo?: string };
+
+// Fuel cards under "Me". Swap playlistId for the playlist to share
+// (the ID from open.spotify.com/playlist/<ID>).
+const fuel = {
+  playlistId: '37i9dQZF1EIg9T5j8MS8aN',
+  spotifyLogo: '/logos/spotify.png',
+  coffeeUrl: 'https://buymeacoffee.com/mulloymorrow',
+  // A burrito is priced at two coffees. Until a "Burrito" item exists on
+  // Buy Me a Coffee, this opens the same page and the label asks for 2 coffees.
+  // Paste the item's direct link here once it's created.
+  burritoUrl: 'https://buymeacoffee.com/mulloymorrow',
+};
+const playlistEmbed = `https://open.spotify.com/embed/playlist/${fuel.playlistId}?utm_source=generator&theme=0`;
+
+const seats: Node[] = [
+  { name: 'Claude Ultra', count: '×4', detail: 'Four Anthropic accounts at $200/mo each. Parallel Claude Code sessions, each with its own persona and context.' },
+  { name: 'Grok Bot', detail: 'Orchestrator. Spins up Cursor agents to build features, run code reviews and fix bugs.' },
+  { name: 'Cursor IDE', detail: 'Where the agents Grok Bot launches do the work: builds, code reviews, bug fixes.' },
+  { name: 'Google Antigravity', detail: "Google's agentic IDE, a second opinion and a second pair of hands." },
+  { name: 'Local LLM', gap: true, detail: "Still missing. I haven't found a local model setup good enough to put in the loop." },
+];
+
+const compute: Node[] = [
+  { name: 'GCP Cloud Build', detail: 'Every backend pull request fans out into Linux Docker containers that run the test suite.' },
+  { name: 'GCP deploy', detail: 'Where verified work ships to production.' },
+  { name: 'MacBooks + iOS Simulators', detail: 'Two MacBooks compile and test the iOS app, running local simulators so agents can check UI changes without a device.' },
+];
+
+const governance = ['Rules', 'Laws', 'Tests', 'Code owners', 'Risk tiers', 'Skills repo', 'Design systems'];
+
+const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review', 'PR', 'Deploy', 'Measure'];
+---
+
+<figure class="diagram-embed wsd" aria-labelledby="wsd-title">
+  <figcaption class="wsd-head">
+    <span id="wsd-title" class="wsd-title">My workday, as a system</span>
+    <span class="wsd-sub">A governance layer sets what agents may do on their own. Agent seats pull work from the registries; compute verifies and ships it. I sit on top, running on music, Brazilian coffee and Mexican burritos.</span>
+  </figcaption>
+
+  <div class="wsd-grid">
+    <!-- Me -->
+    <div class="wsd-me">
+      <div class="wsd-node wsd-node--human">
+        <span class="wsd-tag wsd-tag--human">Human</span>
+        <span class="wsd-name">Me</span>
+        <span class="wsd-detail">Sets outcomes, approves plans, reviews PRs and designs, makes the calls agents shouldn't.</span>
+      </div>
+      <div class="wsd-fuel" aria-label="What keeps me going">
+        <figure class="wsd-fuel-card wsd-fuel-card--music">
+          <figcaption class="wsd-fuel-label"><img class="wsd-logo" src={fuel.spotifyLogo} alt="" width="16" height="16" loading="lazy" />On the speakers · 2× Sonos Five</figcaption>
+          <iframe src={playlistEmbed} title="Spotify playlist: what's playing while I work" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+        </figure>
+        <div class="wsd-fuel-card wsd-fuel-card--coffee">
+          <span class="wsd-fuel-label"><span class="wsd-icon" aria-hidden="true" set:html={coffeeIcon} />Fuel</span>
+          <span class="wsd-name">Brazilian coffee &amp; Mexican burritos</span>
+          <span class="wsd-detail">The other things this whole system runs on. If the post helped, top up the tank.</span>
+          <div class="wsd-cta-row">
+            <a class="wsd-coffee-btn" href={fuel.coffeeUrl} target="_blank" rel="noopener noreferrer"><span class="wsd-icon wsd-icon--btn" aria-hidden="true" set:html={coffeeIcon} />Buy me a coffee</a>
+            <a class="wsd-coffee-btn wsd-coffee-btn--alt" href={fuel.burritoUrl} target="_blank" rel="noopener noreferrer"><span class="wsd-emoji" aria-hidden="true">🌯</span>Buy me a burrito<span class="wsd-btn-note">2 coffees</span></a>
+          </div>
+        </div>
+      </div>
+      <span class="wsd-arrow wsd-arrow--down" aria-hidden="true">writes the rules · creates &amp; claims work ↓</span>
+    </div>
+
+    <!-- Governance -->
+    <section class="wsd-gov" aria-label="Governance layer">
+      <div class="wsd-gov-head">
+        <span class="wsd-tag wsd-tag--gov">Governance</span>
+        <span class="wsd-name">The guardrails agents work inside</span>
+      </div>
+      <div class="wsd-gov-chips">
+        {governance.map((g) => <span class="wsd-gov-chip">{g}</span>)}
+      </div>
+      <span class="wsd-detail">Code owners and risk tiers decide what an agent can do on its own, and what checks and evidence have to exist before it does something riskier. A shared skills repository gives every agent the same playbook, and design systems codify how anything user-facing should look. Clear limits are what let agents work autonomously.</span>
+    </section>
+
+    <!-- Agent seats -->
+    <section class="wsd-lane wsd-seats" aria-label="Agent seats">
+      <h4 class="wsd-lane-title">Agent seats</h4>
+      {seats.map((n) => (
+        <div class:list={['wsd-node', { 'wsd-node--gap': n.gap }]}>
+          <span class:list={['wsd-tag', { 'wsd-tag--gap': n.gap }]}>{n.gap ? 'Gap' : 'Agent'}</span>
+          <span class="wsd-name">{n.logo && <img class="wsd-logo" src={n.logo} alt="" width="18" height="18" loading="lazy" />}{n.name}{n.count && <span class="wsd-count">{n.count}</span>}</span>
+          <span class="wsd-detail">{n.detail}</span>
+        </div>
+      ))}
+    </section>
+
+    <span class="wsd-arrow wsd-arrow--side wsd-a1" aria-hidden="true"><span>pull work <br />⇄ <br />hand back</span></span>
+
+    <!-- Registry hub -->
+    <section class="wsd-hub" aria-label="Registries">
+      <h4 class="wsd-lane-title">The registries</h4>
+      <div class="wsd-node wsd-node--hub">
+        <span class="wsd-name">Agent Work Registry</span>
+        <span class="wsd-detail">Every work item carries its expected outcome, how we'll measure it, how we'll verify it and how it deploys. Items get passed like a hot potato between agents and humans.</span>
+        <div class="wsd-stages" aria-label="Work item stages">
+          {stages.map((s, i) => (
+            <span class="wsd-stage">{s}{i < stages.length - 1 && <span class="wsd-stage-sep" aria-hidden="true">→</span>}</span>
+          ))}
+        </div>
+      </div>
+      <div class="wsd-node wsd-node--legal">
+        <span class="wsd-name">Legal Registry</span>
+        <span class="wsd-detail">Gates what reaches the end consumer, not what gets built. Tracks the legal decisions a release depends on and the evidence each one needs.</span>
+      </div>
+    </section>
+
+    <span class="wsd-arrow wsd-arrow--side wsd-a2" aria-hidden="true"><span>run tests <br />⇄ <br />results</span></span>
+
+    <!-- Compute -->
+    <section class="wsd-lane wsd-compute" aria-label="Build, verify and ship">
+      <h4 class="wsd-lane-title">Build, verify, ship</h4>
+      {compute.map((n) => (
+        <div class="wsd-node wsd-node--infra">
+          <span class="wsd-tag wsd-tag--infra">Infra</span>
+          <span class="wsd-name">{n.logo && <img class="wsd-logo" src={n.logo} alt="" width="18" height="18" loading="lazy" />}{n.name}{n.count && <span class="wsd-count">{n.count}</span>}</span>
+          <span class="wsd-detail">{n.detail}</span>
+        </div>
+      ))}
+    </section>
+
+  </div>
+</figure>
+
+<style>
+  .wsd {
+    --wsd-agent: var(--color-accent);
+    --wsd-human: var(--color-accent-warm, #f4a261);
+    --wsd-infra: var(--color-accent-cool, #457b9d);
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 2rem 0;
+    font-family: var(--font-body, system-ui);
+    container-type: inline-size;
+  }
+
+  .wsd-head { display: flex; flex-direction: column; gap: 4px; margin-bottom: 18px; }
+  .wsd-title { font-family: var(--font-display, inherit); font-weight: 600; font-size: 1.05rem; color: var(--color-text-primary); }
+  .wsd-sub { font-size: 0.85rem; color: var(--color-text-secondary); line-height: 1.45; }
+
+  .wsd-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .wsd-me { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .wsd-me .wsd-node { max-width: 640px; width: 100%; }
+
+  .wsd-me .wsd-fuel { width: 100%; max-width: 640px; }
+  .wsd-fuel { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .wsd-fuel-card {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px;
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+  }
+  .wsd-fuel-card iframe { display: block; border: 0; border-radius: 12px; }
+  .wsd-fuel-label {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: left !important;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+  .wsd-coffee-btn {
+    align-self: flex-start;
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 18px;
+    border-radius: 999px;
+    background: var(--color-text-primary);
+    color: var(--color-bg-primary) !important;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-decoration: none !important;
+  }
+  .wsd-icon { display: inline-flex; width: 16px; height: 16px; margin-right: 6px; flex: none; }
+  .wsd-icon :global(svg) { width: 100%; height: 100%; }
+  .wsd-icon--btn { width: 18px; height: 18px; margin-right: 8px; }
+  .wsd-cta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+  .wsd-cta-row .wsd-coffee-btn { margin-top: 0; }
+  .wsd-emoji { font-size: 1.05rem; line-height: 1; margin-right: 8px; }
+  .wsd-btn-note {
+    margin-left: 8px;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+  .wsd-coffee-btn--alt {
+    background: transparent;
+    color: var(--color-text-primary) !important;
+    box-shadow: inset 0 0 0 1.5px var(--color-text-primary);
+  }
+  .wsd-coffee-btn:hover { background: #ff6a2b; color: #13302f !important; }
+  @container (min-width: 560px) {
+    .wsd-fuel { grid-template-columns: 1fr 1fr; }
+  }
+
+  .wsd-lane, .wsd-hub { display: flex; flex-direction: column; gap: 8px; margin: 0; }
+  .wsd-lane-title {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.7rem !important;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted) !important;
+    margin: 0 !important;
+  }
+
+  .wsd-node {
+    --c: var(--wsd-agent);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 10px 12px;
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--c);
+    border-radius: 8px;
+  }
+  .wsd-node--human { --c: var(--wsd-human); }
+  .wsd-node--infra { --c: var(--wsd-infra); }
+  .wsd-node--gap {
+    --c: var(--color-text-muted);
+    background: transparent;
+    border-style: dashed;
+    border-left-style: dashed;
+  }
+  .wsd-node--gap .wsd-name { color: var(--color-text-secondary); }
+  .wsd-tag--gap { color: var(--color-text-muted); }
+  .wsd-gov {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 14px;
+    border: 1px solid var(--color-border-hover);
+    border-radius: 8px;
+    background: var(--color-bg-elevated);
+  }
+  .wsd-gov-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .wsd-gov-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .wsd-gov-chip {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.72rem;
+    padding: 2px 9px;
+    border: 1px solid var(--color-border-hover);
+    border-radius: 999px;
+    color: var(--color-text-primary);
+  }
+  .wsd-tag--gov { color: var(--color-text-primary); }
+  .wsd-node--legal { --c: var(--wsd-human); }
+  .wsd-node--hub {
+    border: 1px solid var(--color-accent);
+    border-left-width: 3px;
+    box-shadow: 0 0 0 4px var(--color-accent-glow);
+    padding: 14px;
+  }
+
+  .wsd-tag {
+    align-self: flex-start;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 1px 6px;
+    border-radius: 4px;
+    color: var(--wsd-agent);
+    border: 1px solid currentColor;
+  }
+  .wsd-tag--human { color: var(--wsd-human); }
+  .wsd-tag--infra { color: var(--wsd-infra); }
+
+  .wsd-name { font-weight: 600; font-size: 0.95rem; color: var(--color-text-primary); }
+  .wsd-count {
+    margin-left: 6px;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.8rem;
+    color: var(--c);
+  }
+  .wsd-logo {
+    display: inline-block;
+    vertical-align: -0.2em;
+    margin: 0 6px 0 0 !important;
+    border-radius: 0 !important;
+    object-fit: contain;
+  }
+  .wsd-sound-item { display: inline-flex; align-items: center; gap: 0.3em; }
+  .wsd-sound-item .wsd-logo { margin-right: 2px; }
+  .wsd-detail { font-size: 0.8rem; line-height: 1.45; color: var(--color-text-secondary); }
+
+  .wsd-stages { display: flex; flex-wrap: wrap; gap: 4px 2px; margin-top: 8px; }
+  .wsd-stage {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.7rem;
+    color: var(--color-text-primary);
+  }
+  .wsd-stage-sep { color: var(--color-accent); margin: 0 4px; }
+
+  .wsd-arrow {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.7rem;
+    color: var(--color-text-muted);
+    text-align: center;
+  }
+  .wsd-arrow--side { display: flex; align-items: center; justify-content: center; }
+  .wsd-arrow--side span { display: inline-block; }
+  /* On narrow screens the side arrows become down arrows */
+  .wsd-arrow--side span br { display: none; }
+
+  .wsd-sound {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px 14px;
+    padding: 10px 14px;
+    border: 1px dashed var(--color-border-hover);
+    border-radius: 8px;
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+  }
+  .wsd-sound-label {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent-secondary, #1db954);
+  }
+  .wsd-sound strong { color: var(--color-text-primary); font-weight: 600; }
+  .wsd-sound-sep { color: var(--color-accent-secondary, #1db954); letter-spacing: 0.15em; }
+
+  @container (min-width: 700px) {
+    .wsd-grid {
+      grid-template-columns: 1fr auto 1.25fr auto 1fr;
+      grid-template-areas:
+        'me me me me me'
+        'gov gov gov gov gov'
+        'seats a1 hub a2 compute';
+      column-gap: 10px;
+      row-gap: 14px;
+    }
+    .wsd-me { grid-area: me; }
+    .wsd-gov { grid-area: gov; }
+    .wsd-seats { grid-area: seats; }
+    .wsd-a1 { grid-area: a1; }
+    .wsd-a2 { grid-area: a2; }
+    .wsd-hub { grid-area: hub; }
+    .wsd-compute { grid-area: compute; }
+    .wsd-arrow--side span br { display: initial; }
+    .wsd-arrow--side { min-width: 64px; line-height: 1.5; }
+  }
+  /* ---------- Liner notes style ---------- */
+  :global(html.style-liner) .wsd {
+    --wsd-agent: #00838a;
+    --wsd-human: #ff6a2b;
+    --wsd-infra: var(--ln-ink);
+    background: var(--ln-card);
+    border: 1.5px solid var(--ln-ink);
+    border-radius: 4px;
+  }
+  :global(html.style-liner) .wsd-title {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    color: var(--ln-ink);
+  }
+  :global(html.style-liner) .wsd-lane-title { color: var(--ln-proof) !important; letter-spacing: 0.12em; }
+  :global(html.style-liner) .wsd-node {
+    background: var(--ln-paper);
+    border: 1px solid var(--ln-rule);
+    border-left: 4px solid var(--c);
+    border-radius: 2px;
+  }
+  :global(html.style-liner) .wsd-node--gap { background: transparent; border: 1.5px dashed var(--ln-muted); border-left-width: 4px; }
+  :global(html.style-liner) .wsd-node--hub {
+    border: 1.5px solid var(--ln-ink);
+    border-left: 6px solid #00838a;
+    box-shadow: 5px 5px 0 #ff6a2b;
+  }
+  :global(html.style-liner) .wsd-name { color: var(--ln-ink); }
+  :global(html.style-liner) .wsd-detail { color: var(--ln-ink-soft); }
+  :global(html.style-liner) .wsd-count { color: var(--ln-accent-text); }
+  :global(html.style-liner) .wsd-tag { border: none; border-radius: 2px; padding: 2px 7px; background: #00838a; color: #f2ece0; }
+  :global(html.style-liner) .wsd-tag--human { background: #ff6a2b; color: #13302f; }
+  :global(html.style-liner) .wsd-tag--infra { background: var(--ln-ink); color: var(--ln-paper); }
+  :global(html.style-liner) .wsd-tag--gap { background: transparent; color: var(--ln-muted); outline: 1px dashed var(--ln-muted); }
+  :global(html.style-liner) .wsd-gov {
+    background: var(--ln-band);
+    border: none;
+    border-radius: 2px;
+    color: var(--ln-band-ink);
+  }
+  :global(html.style-liner) .wsd-gov .wsd-name { color: var(--ln-band-ink); }
+  :global(html.style-liner) .wsd-gov .wsd-detail { color: var(--ln-band-soft); }
+  :global(html.style-liner) .wsd-tag--gov { background: #ff6a2b; color: #13302f; }
+  :global(html.style-liner) .wsd-gov-chip { border-color: var(--ln-band-soft); color: var(--ln-band-ink); border-radius: 2px; }
+  :global(html.style-liner) .wsd-node--legal { border-left-color: #ff6a2b; }
+  :global(html.style-liner) .wsd-fuel-card { background: var(--ln-card); border: 1px solid var(--ln-rule); border-radius: 0; }
+  :global(html.style-liner) .wsd-fuel-label { color: var(--ln-accent-text); }
+  :global(html.style-liner) .wsd-coffee-btn { background: var(--ln-ink); color: var(--ln-paper) !important; }
+  :global(html.style-liner) .wsd-coffee-btn--alt { background: transparent; color: var(--ln-ink) !important; box-shadow: inset 0 0 0 1.5px var(--ln-ink); }
+  :global(html.style-liner) .wsd-coffee-btn:hover { background: #ff6a2b; color: #13302f !important; box-shadow: none; }
+  :global(html.style-liner) .wsd-stage { color: var(--ln-ink); }
+  :global(html.style-liner) .wsd-stage-sep { color: #ff6a2b; }
+  :global(html.style-liner) .wsd-arrow { color: var(--ln-proof); }
+  :global(html.style-liner) .wsd-sound { border: 1.5px dashed var(--ln-ink); border-radius: 2px; background: var(--ln-sleeve); }
+  :global(html.style-liner) .wsd-sound-label,
+  :global(html.style-liner) .wsd-sound-sep { color: var(--ln-accent-text); }
+  :global(html.style-liner) .wsd-sound strong { color: var(--ln-ink); }
+</style>
