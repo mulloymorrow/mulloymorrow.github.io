@@ -176,4 +176,39 @@ const ownerLabel: Record<Owner, string> = {
   @container (min-width: 960px) {
     .wil-track { grid-template-columns: repeat(3, 1fr); }
   }
+  /* ---------- Liner notes style ---------- */
+  :global(html.style-liner) .wil {
+    --wil-agent: #00838a;
+    --wil-human: #ff6a2b;
+    --wil-infra: var(--ln-ink);
+    background: var(--ln-card);
+    border: 1.5px solid var(--ln-ink);
+    border-radius: 4px;
+  }
+  :global(html.style-liner) .wil-title {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    color: var(--ln-ink);
+  }
+  :global(html.style-liner) .wil-contract { border: 1.5px dashed var(--ln-ink); border-radius: 2px; background: var(--ln-sleeve); color: var(--ln-ink); }
+  :global(html.style-liner) .wil-contract > span:not(.wil-contract-label) { background: var(--ln-paper); border-color: var(--ln-ink); }
+  :global(html.style-liner) .wil-contract-label { color: var(--ln-proof); letter-spacing: 0.12em; }
+  :global(html.style-liner) .wil-stage {
+    background: var(--ln-paper);
+    border: 1px solid var(--ln-rule);
+    border-left: 4px solid var(--c);
+    border-radius: 2px;
+  }
+  :global(html.style-liner) .wil-stage--both { border-left-color: #00838a; box-shadow: inset 4px 0 0 #ff6a2b; }
+  :global(html.style-liner) .wil-num { color: var(--ln-proof); }
+  :global(html.style-liner) .wil-name { color: var(--ln-ink); }
+  :global(html.style-liner) .wil-who { color: var(--ln-proof); }
+  :global(html.style-liner) .wil-detail { color: var(--ln-ink-soft); }
+  :global(html.style-liner) .wil-pill { border: none; border-radius: 2px; padding: 2px 7px; background: #00838a; color: #f2ece0; }
+  :global(html.style-liner) .wil-pill--human { background: #ff6a2b; color: #13302f; }
+  :global(html.style-liner) .wil-pill--infra { background: var(--ln-ink); color: var(--ln-paper); }
+  :global(html.style-liner) .wil-pill--both { background: var(--ln-paper); color: var(--ln-ink); border-left: 5px solid #00838a; border-right: 5px solid #ff6a2b; box-shadow: inset 0 0 0 1px var(--ln-ink); }
+  :global(html.style-liner) .wil-loop { color: var(--ln-accent-text); }
 </style>

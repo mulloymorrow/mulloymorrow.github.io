@@ -246,4 +246,47 @@ const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review'
     .wsd-arrow--side span br { display: initial; }
     .wsd-arrow--side { min-width: 64px; line-height: 1.5; }
   }
+  /* ---------- Liner notes style ---------- */
+  :global(html.style-liner) .wsd {
+    --wsd-agent: #00838a;
+    --wsd-human: #ff6a2b;
+    --wsd-infra: var(--ln-ink);
+    background: var(--ln-card);
+    border: 1.5px solid var(--ln-ink);
+    border-radius: 4px;
+  }
+  :global(html.style-liner) .wsd-title {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    color: var(--ln-ink);
+  }
+  :global(html.style-liner) .wsd-lane-title { color: var(--ln-proof) !important; letter-spacing: 0.12em; }
+  :global(html.style-liner) .wsd-node {
+    background: var(--ln-paper);
+    border: 1px solid var(--ln-rule);
+    border-left: 4px solid var(--c);
+    border-radius: 2px;
+  }
+  :global(html.style-liner) .wsd-node--gap { background: transparent; border: 1.5px dashed var(--ln-muted); border-left-width: 4px; }
+  :global(html.style-liner) .wsd-node--hub {
+    border: 1.5px solid var(--ln-ink);
+    border-left: 6px solid #00838a;
+    box-shadow: 5px 5px 0 #ff6a2b;
+  }
+  :global(html.style-liner) .wsd-name { color: var(--ln-ink); }
+  :global(html.style-liner) .wsd-detail { color: var(--ln-ink-soft); }
+  :global(html.style-liner) .wsd-count { color: var(--ln-accent-text); }
+  :global(html.style-liner) .wsd-tag { border: none; border-radius: 2px; padding: 2px 7px; background: #00838a; color: #f2ece0; }
+  :global(html.style-liner) .wsd-tag--human { background: #ff6a2b; color: #13302f; }
+  :global(html.style-liner) .wsd-tag--infra { background: var(--ln-ink); color: var(--ln-paper); }
+  :global(html.style-liner) .wsd-tag--gap { background: transparent; color: var(--ln-muted); outline: 1px dashed var(--ln-muted); }
+  :global(html.style-liner) .wsd-stage { color: var(--ln-ink); }
+  :global(html.style-liner) .wsd-stage-sep { color: #ff6a2b; }
+  :global(html.style-liner) .wsd-arrow { color: var(--ln-proof); }
+  :global(html.style-liner) .wsd-sound { border: 1.5px dashed var(--ln-ink); border-radius: 2px; background: var(--ln-sleeve); }
+  :global(html.style-liner) .wsd-sound-label,
+  :global(html.style-liner) .wsd-sound-sep { color: var(--ln-accent-text); }
+  :global(html.style-liner) .wsd-sound strong { color: var(--ln-ink); }
 </style>
