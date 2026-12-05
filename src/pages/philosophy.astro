@@ -2,7 +2,6 @@
 import { getEntry } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Footer from '../components/Footer.astro';
-import PhilosophyThemeToggle from '../components/PhilosophyThemeToggle.svelte';
 
 // Get the philosophy content from the collection
 const page = await getEntry('pages', 'philosophy');
@@ -57,12 +56,11 @@ const sectionIds = headings
   .map(h => h.slug);
 ---
 
-<Layout title={title} description={description} canonicalUrl={canonicalUrl} ogType="article" showThemeToggle={false}>
+<Layout title={title} description={description} canonicalUrl={canonicalUrl} ogType="article">
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} slot="head" />
   
-  <PhilosophyThemeToggle client:load />
   
-  <article class="philosophy-page theme-light">
+  <article class="philosophy-page">
     <!-- Breadcrumb -->
     <nav class="breadcrumb container" aria-label="Breadcrumb">
       <a href="/">Home</a>
@@ -269,9 +267,9 @@ const sectionIds = headings
   a.btn.btn--primary,
   a.btn.btn--primary:hover,
   a.btn.btn--primary:visited {
-    background: var(--color-accent);
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
+    background: var(--color-text-primary);
+    color: var(--color-bg-primary) !important;
+    -webkit-text-fill-color: var(--color-bg-primary) !important;
   }
 
   .btn.btn--primary:hover {
@@ -317,10 +315,6 @@ const sectionIds = headings
 </style>
 
 <script>
-  // Set initial body theme class for footer theming
-  const savedTheme = localStorage.getItem('philosophy-theme') || 'light';
-  document.body.classList.add(`philosophy-theme-${savedTheme}`);
-  
   // Scroll state persistence for philosophy page
   
   // Debounced scroll save to sessionStorage

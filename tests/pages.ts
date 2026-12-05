@@ -1,26 +1,29 @@
 import type { Page } from '@playwright/test';
 
-// liner: pages converted to the Liner notes style. They follow the visitor's
-// system, so each is checked on a light and on a dark system.
-// The others keep the site's original look and are checked once.
+// Every page uses the Liner notes style and follows the visitor's system,
+// so each is checked on a light and on a dark system.
 export const pages = [
-  { name: 'home', path: '/', liner: false },
-  { name: 'consulting', path: '/consulting/', liner: true },
-  { name: 'decisioning', path: '/work/decisioning-scales-with-energy/', liner: true },
-  { name: 'five-layer', path: '/work/five-layer-defense/', liner: true },
-  { name: 'spotify', path: '/work/spotify-presentation/', liner: true },
-  { name: 'blog-five-layer', path: '/blog/five-layer-defense-framework/', liner: false },
+  { name: 'home', path: '/' },
+  { name: 'consulting', path: '/consulting/' },
+  { name: 'decisioning', path: '/work/decisioning-scales-with-energy/' },
+  { name: 'five-layer', path: '/work/five-layer-defense/' },
+  { name: 'spotify', path: '/work/spotify-presentation/' },
+  { name: 'porch', path: '/work/porch-service-areas/' },
+  { name: 'blog', path: '/blog/' },
+  { name: 'blog-five-layer', path: '/blog/five-layer-defense-framework/' },
+  { name: 'philosophy', path: '/philosophy/' },
+  { name: 'ai-mulloy', path: '/ai-mulloy/' },
 ];
 
-export type Mode = 'light' | 'dark' | 'site';
+export type Mode = 'light' | 'dark';
 
-export function modesFor(p: { liner: boolean }): Mode[] {
-  return p.liner ? ['light', 'dark'] : ['site'];
+export function modesFor(_p: { name: string }): Mode[] {
+  return ['light', 'dark'];
 }
 
 /** Set the visitor's system colour scheme and clear any saved sun/moon choice before the page loads. */
 export async function useMode(page: Page, mode: Mode) {
-  await page.emulateMedia({ colorScheme: mode === 'dark' ? 'dark' : 'light' });
+  await page.emulateMedia({ colorScheme: mode });
   await page.addInitScript(() => {
     try {
       localStorage.removeItem('site-theme');

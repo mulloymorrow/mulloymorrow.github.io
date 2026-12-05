@@ -1,6 +1,8 @@
 ---
 import NavFloating from '../components/NavFloating.svelte';
 import ThemeToggle from '../components/ThemeToggle.svelte';
+import LinerHead from '../components/LinerHead.astro';
+import '../styles/liner.css';
 
 interface Props {
   title?: string;
@@ -72,6 +74,9 @@ const {
     
     <title>{title}</title>
     
+    <!-- Liner notes: fonts and light/dark mode before first paint -->
+    <LinerHead />
+
     <!-- Slot for additional head content (JSON-LD, etc.) -->
     <slot name="head" />
 
