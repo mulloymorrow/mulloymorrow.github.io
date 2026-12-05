@@ -22,6 +22,10 @@ const fuel = {
   playlistId: '37i9dQZF1EIg9T5j8MS8aN',
   spotifyLogo: '/logos/spotify.png',
   coffeeUrl: 'https://buymeacoffee.com/mulloymorrow',
+  // A burrito is priced at two coffees. Until a "Burrito" item exists on
+  // Buy Me a Coffee, this opens the same page and the label asks for 2 coffees.
+  // Paste the item's direct link here once it's created.
+  burritoUrl: 'https://buymeacoffee.com/mulloymorrow',
 };
 const playlistEmbed = `https://open.spotify.com/embed/playlist/${fuel.playlistId}?utm_source=generator&theme=0`;
 
@@ -47,7 +51,7 @@ const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review'
 <figure class="diagram-embed wsd" aria-labelledby="wsd-title">
   <figcaption class="wsd-head">
     <span id="wsd-title" class="wsd-title">My workday, as a system</span>
-    <span class="wsd-sub">A governance layer sets what agents may do on their own. Agent seats pull work from the registries; compute verifies and ships it. I sit on top, running on music and Brazilian coffee.</span>
+    <span class="wsd-sub">A governance layer sets what agents may do on their own. Agent seats pull work from the registries; compute verifies and ships it. I sit on top, running on music, Brazilian coffee and Mexican burritos.</span>
   </figcaption>
 
   <div class="wsd-grid">
@@ -65,9 +69,12 @@ const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review'
         </figure>
         <div class="wsd-fuel-card wsd-fuel-card--coffee">
           <span class="wsd-fuel-label"><span class="wsd-icon" aria-hidden="true" set:html={coffeeIcon} />Fuel</span>
-          <span class="wsd-name">Brazilian coffee</span>
-          <span class="wsd-detail">The other thing this whole system runs on. If the post helped, top up the tank.</span>
-          <a class="wsd-coffee-btn" href={fuel.coffeeUrl} target="_blank" rel="noopener noreferrer"><span class="wsd-icon wsd-icon--btn" aria-hidden="true" set:html={coffeeIcon} />Buy me a coffee →</a>
+          <span class="wsd-name">Brazilian coffee &amp; Mexican burritos</span>
+          <span class="wsd-detail">The other things this whole system runs on. If the post helped, top up the tank.</span>
+          <div class="wsd-cta-row">
+            <a class="wsd-coffee-btn" href={fuel.coffeeUrl} target="_blank" rel="noopener noreferrer"><span class="wsd-icon wsd-icon--btn" aria-hidden="true" set:html={coffeeIcon} />Buy me a coffee</a>
+            <a class="wsd-coffee-btn wsd-coffee-btn--alt" href={fuel.burritoUrl} target="_blank" rel="noopener noreferrer"><span class="wsd-emoji" aria-hidden="true">🌯</span>Buy me a burrito<span class="wsd-btn-note">2 coffees</span></a>
+          </div>
         </div>
       </div>
       <span class="wsd-arrow wsd-arrow--down" aria-hidden="true">writes the rules · creates &amp; claims work ↓</span>
@@ -204,9 +211,26 @@ const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review'
   .wsd-icon { display: inline-flex; width: 16px; height: 16px; margin-right: 6px; flex: none; }
   .wsd-icon :global(svg) { width: 100%; height: 100%; }
   .wsd-icon--btn { width: 18px; height: 18px; margin-right: 8px; }
+  .wsd-cta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+  .wsd-cta-row .wsd-coffee-btn { margin-top: 0; }
+  .wsd-emoji { font-size: 1.05rem; line-height: 1; margin-right: 8px; }
+  .wsd-btn-note {
+    margin-left: 8px;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+  .wsd-coffee-btn--alt {
+    background: transparent;
+    color: var(--color-text-primary) !important;
+    box-shadow: inset 0 0 0 1.5px var(--color-text-primary);
+  }
   .wsd-coffee-btn:hover { background: #ff6a2b; color: #13302f !important; }
   @container (min-width: 560px) {
-    .wsd-fuel { grid-template-columns: 1.4fr 1fr; }
+    .wsd-fuel { grid-template-columns: 1fr 1fr; }
   }
 
   .wsd-lane, .wsd-hub { display: flex; flex-direction: column; gap: 8px; margin: 0; }
@@ -412,6 +436,8 @@ const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review'
   :global(html.style-liner) .wsd-fuel-card { background: var(--ln-card); border: 1px solid var(--ln-rule); border-radius: 0; }
   :global(html.style-liner) .wsd-fuel-label { color: var(--ln-accent-text); }
   :global(html.style-liner) .wsd-coffee-btn { background: var(--ln-ink); color: var(--ln-paper) !important; }
+  :global(html.style-liner) .wsd-coffee-btn--alt { background: transparent; color: var(--ln-ink) !important; box-shadow: inset 0 0 0 1.5px var(--ln-ink); }
+  :global(html.style-liner) .wsd-coffee-btn:hover { background: #ff6a2b; color: #13302f !important; box-shadow: none; }
   :global(html.style-liner) .wsd-stage { color: var(--ln-ink); }
   :global(html.style-liner) .wsd-stage-sep { color: #ff6a2b; }
   :global(html.style-liner) .wsd-arrow { color: var(--ln-proof); }
