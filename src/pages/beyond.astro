@@ -26,7 +26,10 @@ try {
     const unique = [...new Set([...(cover ? [cover[1]] : []), ...found])];
     albumPhotos = unique.slice(0, 5).map((u) => `${u}=w1200-h800-c`);
   }
-} catch {}
+} catch (err) {
+  console.warn('[beyond] album fetch failed:', (err as Error).message);
+}
+console.log(`[beyond] album photos found: ${albumPhotos.length}`);
 
 // Keyframes for the album carousel: each photo is shown for 1/n of the cycle, with a short cross-fade.
 const n = albumPhotos.length;
