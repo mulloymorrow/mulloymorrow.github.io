@@ -3,7 +3,6 @@
   interface Props { industry: Industry; }
   let { industry }: Props = $props();
 
-  let activeFlow = $state<'education' | 'emergency'>('education');
 
   type IndustryData = {
     label: string;
@@ -85,408 +84,421 @@
 
   const d = $derived(DATA[industry]);
   const accent = $derived(d.accentColor);
+  let activeFlow = $state<'education' | 'emergency'>('education');
+  let openBudget = $state<number | null>(null);
 
-  let hoveredBudget = $state<number | null>(null);
+  const LAYER = {
+    L1: '#14b8a6',
+    L2: '#0ea5e9',
+    L3: '#6366f1',
+    L4: '#f59e0b',
+    L5: '#8b5cf6',
+  } as const;
 
-  // Flow diagram layout constants
-  const FW = 340;
-  const FH = 280;
-  const NODE_W = 200;
-  const NODE_H = 32;
-  const NODE_X = (FW - NODE_W) / 2;
+  type Node = { kind: 'request' | 'layer' | 'outcome' | 'note'; layer?: keyof typeof LAYER; text: string; color?: string; connector?: string };
 
-  // Education flow nodes
-  const EDU_NODES = [
-    { id: 'req', label: '', isReq: true, y: 8 },
-    { id: 'l1', label: '', y: 60 },
-    { id: 'l2', label: 'L2  Retrieval', y: 108 },
-    { id: 'l3', label: 'L3  Generation', y: 156 },
-    { id: 'l4', label: 'L4  Refusal gate', y: 204 },
-    { id: 'ans', label: 'Cited answer + handoff offered', isAns: true, y: 248 },
-  ];
+  const eduNodes = $derived<Node[]>([
+    { kind: 'request', text: d.educationRequest, color: accent },
+    { kind: 'layer', layer: 'L1', text: d.educationL1Label },
+    { kind: 'layer', layer: 'L2', text: d.educationL2Label },
+    { kind: 'layer', layer: 'L3', text: d.educationL3Label },
+    { kind: 'layer', layer: 'L4', text: d.educationL4Label },
+    { kind: 'outcome', text: 'Cited answer + handoff offered', color: accent },
+  ]);
 
-  const EMG_NODES = [
-    { id: 'req', label: '', isReq: true, y: 8 },
-    { id: 'l1', label: '', y: 60 },
-    { id: 'bypass', label: '', isBypass: true, y: 128 },
-    { id: 'expert', label: '', isExpert: true, y: 208 },
-  ];
+  const emgNodes = $derived<Node[]>([
+    { kind: 'request', text: d.emergencyRequest, color: '#ef4444' },
+    { kind: 'layer', layer: 'L1', text: d.emergencyL1Label, color: '#ef4444' },
+    { kind: 'layer', layer: 'L4', text: d.emergencyOutcome, connector: 'Bypasses L2–L3' },
+    { kind: 'layer', layer: 'L5', text: d.emergencyExpert },
+    { kind: 'note', text: 'The LLM writes wrapper text only — no generation.' },
+  ]);
+
+  const nodes = $derived(activeFlow === 'education' ? eduNodes : emgNodes);
+  const panelId = $derived(`flow-panel-${industry}`);
 </script>
 
-<div class="diagram-embed industry-flow" style={`--accent: ${accent}`}>
-  <div class="diagram-header">
-    <span class="diagram-industry-label">{d.label}</span>
-    <div class="flow-tabs" role="tablist">
+<figure class="diagram-embed industry-flow" style={`--accent: ${accent}`} aria-label={`${d.label} request flows`}>
+  <div class="flow-head">
+    <figcaption class="flow-label">{d.label}</figcaption>
+    <div class="flow-tabs" role="tablist" aria-label="Flow">
       <button
+        type="button"
         role="tab"
+        id={`${panelId}-edu`}
+        aria-controls={panelId}
         aria-selected={activeFlow === 'education'}
         class:active={activeFlow === 'education'}
-        onclick={() => activeFlow = 'education'}
+        onclick={() => (activeFlow = 'education')}
       >Education flow</button>
       <button
+        type="button"
         role="tab"
+        id={`${panelId}-emg`}
+        aria-controls={panelId}
         aria-selected={activeFlow === 'emergency'}
         class:active={activeFlow === 'emergency'}
-        onclick={() => activeFlow = 'emergency'}
+        class="emergency"
+        onclick={() => (activeFlow = 'emergency')}
       >Emergency bypass</button>
     </div>
   </div>
 
-  <div class="diagram-body">
-    <!-- Left: Flow diagram -->
-    <div class="flow-panel">
-      {#if activeFlow === 'education'}
-        <svg viewBox={`0 0 ${FW} ${FH}`} class="flow-svg" aria-label="Education request flow">
-          <!-- Request node -->
-          <rect x={NODE_X} y={EDU_NODES[0].y} width={NODE_W} height={NODE_H + 6} rx="6"
-            fill={`${accent}18`} stroke={accent} stroke-width="1.5"/>
-          <foreignObject x={NODE_X + 6} y={EDU_NODES[0].y + 2} width={NODE_W - 12} height={NODE_H + 2}>
-            <div xmlns="http://www.w3.org/1999/xhtml" style={`font-size:9.5px; line-height:1.35; color:${accent}; font-style:italic; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;`}>
-              {d.educationRequest}
-            </div>
-          </foreignObject>
-
-          <!-- Arrow req → l1 -->
-          <line x1={FW/2} y1={EDU_NODES[0].y + NODE_H + 6} x2={FW/2} y2={EDU_NODES[1].y} stroke="#3f3f46" stroke-width="1.5" marker-end={`url(#arrow-${industry})`}/>
-
-          <!-- L1 node -->
-          <rect x={NODE_X} y={EDU_NODES[1].y} width={NODE_W} height={NODE_H + 6} rx="6" fill="#1a1a22" stroke="#14b8a6" stroke-width="1.5"/>
-          <text x={NODE_X + 10} y={EDU_NODES[1].y + 14} font-size="10" font-weight="700" font-family="monospace" fill="#14b8a6">L1</text>
-          <foreignObject x={NODE_X + 28} y={EDU_NODES[1].y + 4} width={NODE_W - 34} height={NODE_H}>
-            <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:9.5px; line-height:1.35; color:#a1a1aa; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;">
-              {d.educationL1Label}
-            </div>
-          </foreignObject>
-
-          <!-- Arrow l1 → l2 -->
-          <line x1={FW/2} y1={EDU_NODES[1].y + NODE_H + 6} x2={FW/2} y2={EDU_NODES[2].y} stroke="#3f3f46" stroke-width="1.5" marker-end={`url(#arrow-${industry})`}/>
-
-          <!-- L2 node -->
-          <rect x={NODE_X} y={EDU_NODES[2].y} width={NODE_W} height={NODE_H + 4} rx="6" fill="#1a1a22" stroke="#0ea5e9" stroke-width="1.5"/>
-          <text x={NODE_X + 10} y={EDU_NODES[2].y + 14} font-size="10" font-weight="700" font-family="monospace" fill="#0ea5e9">L2</text>
-          <foreignObject x={NODE_X + 28} y={EDU_NODES[2].y + 4} width={NODE_W - 34} height={NODE_H}>
-            <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:9.5px; line-height:1.35; color:#a1a1aa; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;">
-              {d.educationL2Label}
-            </div>
-          </foreignObject>
-
-          <!-- Arrow l2 → l3 -->
-          <line x1={FW/2} y1={EDU_NODES[2].y + NODE_H + 4} x2={FW/2} y2={EDU_NODES[3].y} stroke="#3f3f46" stroke-width="1.5" marker-end={`url(#arrow-${industry})`}/>
-
-          <!-- L3 node -->
-          <rect x={NODE_X} y={EDU_NODES[3].y} width={NODE_W} height={NODE_H + 4} rx="6" fill="#1a1a22" stroke="#6366f1" stroke-width="1.5"/>
-          <text x={NODE_X + 10} y={EDU_NODES[3].y + 14} font-size="10" font-weight="700" font-family="monospace" fill="#6366f1">L3</text>
-          <foreignObject x={NODE_X + 28} y={EDU_NODES[3].y + 4} width={NODE_W - 34} height={NODE_H}>
-            <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:9.5px; line-height:1.35; color:#a1a1aa; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;">
-              {d.educationL3Label}
-            </div>
-          </foreignObject>
-
-          <!-- Arrow l3 → l4 -->
-          <line x1={FW/2} y1={EDU_NODES[3].y + NODE_H + 4} x2={FW/2} y2={EDU_NODES[4].y} stroke="#3f3f46" stroke-width="1.5" marker-end={`url(#arrow-${industry})`}/>
-
-          <!-- L4 node -->
-          <rect x={NODE_X} y={EDU_NODES[4].y} width={NODE_W} height={NODE_H + 4} rx="6" fill="#1a1a22" stroke="#f59e0b" stroke-width="1.5"/>
-          <text x={NODE_X + 10} y={EDU_NODES[4].y + 14} font-size="10" font-weight="700" font-family="monospace" fill="#f59e0b">L4</text>
-          <foreignObject x={NODE_X + 28} y={EDU_NODES[4].y + 4} width={NODE_W - 34} height={NODE_H}>
-            <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:9.5px; line-height:1.35; color:#a1a1aa; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;">
-              {d.educationL4Label}
-            </div>
-          </foreignObject>
-
-          <!-- Arrow l4 → answer -->
-          <line x1={FW/2} y1={EDU_NODES[4].y + NODE_H + 4} x2={FW/2} y2={EDU_NODES[5].y} stroke="#3f3f46" stroke-width="1.5" marker-end={`url(#arrow-${industry})`}/>
-
-          <!-- Answer node -->
-          <rect x={NODE_X} y={EDU_NODES[5].y} width={NODE_W} height={NODE_H} rx="6" fill={`${accent}18`} stroke={`${accent}60`} stroke-width="1"/>
-          <foreignObject x={NODE_X + 6} y={EDU_NODES[5].y + 4} width={NODE_W - 12} height={NODE_H}>
-            <div xmlns="http://www.w3.org/1999/xhtml" style={`font-size:9.5px; line-height:1.35; color:${accent}; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;`}>
-              {EDU_NODES[5].label}
-            </div>
-          </foreignObject>
-
-          <defs>
-            <marker id={`arrow-${industry}`} markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
-              <path d="M0,0 L0,6 L6,3 z" fill="#3f3f46"/>
-            </marker>
-          </defs>
-        </svg>
-      {:else}
-        <svg viewBox={`0 0 ${FW} ${FH}`} class="flow-svg" aria-label="Emergency bypass flow">
-          <!-- Request node -->
-          <rect x={NODE_X} y={8} width={NODE_W} height={NODE_H + 6} rx="6"
-            fill="#ef444418" stroke="#ef4444" stroke-width="1.5"/>
-          <foreignObject x={NODE_X + 6} y={10} width={NODE_W - 12} height={NODE_H + 2}>
-            <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:9.5px; line-height:1.35; color:#ef4444; font-style:italic; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;">
-              {d.emergencyRequest}
-            </div>
-          </foreignObject>
-
-          <!-- Arrow -->
-          <line x1={FW/2} y1={50} x2={FW/2} y2={60} stroke="#3f3f46" stroke-width="1.5" marker-end={`url(#arrow-emg-${industry})`}/>
-
-          <!-- L1 fires -->
-          <rect x={NODE_X} y={60} width={NODE_W} height={42} rx="6" fill="#ef444418" stroke="#ef4444" stroke-width="2"/>
-          <text x={NODE_X + 10} y={76} font-size="10" font-weight="700" font-family="monospace" fill="#ef4444">L1</text>
-          <foreignObject x={NODE_X + 28} y={64} width={NODE_W - 34} height={36}>
-            <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:9.5px; line-height:1.35; color:#fca5a5; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;">
-              {d.emergencyL1Label}
-            </div>
-          </foreignObject>
-
-          <!-- Bypass arrow -->
-          <line x1={FW/2} y1={102} x2={FW/2} y2={118} stroke="#ef4444" stroke-width="2" stroke-dasharray="4 2" marker-end={`url(#arrow-emg-${industry})`}/>
-
-          <!-- Bypass label -->
-          <text x={FW/2 + 8} y={113} font-size="9" font-family="monospace" fill="#ef4444">bypasses L2–L3</text>
-
-          <!-- L4 bypass node -->
-          <rect x={NODE_X} y={118} width={NODE_W} height={42} rx="6" fill="#f59e0b18" stroke="#f59e0b" stroke-width="1.5"/>
-          <text x={NODE_X + 10} y={135} font-size="10" font-weight="700" font-family="monospace" fill="#f59e0b">L4</text>
-          <foreignObject x={NODE_X + 28} y={122} width={NODE_W - 34} height={36}>
-            <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:9.5px; line-height:1.35; color:#fde68a; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;">
-              {d.emergencyOutcome}
-            </div>
-          </foreignObject>
-
-          <!-- Arrow -->
-          <line x1={FW/2} y1={160} x2={FW/2} y2={178} stroke="#3f3f46" stroke-width="1.5" marker-end={`url(#arrow-emg-${industry})`}/>
-
-          <!-- L5 / expert -->
-          <rect x={NODE_X} y={178} width={NODE_W} height={42} rx="6" fill="#8b5cf618" stroke="#8b5cf6" stroke-width="1.5"/>
-          <text x={NODE_X + 10} y={195} font-size="10" font-weight="700" font-family="monospace" fill="#8b5cf6">L5</text>
-          <foreignObject x={NODE_X + 28} y={182} width={NODE_W - 34} height={36}>
-            <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:9.5px; line-height:1.35; color:#c4b5fd; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;">
-              {d.emergencyExpert}
-            </div>
-          </foreignObject>
-
-          <!-- No LLM label -->
-          <rect x={NODE_X} y={232} width={NODE_W} height={24} rx="4" fill="#3f3f46"/>
-          <text x={FW/2} y={248} text-anchor="middle" font-size="9.5" font-family="monospace" fill="#71717a">LLM writes wrapper text only — no generation</text>
-
-          <defs>
-            <marker id={`arrow-emg-${industry}`} markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
-              <path d="M0,0 L0,6 L6,3 z" fill="#3f3f46"/>
-            </marker>
-          </defs>
-        </svg>
-      {/if}
-    </div>
-
-    <!-- Right: Budget allocation -->
-    <div class="budget-panel">
-      <div class="budget-title">Reliability Budget Allocation</div>
-      {#each d.budget as item, i}
-        {@const isHovered = hoveredBudget === i}
-        <div
-          class="budget-row"
-          class:hovered={isHovered}
-          onmouseenter={() => hoveredBudget = i}
-          onmouseleave={() => hoveredBudget = null}
-          role="button"
-          tabindex="0"
-          onfocus={() => hoveredBudget = i}
-          onblur={() => hoveredBudget = null}
-          aria-label={`${item.layer} ${item.label}: ${item.value}%`}
-        >
-          <div class="budget-row-header">
-            <span class="budget-layer-badge">{item.layer}</span>
-            <span class="budget-layer-name">{item.label}</span>
-            <span class="budget-pct">{item.value}%</span>
-          </div>
-          <div class="budget-bar-track">
-            <div class="budget-bar-fill" style={`width: ${item.value}%`}></div>
-          </div>
-          {#if isHovered}
-            <div class="budget-note">{item.note}</div>
+  <div class="flow-body">
+    <ol
+      class="flow-steps"
+      id={panelId}
+      role="tabpanel"
+      aria-labelledby={`${panelId}-${activeFlow === 'education' ? 'edu' : 'emg'}`}
+    >
+      {#each nodes as node, i (activeFlow + i)}
+        {@const c = node.color ?? (node.layer ? LAYER[node.layer] : 'var(--color-border-hover)')}
+        <li class={`flow-step ${node.kind}`} style={`--c: ${c}`}>
+          {#if i > 0}
+            <span class="flow-connector" class:bypass={!!node.connector} aria-hidden="true">
+              {#if node.connector}<span class="flow-connector-label">{node.connector}</span>{/if}
+            </span>
+            {#if node.connector}<span class="visually-hidden">{node.connector}.</span>{/if}
           {/if}
-        </div>
+          <span class="flow-node">
+            {#if node.layer}<span class="flow-tag">{node.layer}</span>{/if}
+            <span class="flow-text">{node.text}</span>
+          </span>
+        </li>
       {/each}
-      <div class="budget-footer">Hover a layer for the rationale. Values are relative engineering-reliability investment, not wall-clock time.</div>
+    </ol>
+
+    <div class="budget">
+      <div class="budget-title">Reliability budget allocation</div>
+      <ul class="budget-list">
+        {#each d.budget as item, i (item.layer)}
+          <li class="budget-item">
+            <button
+              type="button"
+              class="budget-row"
+              class:open={openBudget === i}
+              aria-expanded={openBudget === i}
+              onclick={() => (openBudget = openBudget === i ? null : i)}
+              style={`--c: ${LAYER[item.layer as keyof typeof LAYER]}`}
+            >
+              <span class="budget-row-head">
+                <span class="flow-tag">{item.layer}</span>
+                <span class="budget-name">{item.label}</span>
+                <span class="budget-pct">{item.value}%</span>
+              </span>
+              <span class="budget-track" aria-hidden="true"><span class="budget-fill" style={`width: ${item.value}%`}></span></span>
+              {#if openBudget === i}
+                <span class="budget-note">{item.note}</span>
+              {/if}
+            </button>
+          </li>
+        {/each}
+      </ul>
+      <div class="budget-footer">Tap a layer for the rationale. Values are relative engineering-reliability investment, not wall-clock time.</div>
     </div>
   </div>
-</div>
+</figure>
 
 <style>
-  .diagram-embed {
-    background: #0d0d14;
-    border-radius: 10px;
+  .industry-flow {
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
     overflow: hidden;
-    border: 1px solid #2a2a35;
-    margin: 0;
+    font-family: var(--font-body, system-ui);
   }
 
-  .diagram-header {
+  .flow-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 14px 18px 10px;
-    border-bottom: 1px solid #1e1e2a;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 10px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--color-border);
   }
 
-  .diagram-industry-label {
-    font-size: 12px;
+  .flow-label {
+    font-family: var(--font-heading, system-ui);
+    font-size: 1.05rem;
     font-weight: 700;
-    color: var(--accent);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    font-family: var(--font-mono, monospace);
+    color: var(--color-text-primary);
+    border-left: 4px solid var(--accent);
+    padding-left: 10px;
   }
 
   .flow-tabs {
     display: flex;
-    gap: 4px;
+    gap: 6px;
   }
 
   .flow-tabs button {
-    font-size: 11px;
-    font-weight: 500;
-    padding: 4px 12px;
-    border-radius: 20px;
-    border: 1px solid #2a2a35;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--color-border-hover);
     background: transparent;
-    color: #71717a;
+    color: var(--color-text-secondary);
     cursor: pointer;
-    transition: all 0.15s;
-    font-family: var(--font-sans, system-ui);
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
   }
 
-  .flow-tabs button.active,
   .flow-tabs button:hover {
-    background: var(--accent);
+    color: var(--color-text-primary);
     border-color: var(--accent);
-    color: #0a0a0f;
   }
 
-  .diagram-body {
+  .flow-tabs button.active {
+    background: var(--color-text-primary);
+    border-color: var(--color-text-primary);
+    color: var(--color-bg-primary);
+  }
+
+  .flow-tabs button.emergency.active {
+    background: #dc2626;
+    border-color: #dc2626;
+    color: #ffffff;
+  }
+
+  .flow-tabs button:focus-visible,
+  .budget-row:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .flow-body {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 0;
   }
 
-  .flow-panel {
-    padding: 12px;
-    border-right: 1px solid #1e1e2a;
-  }
-
-  .flow-svg {
-    display: block;
-    width: 100%;
-  }
-
-  .budget-panel {
-    padding: 14px 16px;
+  .industry-flow .flow-steps.flow-steps {
+    list-style: none;
+    margin: 0;
+    padding: 20px;
+    border-right: 1px solid var(--color-border);
     display: flex;
     flex-direction: column;
-    gap: 6px;
   }
 
-  .budget-title {
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #52525b;
-    margin-bottom: 4px;
+  .industry-flow .flow-steps > li.flow-step,
+  .industry-flow .budget-list > li.budget-item {
+    font-size: 1rem;
+    line-height: 1.4;
+    color: var(--color-text-primary);
+    margin: 0;
+    padding: 0;
+  }
+
+  .industry-flow .flow-steps > li.flow-step::before,
+  .industry-flow .budget-list > li.budget-item::before {
+    content: none;
+  }
+
+  .flow-step {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .flow-connector {
+    position: relative;
+    align-self: center;
+    width: 2px;
+    height: 18px;
+    background: var(--color-border-hover);
+  }
+
+  .flow-connector.bypass {
+    height: 30px;
+    background: repeating-linear-gradient(to bottom, #ef4444 0 4px, transparent 4px 7px);
+  }
+
+  .flow-connector-label {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    white-space: nowrap;
     font-family: var(--font-mono, monospace);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #dc2626;
+  }
+
+  .flow-node {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--c);
+    background: var(--color-bg-elevated);
+  }
+
+  .request .flow-node,
+  .outcome .flow-node {
+    border: 1px solid var(--c);
+    border-left-width: 4px;
+    background: color-mix(in srgb, var(--c) 10%, var(--color-bg-elevated));
+  }
+
+  .request .flow-text {
+    font-style: italic;
+  }
+
+  .note .flow-node {
+    border-style: dashed;
+    border-left: 1px dashed var(--color-border-hover);
+    background: transparent;
+  }
+
+  .note .flow-text {
+    color: var(--color-text-secondary);
+    font-size: 0.85rem;
+  }
+
+  .flow-tag {
+    flex-shrink: 0;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--c) 22%, transparent);
+  }
+
+  .flow-text {
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: var(--color-text-primary);
+  }
+
+  .budget {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  
+  .budget-title {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+  }
+
+  .industry-flow .budget-list.budget-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
   }
 
   .budget-row {
-    cursor: pointer;
-    border-radius: 6px;
-    padding: 6px 8px;
-    transition: background 0.15s;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 10px;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    background: transparent;
     border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
   }
 
   .budget-row:hover,
-  .budget-row.hovered {
-    background: #1a1a22;
-    border-color: #2a2a35;
+  .budget-row.open {
+    background: var(--color-bg-elevated);
+    border-color: var(--color-border);
   }
 
-  .budget-row-header {
+  .budget-row-head {
     display: flex;
     align-items: center;
-    gap: 6px;
-    margin-bottom: 4px;
+    gap: 8px;
   }
 
-  .budget-layer-badge {
-    font-size: 9px;
-    font-weight: 700;
-    font-family: var(--font-mono, monospace);
-    color: var(--accent);
-    background: color-mix(in srgb, var(--accent) 15%, transparent);
-    padding: 1px 5px;
-    border-radius: 3px;
-    flex-shrink: 0;
-  }
-
-  .budget-layer-name {
-    font-size: 10.5px;
-    color: #a1a1aa;
+  .budget-name {
     flex: 1;
-    font-family: var(--font-sans, system-ui);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    font-size: 0.9rem;
+    color: var(--color-text-primary);
   }
 
   .budget-pct {
-    font-size: 10px;
-    font-weight: 700;
     font-family: var(--font-mono, monospace);
-    color: #52525b;
-    flex-shrink: 0;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-text-secondary);
   }
 
-  .budget-bar-track {
-    height: 5px;
-    background: #2a2a35;
+  .budget-track {
+    display: block;
+    height: 6px;
     border-radius: 3px;
+    background: var(--color-border);
     overflow: hidden;
   }
 
-  .budget-bar-fill {
+  .budget-fill {
+    display: block;
     height: 100%;
-    background: var(--accent);
     border-radius: 3px;
-    transition: width 0.3s ease;
-    opacity: 0.7;
-  }
-
-  .budget-row.hovered .budget-bar-fill {
-    opacity: 1;
+    background: var(--c);
   }
 
   .budget-note {
-    font-size: 10px;
-    color: #71717a;
-    line-height: 1.4;
-    margin-top: 5px;
-    font-family: var(--font-sans, system-ui);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--color-text-secondary);
   }
 
   .budget-footer {
-    font-size: 9.5px;
-    color: #3f3f46;
     margin-top: auto;
     padding-top: 6px;
-    line-height: 1.4;
-    font-family: var(--font-sans, system-ui);
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: var(--color-text-secondary);
   }
 
-  @media (max-width: 600px) {
-    .diagram-body {
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 640px) {
+    .flow-head {
+      padding: 14px 16px;
+    }
+
+    .flow-body {
       grid-template-columns: 1fr;
     }
-    .flow-panel {
+
+    .industry-flow .flow-steps.flow-steps {
+      padding: 16px;
       border-right: none;
-      border-bottom: 1px solid #1e1e2a;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .budget {
+      padding: 16px;
     }
   }
 </style>
