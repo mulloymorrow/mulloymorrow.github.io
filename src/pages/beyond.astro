@@ -3,41 +3,12 @@ import Layout from '../layouts/Layout.astro';
 import Footer from '../components/Footer.astro';
 import { standaloneEssays } from '../data/writing';
 import { books } from '../data/books';
+import { albumUrl, getAlbum, sized, fadeKeyframes } from '../data/album';
 
-const albumUrl = 'https://photos.app.goo.gl/HWs7ZUXZayy6RWZV6';
-
-// The album's cover and a few more photos, read from its share link when the site is built
-// (Google Photos can't be embedded). If Google doesn't answer, the card shows record-sleeve art instead.
-let albumPhotos: string[] = [];
-let albumTitle: string | null = null;
-try {
-  const res = await fetch(albumUrl, {
-    redirect: 'follow',
-    signal: AbortSignal.timeout(10000),
-    headers: { 'user-agent': 'Mozilla/5.0 (compatible; mulloymorrow.com site build)', 'accept-language': 'en-US' },
-  });
-  if (res.ok) {
-    const html = await res.text();
-    const title = html.match(/<meta[^>]+property="og:title"[^>]+content="([^"]+)"/i);
-    if (title) albumTitle = title[1].replace(/&amp;/g, '&').replace(/&#39;/g, "'");
-    const cover = html.match(/<meta[^>]+property="og:image"[^>]+content="(https:\/\/lh\d\.googleusercontent\.com\/[^"=]+)/i);
-    // Shared-album photos appear in the page as lh3.googleusercontent.com/pw/… addresses.
-    const found = [...html.matchAll(/https:\/\/lh\d\.googleusercontent\.com\/pw\/[A-Za-z0-9_-]{20,}/g)].map((m) => m[0]);
-    const unique = [...new Set([...(cover ? [cover[1]] : []), ...found])];
-    albumPhotos = unique.slice(0, 5).map((u) => `${u}=w1200-h800-c`);
-  }
-} catch (err) {
-  console.warn('[beyond] album fetch failed:', (err as Error).message);
-}
-console.log(`[beyond] album photos found: ${albumPhotos.length}`);
-
-// Keyframes for the album carousel: each photo is shown for 1/n of the cycle, with a short cross-fade.
-const n = albumPhotos.length;
-const slot = n ? 100 / n : 100;
-const fade = slot * 0.15;
-const albumKeyframes = n > 1
-  ? `@keyframes album-fade { 0% { opacity: 0; } ${fade.toFixed(2)}% { opacity: 1; } ${slot.toFixed(2)}% { opacity: 1; } ${(slot + fade).toFixed(2)}% { opacity: 0; } 100% { opacity: 0; } }`
-  : '';
+const album = await getAlbum();
+const albumTitle = album.title;
+const albumPhotos = album.photos.map((u) => sized(u, 1200, 800));
+const albumKeyframes = fadeKeyframes('album-fade', albumPhotos.length);
 
 const shows = [
   { label: 'Podcast pick', src: 'https://open.spotify.com/embed/show/79CkJF3UJTHFV8Dse3Oy0P?utm_source=generator&theme=0', height: 152 },
