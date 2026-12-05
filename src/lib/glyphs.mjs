@@ -101,7 +101,7 @@ const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').repl
 /**
  * SVG markup string, for Astro components.
  * @param {string} name
- * @param {{ className?: string, shapes?: Array<[string, Record<string, string|number>]> }} [opts]
+ * @param {{ className?: string, shapes?: any[] }} [opts]
  */
 export function glyphSvg(name, { className = 'glyph', shapes } = {}) {
   const body = (shapes ?? shapesFor(name))
@@ -113,7 +113,7 @@ export function glyphSvg(name, { className = 'glyph', shapes } = {}) {
 /**
  * hast element, for the rehype plugin.
  * @param {string} name
- * @param {{ className?: string[], shapes?: Array<[string, Record<string, string|number>]> }} [opts]
+ * @param {{ className?: string[], shapes?: any[] }} [opts]
  */
 export function glyphHast(name, { className = ['glyph'], shapes } = {}) {
   return {
