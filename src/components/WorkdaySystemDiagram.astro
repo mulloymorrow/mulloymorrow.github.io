@@ -14,7 +14,14 @@
  */
 type Node = { name: string; detail: string; count?: string; gap?: boolean; logo?: string };
 
-const soundtrack = { sonosLogo: '', spotifyLogo: '/logos/spotify.png' };
+// Fuel cards under "Me". Swap playlistId for the playlist to share
+// (the ID from open.spotify.com/playlist/<ID>).
+const fuel = {
+  playlistId: '6IHC0s1tKVq4cZkhNqdfJG',
+  spotifyLogo: '/logos/spotify.png',
+  coffeeUrl: 'https://buymeacoffee.com/mulloymorrow',
+};
+const playlistEmbed = `https://open.spotify.com/embed/playlist/${fuel.playlistId}?utm_source=generator&theme=0`;
 
 const seats: Node[] = [
   { name: 'Claude Ultra', count: '×4', detail: 'Four Anthropic accounts at $200/mo each. Parallel Claude Code sessions, each with its own persona and context.' },
@@ -38,7 +45,7 @@ const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review'
 <figure class="diagram-embed wsd" aria-labelledby="wsd-title">
   <figcaption class="wsd-head">
     <span id="wsd-title" class="wsd-title">My workday, as a system</span>
-    <span class="wsd-sub">A governance layer sets what agents may do on their own. Agent seats pull work from the registries; compute verifies and ships it. I sit on top, and the music sits underneath.</span>
+    <span class="wsd-sub">A governance layer sets what agents may do on their own. Agent seats pull work from the registries; compute verifies and ships it. I sit on top, running on music and Brazilian coffee.</span>
   </figcaption>
 
   <div class="wsd-grid">
@@ -48,6 +55,18 @@ const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review'
         <span class="wsd-tag wsd-tag--human">Human</span>
         <span class="wsd-name">Me</span>
         <span class="wsd-detail">Sets outcomes, approves plans, reviews PRs and designs, makes the calls agents shouldn't.</span>
+      </div>
+      <div class="wsd-fuel" aria-label="What keeps me going">
+        <figure class="wsd-fuel-card wsd-fuel-card--music">
+          <figcaption class="wsd-fuel-label"><img class="wsd-logo" src={fuel.spotifyLogo} alt="" width="16" height="16" loading="lazy" />On the speakers · 2× Sonos Five</figcaption>
+          <iframe src={playlistEmbed} title="Spotify playlist: what's playing while I work" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+        </figure>
+        <div class="wsd-fuel-card wsd-fuel-card--coffee">
+          <span class="wsd-fuel-label">Fuel</span>
+          <span class="wsd-name">Brazilian coffee</span>
+          <span class="wsd-detail">The other thing this whole system runs on. If the post helped, top up the tank.</span>
+          <a class="wsd-coffee-btn" href={fuel.coffeeUrl} target="_blank" rel="noopener noreferrer">Buy me a coffee →</a>
+        </div>
       </div>
       <span class="wsd-arrow wsd-arrow--down" aria-hidden="true">writes the rules · creates &amp; claims work ↓</span>
     </div>
@@ -110,13 +129,6 @@ const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review'
       ))}
     </section>
 
-    <!-- Soundtrack -->
-    <div class="wsd-sound">
-      <span class="wsd-sound-label">Soundtrack</span>
-      <span class="wsd-sound-item">{soundtrack.sonosLogo && <img class="wsd-logo" src={soundtrack.sonosLogo} alt="" width="18" height="18" loading="lazy" />}<strong>Sonos Five</strong> ×2</span>
-      <span class="wsd-sound-sep" aria-hidden="true">◂ ♫ ▸</span>
-      <span class="wsd-sound-item">{soundtrack.spotifyLogo && <img class="wsd-logo" src={soundtrack.spotifyLogo} alt="" width="20" height="20" loading="lazy" />}<strong>Spotify</strong> playlist on repeat</span>
-    </div>
   </div>
 </figure>
 
@@ -145,7 +157,52 @@ const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review'
   }
 
   .wsd-me { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-  .wsd-me .wsd-node { max-width: 420px; width: 100%; }
+  .wsd-me .wsd-node { max-width: 640px; width: 100%; }
+
+  .wsd-me .wsd-fuel { width: 100%; max-width: 640px; }
+  .wsd-fuel { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .wsd-fuel-card {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px;
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+  }
+  .wsd-fuel-card iframe { display: block; border: 0; border-radius: 12px; }
+  .wsd-fuel-label {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: left !important;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+  .wsd-coffee-btn {
+    align-self: flex-start;
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 18px;
+    border-radius: 999px;
+    background: var(--color-text-primary);
+    color: var(--color-bg-primary) !important;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-decoration: none !important;
+  }
+  .wsd-coffee-btn:hover { background: #ff6a2b; color: #13302f !important; }
+  @container (min-width: 560px) {
+    .wsd-fuel { grid-template-columns: 1.4fr 1fr; }
+  }
 
   .wsd-lane, .wsd-hub { display: flex; flex-direction: column; gap: 8px; margin: 0; }
   .wsd-lane-title {
@@ -231,7 +288,8 @@ const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review'
   .wsd-logo {
     display: inline-block;
     vertical-align: -0.2em;
-    margin-right: 6px;
+    margin: 0 6px 0 0 !important;
+    border-radius: 0 !important;
     object-fit: contain;
   }
   .wsd-sound-item { display: inline-flex; align-items: center; gap: 0.3em; }
@@ -285,8 +343,7 @@ const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review'
       grid-template-areas:
         'me me me me me'
         'gov gov gov gov gov'
-        'seats a1 hub a2 compute'
-        'sound sound sound sound sound';
+        'seats a1 hub a2 compute';
       column-gap: 10px;
       row-gap: 14px;
     }
@@ -297,7 +354,6 @@ const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review'
     .wsd-a2 { grid-area: a2; }
     .wsd-hub { grid-area: hub; }
     .wsd-compute { grid-area: compute; }
-    .wsd-sound { grid-area: sound; }
     .wsd-arrow--side span br { display: initial; }
     .wsd-arrow--side { min-width: 64px; line-height: 1.5; }
   }
@@ -348,6 +404,9 @@ const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review'
   :global(html.style-liner) .wsd-tag--gov { background: #ff6a2b; color: #13302f; }
   :global(html.style-liner) .wsd-gov-chip { border-color: var(--ln-band-soft); color: var(--ln-band-ink); border-radius: 2px; }
   :global(html.style-liner) .wsd-node--legal { border-left-color: #ff6a2b; }
+  :global(html.style-liner) .wsd-fuel-card { background: var(--ln-card); border: 1px solid var(--ln-rule); border-radius: 0; }
+  :global(html.style-liner) .wsd-fuel-label { color: var(--ln-accent-text); }
+  :global(html.style-liner) .wsd-coffee-btn { background: var(--ln-ink); color: var(--ln-paper) !important; }
   :global(html.style-liner) .wsd-stage { color: var(--ln-ink); }
   :global(html.style-liner) .wsd-stage-sep { color: #ff6a2b; }
   :global(html.style-liner) .wsd-arrow { color: var(--ln-proof); }
