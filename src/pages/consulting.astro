@@ -12,6 +12,9 @@ const fiveLayerDeckUrl = 'https://claude.ai/artifact/GStUKh6n8uPxDTwgA8y8Uw';
 const bookingPageUrl = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ3Ne5A2TEsWIIGzEI1aw74pxSIB-T5SLUmi0uTo--Up0eknZCSxrJI4LkgmrO8CEVjwiJWFnnwa';
 const bookingEmbedUrl = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ3Ne5A2TEsWIIGzEI1aw74pxSIB-T5SLUmi0uTo--Up0eknZCSxrJI4LkgmrO8CEVjwiJWFnnwa?gv=true';
 
+const fieldGuide = '/blog/how-i-work/';
+
+// `read` adds a link under an offering's proof line.
 const offerings = [
   {
     title: 'Scaling product velocity without growing headcount linearly',
@@ -20,6 +23,7 @@ const offerings = [
     problem: 'You need more product shipped, but hiring in lockstep with the roadmap is slow, expensive, and does not scale. Work still piles up across engineering, legal, and QA.',
     help: 'I show how to design multi-agent development systems that move work from design to production, so a small team can increase throughput without a matching increase in headcount.',
     proof: 'At Trellis Health I built a multi-agent development system in which persona agents with distinct contexts move work through shared engineering, legal, and visual QA registries, from design to production.',
+    read: { label: 'See the system I run: A Field Guide to Wrangling AI', href: fieldGuide },
   },
   {
     title: 'Scaling LLMs and ML across your product, your builds and your operations',
@@ -28,6 +32,7 @@ const offerings = [
     problem: 'Teams can demo LLM features quickly, but scaling them is harder: quality, cost and latency in front of customers, getting engineers and agents to use LLMs well in day-to-day product development, and running operations like triage, support and review on ML or LLMs without losing control.',
     help: 'I help you take LLM and ML features from prototype to production for customers, roll out LLMs and agents internally so product development gets faster, and design operations where traditional ML and LLMs do the routine work while people own the exceptions.',
     proof: 'At Trellis Health I am building a customer-facing agentic health assistant and an internal multi-agent development system. At a legal-tech joint venture, production agentic systems ran document review for veterans’ claims.',
+    read: { label: 'How I run LLMs and agents across my own builds: A Field Guide to Wrangling AI', href: fieldGuide },
   },
   {
     title: 'Managing risk when you put generative AI in front of customers',
@@ -44,6 +49,7 @@ const offerings = [
     problem: 'Too much of your team\'s time goes to technical grunt work — reviewing documents, moving tickets, repeating routine analysis — while the judgment that actually changes outcomes gets crowded out.',
     help: 'I help you design human-in-the-loop systems where AI handles the rote work and people own the critical decisions.',
     proof: 'At a legal-tech joint venture, production agentic systems analyzed legal, environmental, and medical documents for veterans\' claims and accelerated $24M in settlements in 6 months, in a HIPAA- and HITECH-compliant environment.',
+    read: { label: 'Why my own job is human judgement: A Field Guide to Wrangling AI', href: fieldGuide },
   },
   {
     title: 'Recommendation systems and traditional ML that hold up in production',
@@ -198,6 +204,9 @@ const offerings = [
               <p class="offering__proof">
                 <span class="offering__proof-label">From my work.</span> {item.proof}
               </p>
+              {'read' in item && (
+                <p class="offering__read"><a href={item.read.href}>{item.read.label} →</a></p>
+              )}
             </div>
             <ConsultingVisual kind={item.visual} />
           </li>
@@ -473,6 +482,10 @@ const offerings = [
   .offering__problem {
     color: var(--color-text-primary);
   }
+
+  .offering__read { margin: 0; font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1.5; }
+  .offering__read a { color: var(--ln-accent-text, var(--color-accent)); text-decoration: underline; text-underline-offset: 3px; }
+  .offering__read a:hover { color: var(--ln-ink, var(--color-text-primary)); }
 
   .offering__proof-label {
     font-family: var(--font-mono);
