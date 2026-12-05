@@ -3,8 +3,11 @@ import { coffeeIcon } from '../data/icons';
 
 /**
  * System map of Mulloy's daily working setup.
- * "Me" and the fuel cards are shared; the setups below switch by tab.
- * Tabs need a few lines of JS; without it the first setup shows.
+ * Jukebox layout: "the deck" (Me, music, fuel) keeps human hours and never
+ * changes. Keys A1/B2/C3 load a different always-on setup ("record") below,
+ * joined to the deck by an orange rail and one bold line that moves to the
+ * chosen key: it retracts, slides, then plugs into the new record.
+ * Needs a little JS; without it the first setup shows.
  * Edit the arrays below to change what the diagram shows.
  */
 
@@ -50,10 +53,11 @@ const compute: Node[] = [
 const governance = ['Rules', 'Laws', 'Tests', 'Code owners', 'Risk tiers', 'Skills repo', 'Design systems'];
 
 // Lighter setups, shown in the other tabs.
-type Simple = { id: string; label: string; blurb: string; seats: Node[]; hardware: Node[] };
+type Simple = { id: string; code: string; label: string; blurb: string; seats: Node[]; hardware: Node[] };
 const simpleSetups: Simple[] = [
   {
     id: 'consulting',
+    code: 'B2',
     label: 'Consulting & personal',
     blurb: 'Consulting work and personal projects run on one machine.',
     seats: [
@@ -64,6 +68,7 @@ const simpleSetups: Simple[] = [
   },
   {
     id: 'small',
+    code: 'C3',
     label: 'Small projects',
     blurb: 'Smaller personal projects, like this website.',
     seats: [
@@ -78,18 +83,27 @@ const simpleSetups: Simple[] = [
   },
 ];
 
+const records = [
+  { id: 'company', code: 'A1', label: 'Product & engineering' },
+  ...simpleSetups.map((t) => ({ id: t.id, code: t.code, label: t.label })),
+];
+
 const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review', 'PR', 'Deploy', 'Measure'];
 ---
 
 <figure class="diagram-embed wsd" aria-labelledby="wsd-title">
   <figcaption class="wsd-head">
-    <span id="wsd-title" class="wsd-title">My workday, as a system</span>
-    <span class="wsd-sub">I stay the same, and so does the fuel. Pick a setup to see what runs underneath.</span>
+    <span class="wsd-eyebrow">Side A · The system</span>
+    <span id="wsd-title" class="wsd-title">My workday, <span class="wsd-hl">as a system</span></span>
+    <span class="wsd-sub">I keep human hours. The system I plug into doesn't. Pick a record below to load a different one.</span>
   </figcaption>
 
-  <div class="wsd-top">
-    <!-- Me -->
-    <div class="wsd-me">
+  <!-- THE DECK: on a human schedule -->
+  <section class="wsd-deck" aria-label="The deck: on a human schedule">
+    <div class="wsd-deck-head">
+      <span>The deck · on a human schedule</span>
+      <span>MM-00</span>
+    </div>
       <div class="wsd-node wsd-node--human">
         <span class="wsd-tag wsd-tag--human">Human</span>
         <span class="wsd-name">Me</span>
@@ -123,15 +137,31 @@ const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review'
           </dialog>
         </div>
       </div>
-      <span class="wsd-arrow wsd-arrow--down" aria-hidden="true">judgement ↓ · ↑ evidence &amp; novel decisions</span>
+  </section>
+
+  <!-- CONNECTOR + JUKEBOX KEYS -->
+  <div class="wsd-jukebox">
+    <div class="wsd-rail" aria-hidden="true"></div>
+    <div class="wsd-plug" aria-hidden="true"></div>
+    <div class="wsd-keys" role="tablist" aria-label="Choose a setup">
+      {records.map((r, i) => (
+        <button type="button" role="tab" class="wsd-key" id={`wsd-tab-${r.id}`} aria-controls={`wsd-panel-${r.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-code={r.code} data-label={r.label}>
+          <span class="wsd-key-top"><span class="wsd-key-code">{r.code}</span><span class="wsd-key-lamp" aria-hidden="true"></span></span>
+          <span class="wsd-key-label">{r.label}</span>
+        </button>
+      ))}
     </div>
+    <div class="wsd-plug-gap" aria-hidden="true"></div>
   </div>
 
-  <div class="wsd-tabs" role="tablist" aria-label="Setups">
-    <button type="button" role="tab" class="wsd-tab" id="wsd-tab-company" aria-controls="wsd-panel-company" aria-selected="true">Product &amp; engineering</button>
-    {simpleSetups.map((t) => (
-      <button type="button" role="tab" class="wsd-tab" id={`wsd-tab-${t.id}`} aria-controls={`wsd-panel-${t.id}`} aria-selected="false" tabindex="-1">{t.label}</button>
-    ))}
+  <!-- THE LOADED RECORD: always on -->
+  <div class="wsd-record">
+  <div class="wsd-record-head">
+    <span class="wsd-record-meta">
+      <span class="wsd-record-now">Now loaded · <span data-now-code>A1</span> · always on</span>
+      <span class="wsd-record-flow">↑ evidence &amp; novel decisions to the deck · judgement ↓ from it</span>
+    </span>
+    <span class="wsd-record-title" data-now-title>Product &amp; engineering</span>
   </div>
 
   <div class="wsd-panel" role="tabpanel" id="wsd-panel-company" aria-labelledby="wsd-tab-company">
@@ -227,6 +257,7 @@ const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review'
       </div>
     </div>
   ))}
+  </div>
 </figure>
 
 <script>
@@ -237,26 +268,58 @@ const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review'
     // Clicking the backdrop (outside the dialog box) closes it too.
     dialog?.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
 
+    const juke = root.querySelector<HTMLElement>('.wsd-jukebox');
+    const record = root.querySelector<HTMLElement>('.wsd-record');
+    const nowCode = root.querySelector<HTMLElement>('[data-now-code]');
+    const nowTitle = root.querySelector<HTMLElement>('[data-now-title]');
     const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
-    const select = (tab: HTMLButtonElement) => {
-      tabs.forEach((t) => {
-        const on = t === tab;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let current = 0;
+    let busy = false;
+
+    // Park the bold line on a key's centre line.
+    const park = (i: number) => {
+      const key = tabs[i];
+      const plug = root.querySelector<HTMLElement>('.wsd-plug');
+      if (!juke || !key || !plug) return;
+      juke.style.setProperty('--plug-x', `${key.offsetLeft + key.offsetWidth / 2 - plug.offsetWidth / 2}px`);
+    };
+    const show = (i: number) => {
+      tabs.forEach((t, j) => {
+        const on = j === i;
         t.setAttribute('aria-selected', String(on));
         t.tabIndex = on ? 0 : -1;
         const panel = root.querySelector<HTMLElement>(`#${t.getAttribute('aria-controls')}`);
         if (panel) panel.hidden = !on;
       });
+      if (nowCode) nowCode.textContent = tabs[i].dataset.code ?? '';
+      if (nowTitle) nowTitle.textContent = tabs[i].dataset.label ?? '';
+      current = i;
     };
+    const phase = (p: string) => { juke?.setAttribute('data-phase', p); record?.setAttribute('data-phase', p); };
+
+    // Eject (line retracts, record drops away) → shift (line slides) → plug in (line drops, record rises).
+    const select = (i: number) => {
+      if (i === current || busy) return;
+      if (reduce.matches) { show(i); park(i); return; }
+      busy = true;
+      phase('eject');
+      window.setTimeout(() => { show(i); park(i); phase('load'); }, 300);
+      window.setTimeout(() => { phase('idle'); busy = false; }, 960);
+    };
+
     tabs.forEach((tab, i) => {
-      tab.addEventListener('click', () => select(tab));
+      tab.addEventListener('click', () => select(i));
       tab.addEventListener('keydown', (e) => {
         const key = (e as KeyboardEvent).key;
         if (key !== 'ArrowRight' && key !== 'ArrowLeft') return;
-        const next = tabs[(i + (key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        const next = (i + (key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+        tabs[next].focus();
         select(next);
-        next.focus();
       });
     });
+    park(0);
+    window.addEventListener('resize', () => park(current));
   });
 </script>
 
@@ -386,7 +449,6 @@ const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review'
     .wsd-fuel { grid-template-columns: 1fr 1fr; }
   }
 
-  .wsd-top { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
   .wsd-inline-link {
     font-family: var(--font-mono, monospace);
     font-size: 0.72rem;
@@ -395,30 +457,127 @@ const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review'
     text-underline-offset: 3px;
   }
   .wsd-detail .wsd-inline-link { display: inline-block; margin-top: 4px; }
-  .wsd-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 12px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--color-border);
-  }
-  .wsd-tab {
+  .wsd-panel[hidden] { display: none; }
+
+  /* ---------- Jukebox: deck, connector, keys, loaded record ---------- */
+  .wsd-eyebrow {
     font-family: var(--font-mono, monospace);
     font-size: 0.72rem;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    padding: 6px 12px;
-    border-radius: 999px;
-    border: 1px solid var(--color-border-hover);
-    background: transparent;
-    color: var(--color-text-secondary);
-    cursor: pointer;
-    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
+    color: var(--ln-accent-text, var(--color-accent));
   }
-  .wsd-tab[aria-selected='true'] { background: var(--color-text-primary); color: var(--color-bg-primary); border-color: var(--color-text-primary); }
-  .wsd-tab:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
-  .wsd-panel[hidden] { display: none; }
+  .wsd-hl { background: #ff6a2b; color: #13302f; padding: 0 0.3em; }
+  .wsd-deck {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    border: 1.5px solid var(--ln-ink, var(--color-text-primary));
+    background: var(--ln-sleeve, var(--color-bg-elevated));
+  }
+  .wsd-deck-head, .wsd-record-now, .wsd-record-flow, .wsd-key-label {
+    font-family: var(--font-mono, monospace);
+    text-transform: uppercase;
+  }
+  .wsd-deck-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    color: var(--ln-muted, var(--color-text-muted));
+  }
+  .wsd-deck .wsd-node--human { background: var(--ln-card, var(--color-bg-surface)); }
+
+  .wsd-jukebox { position: relative; --plug-w: 36px; }
+  .wsd-rail { position: relative; z-index: 2; height: 14px; background: #ff6a2b; }
+  .wsd-plug {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 0;
+    width: var(--plug-w);
+    left: var(--plug-x, calc((100% - 24px) / 6 - var(--plug-w) / 2));
+    background: #ff6a2b;
+    transform-origin: top;
+    transition: left 0.34s cubic-bezier(0.45, 1.55, 0.5, 1);
+  }
+  .wsd-keys {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .wsd-key {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    min-height: 76px;
+    padding: 12px 14px;
+    border: 1.5px solid var(--ln-ink, var(--color-text-primary));
+    border-radius: 0;
+    background: var(--ln-card, var(--color-bg-surface));
+    color: var(--ln-ink, var(--color-text-primary));
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease !important;
+  }
+  .wsd-key:hover { background: var(--ln-sleeve, var(--color-bg-hover)); }
+  .wsd-key[aria-selected='true'] { background: var(--ln-ink, var(--color-text-primary)); color: var(--ln-paper, var(--color-bg-primary)); }
+  .wsd-key:focus-visible { outline: 2px solid #ff6a2b; outline-offset: 3px; }
+  .wsd-key-top { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+  .wsd-key-code { font-family: var(--font-heading, inherit); font-size: 1.35rem; line-height: 1; }
+  .wsd-key-lamp { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid currentColor; }
+  .wsd-key[aria-selected='true'] .wsd-key-lamp { background: #ff6a2b; }
+  .wsd-key-label { font-size: 0.68rem; letter-spacing: 0.08em; line-height: 1.35; }
+  .wsd-plug-gap { height: 32px; }
+
+  .wsd-record {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    border: 1.5px solid var(--ln-ink, var(--color-text-primary));
+    background: var(--ln-card, var(--color-bg-surface));
+  }
+  .wsd-record-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px 16px;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid var(--ln-ink, var(--color-text-primary));
+  }
+  .wsd-record-meta { display: flex; flex-direction: column; gap: 4px; }
+  .wsd-record-now { font-size: 0.7rem; letter-spacing: 0.12em; color: var(--ln-accent-text, var(--color-accent)); }
+  .wsd-record-flow { font-size: 0.66rem; letter-spacing: 0.1em; color: var(--ln-muted, var(--color-text-muted)); }
+  .wsd-record-title { font-family: var(--font-heading, inherit); font-size: 1.1rem; text-transform: uppercase; color: var(--ln-ink, var(--color-text-primary)); }
+
+  /* The record change */
+  .wsd-jukebox[data-phase='eject'] .wsd-plug { animation: wsd-retract 0.2s ease-in forwards; }
+  .wsd-jukebox[data-phase='load'] .wsd-plug { animation: wsd-plug 0.62s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+  .wsd-record[data-phase='eject'] { animation: wsd-eject 0.26s ease-in forwards; }
+  .wsd-record[data-phase='load'] { animation: wsd-load 0.42s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+  @keyframes wsd-retract { to { transform: scaleY(0); } }
+  @keyframes wsd-plug { 0%, 60% { transform: scaleY(0); } 100% { transform: scaleY(1); } }
+  @keyframes wsd-eject { to { opacity: 0; transform: translateY(28px) scale(0.985); } }
+  @keyframes wsd-load { from { opacity: 0; transform: translateY(-36px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .wsd-plug { transition: none; }
+    .wsd-jukebox[data-phase] .wsd-plug, .wsd-record[data-phase] { animation: none; }
+  }
+  @container (max-width: 520px) {
+    .wsd-jukebox { --plug-w: 24px; }
+    .wsd-key { padding: 10px; min-height: 68px; }
+    .wsd-key-code { font-size: 1.1rem; }
+    .wsd-key-label { font-size: 0.6rem; }
+  }
   .wsd-panel-blurb { margin: 0 0 12px !important; font-size: 0.85rem !important; color: var(--color-text-secondary); }
   .wsd-simple { display: grid; grid-template-columns: 1fr; gap: 12px; }
   @container (min-width: 560px) {
@@ -628,9 +787,6 @@ const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review'
   :global(html.style-liner) .wsd-coffee-btn { background: var(--ln-ink); color: var(--ln-paper) !important; }
   :global(html.style-liner) .wsd-coffee-btn--alt { background: transparent; color: var(--ln-ink) !important; box-shadow: inset 0 0 0 1.5px var(--ln-ink); }
   :global(html.style-liner) .wsd-coffee-btn:hover { background: #ff6a2b; color: #13302f !important; box-shadow: none; }
-  :global(html.style-liner) .wsd-tab { border-color: var(--ln-ink); color: var(--ln-ink); border-radius: 2px; }
-  :global(html.style-liner) .wsd-tab[aria-selected='true'] { background: var(--ln-ink); color: var(--ln-paper); }
-  :global(html.style-liner) .wsd-tabs { border-bottom-color: var(--ln-rule); }
   :global(html.style-liner) .wsd-inline-link { color: var(--ln-accent-text) !important; }
   :global(html.style-liner) .wsd-panel-blurb { color: var(--ln-ink-soft); }
   :global(html.style-liner) .wsd-stage { color: var(--ln-ink); }
