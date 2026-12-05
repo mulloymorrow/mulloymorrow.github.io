@@ -204,7 +204,7 @@ const offerings = [
               <p class="offering__proof">
                 <span class="offering__proof-label">From my work.</span> {item.proof}
               </p>
-              {item.read && (
+              {'read' in item && (
                 <p class="offering__read"><a href={item.read.href}>{item.read.label} →</a></p>
               )}
             </div>
