@@ -8,6 +8,7 @@ const description = 'Paid advisory, talks, and webinars for leaders facing AI pr
 const canonicalUrl = new URL('/consulting/', Astro.site).toString();
 
 const deckUrl = 'https://claude.ai/artifact/AiZ4kwEY7zBUjR61fELbsE';
+const fiveLayerDeckUrl = 'https://claude.ai/artifact/GStUKh6n8uPxDTwgA8y8Uw';
 const bookingPageUrl = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ3Ne5A2TEsWIIGzEI1aw74pxSIB-T5SLUmi0uTo--Up0eknZCSxrJI4LkgmrO8CEVjwiJWFnnwa';
 const bookingEmbedUrl = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ3Ne5A2TEsWIIGzEI1aw74pxSIB-T5SLUmi0uTo--Up0eknZCSxrJI4LkgmrO8CEVjwiJWFnnwa?gv=true';
 
@@ -75,12 +76,12 @@ const offerings = [
       <p class="consulting__label">Consulting</p>
       <h1 class="consulting__title">Talks, webinars, and paid advisory</h1>
       <p class="consulting__lede">
-        I work with founders, executives, and product and engineering leaders on the problems AI creates for the business: shipping faster without growing headcount in lockstep, scaling LLMs and ML in products, product development and operations, building recommendation and ML systems that hold up in production, managing risk when models face customers, freeing people for judgment instead of grunt work, and knowing whether the investment is actually paying off. Book a talk, webinar, or advisory session below, or start with my latest talk on spending decision energy where it matters.
+        I work with founders, executives, and product and engineering leaders on the problems AI creates for the business: shipping faster without growing headcount in lockstep, scaling LLMs and ML in products, product development and operations, building recommendation and ML systems that hold up in production, managing risk when models face customers, freeing people for judgment instead of grunt work, and knowing whether the investment is actually paying off. Book a talk, webinar, or advisory session below, or start with one of my talks: spending decision energy where it matters, or putting AI agents safely in front of customers in regulated industries.
       </p>
     </header>
 
     <section class="consulting__talk container" aria-labelledby="talk-heading">
-      <h2 id="talk-heading" class="consulting__section-title">Featured talk</h2>
+      <h2 id="talk-heading" class="consulting__section-title">Featured talks</h2>
       <div class="talk-card">
         <a class="talk-card__image" href="/work/decisioning-scales-with-energy/">
           <img src="/images/decisioning/paths-fan.png" alt="" width="1600" height="900" loading="lazy" />
@@ -92,6 +93,20 @@ const offerings = [
             <a href={deckUrl} target="_blank" rel="noopener noreferrer">Open the slides</a>
             <span aria-hidden="true">·</span>
             <a href="/work/decisioning-scales-with-energy/">Read the summary</a>
+          </p>
+        </div>
+      </div>
+      <div class="talk-card">
+        <a class="talk-card__image" href="/work/five-layer-defense/">
+          <img src="/images/five-layer/layers-stack.png" alt="" width="1600" height="900" loading="lazy" />
+        </a>
+        <div class="talk-card__copy">
+          <h3 class="talk-card__title">Five Layers of Defense for AI Agents</h3>
+          <p class="talk-card__text">A defensible AI agent in a regulated industry is not an LLM with a safety filter. This talk walks through five layers, from a deterministic router to expert review, and shows the same architecture holding in healthcare, legal and finance. It’s a good starting point for a talk or workshop with a team shipping AI to customers.</p>
+          <p class="talk-card__links">
+            <a href={fiveLayerDeckUrl} target="_blank" rel="noopener noreferrer">Open the slides</a>
+            <span aria-hidden="true">·</span>
+            <a href="/work/five-layer-defense/">Read the summary</a>
           </p>
         </div>
       </div>
@@ -259,6 +274,10 @@ const offerings = [
   .talk-card__links a {
     color: var(--color-accent);
     font-weight: 600;
+  }
+
+  .talk-card + .talk-card {
+    margin-top: var(--space-5);
   }
 
   @media (max-width: 720px) {

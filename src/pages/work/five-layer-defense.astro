@@ -2,6 +2,8 @@
 import Layout from '../../layouts/Layout.astro';
 import Footer from '../../components/Footer.astro';
 const deckUrl = 'https://claude.ai/artifact/GStUKh6n8uPxDTwgA8y8Uw';
+const bookingPageUrl = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ3Ne5A2TEsWIIGzEI1aw74pxSIB-T5SLUmi0uTo--Up0eknZCSxrJI4LkgmrO8CEVjwiJWFnnwa';
+const bookingEmbedUrl = `${bookingPageUrl}?gv=true`;
 ---
 
 <Layout
@@ -55,6 +57,41 @@ const deckUrl = 'https://claude.ai/artifact/GStUKh6n8uPxDTwgA8y8Uw';
             <span class="deck-card__cta">Open slides →</span>
           </span>
         </a>
+
+        <aside class="talk-book" aria-labelledby="talk-book-heading">
+          <div class="talk-book__text">
+            <h2 id="talk-book-heading">Talk it through with me</h2>
+            <p>Putting AI in front of customers in a regulated industry? Book a conversation about your routing, corpus, escalation and review.</p>
+          </div>
+          <div class="talk-book__action">
+            <a class="talk-book__button" href={bookingPageUrl} target="_blank" rel="noopener noreferrer" data-booking-open>Let's chat</a>
+          </div>
+        </aside>
+
+        <dialog class="booking-dialog" id="booking-dialog" aria-label="Book a conversation with Mulloy Morrow">
+          <div class="booking-dialog__head">
+            <span class="booking-dialog__title">Book a conversation</span>
+            <button type="button" class="booking-dialog__close" data-booking-close aria-label="Close">×</button>
+          </div>
+          <iframe class="booking-dialog__frame" data-src={bookingEmbedUrl} title="Book a conversation with Mulloy Morrow"></iframe>
+        </dialog>
+        <script is:inline>
+          (function() {
+            var dialog = document.getElementById('booking-dialog');
+            var open = document.querySelector('[data-booking-open]');
+            if (!dialog || !open || typeof dialog.showModal !== 'function') return;
+            var frame = dialog.querySelector('iframe');
+            open.addEventListener('click', function(e) {
+              e.preventDefault();
+              if (!frame.src) frame.src = frame.dataset.src;
+              dialog.showModal();
+              document.documentElement.style.overflow = 'hidden';
+            });
+            dialog.querySelector('[data-booking-close]').addEventListener('click', function() { dialog.close(); });
+            dialog.addEventListener('click', function(e) { if (e.target === dialog) dialog.close(); });
+            dialog.addEventListener('close', function() { document.documentElement.style.overflow = ''; });
+          })();
+        </script>
 
         <section class="talk-section">
           <h2>The talk in five parts</h2>
@@ -739,6 +776,21 @@ const deckUrl = 'https://claude.ai/artifact/GStUKh6n8uPxDTwgA8y8Uw';
   .deck-card__bar { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); padding: var(--space-4) var(--space-6); background: #111111; color: #ffffff; }
   .deck-card__label { font-weight: 600; }
   .deck-card__cta { color: #F47A57; font-weight: 600; white-space: nowrap; }
+  .talk-book { display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); flex-wrap: wrap; margin-top: var(--space-6); padding: var(--space-6); border: 1px solid var(--color-border); border-left: 4px solid #F04A22; border-radius: 12px; background: var(--color-bg-elevated); }
+  .talk-book__text { flex: 1 1 320px; }
+  .talk-book__text h2 { margin: 0 0 var(--space-2); font-size: 1.35rem; }
+  .talk-book__text p { margin: 0; color: var(--color-text-secondary, inherit); }
+  .talk-book__action { flex: 0 0 auto; }
+  .talk-book__button { display: inline-block; padding: 10px 22px; border-radius: 999px; background: #F04A22; color: #ffffff; font-weight: 600; text-decoration: none; }
+  .talk-book__button:hover { background: #d63d18; }
+  .booking-dialog { position: fixed; inset: 0; margin: auto; width: min(1100px, calc(100vw - 32px)); height: min(820px, calc(100dvh - 32px)); max-width: none; max-height: none; padding: 0; border: 0; border-radius: 16px; background: #ffffff; color: #1f2937; color-scheme: light; overflow: hidden; box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45); }
+  .booking-dialog[open] { display: flex; flex-direction: column; }
+  .booking-dialog::backdrop { background: rgba(8, 8, 12, 0.72); backdrop-filter: blur(2px); }
+  .booking-dialog__head { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px 12px 24px; border-bottom: 1px solid #e5e7eb; }
+  .booking-dialog__title { font-weight: 600; color: #111111; }
+  .booking-dialog__close { width: 36px; height: 36px; border: 0; border-radius: 999px; background: #f3f4f6; color: #111111; font-size: 22px; line-height: 1; cursor: pointer; }
+  .booking-dialog__close:hover { background: #e5e7eb; }
+  .booking-dialog__frame { flex: 1; width: 100%; border: 0; background: #ffffff; }
   .talk-section { margin-top: var(--space-12); }
   .talk-section h2 { margin-bottom: var(--space-4); }
   .talk-acts { display: grid; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
