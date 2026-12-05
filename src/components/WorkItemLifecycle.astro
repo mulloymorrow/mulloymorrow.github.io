@@ -15,9 +15,9 @@ const stages: Stage[] = [
   { name: 'Build', owner: 'agent', who: 'Claude seats · MacBooks', detail: 'Backend work in Claude Code sessions; iOS changes compiled and tested on the MacBooks.' },
   { name: 'Verify', owner: 'infra', who: 'GCP Cloud Build', detail: 'Linux Docker containers run the backend tests on every PR. iOS runs on device and simulator.' },
   { name: 'Code review', owner: 'both', who: 'Reviewer agent + me', detail: 'An agent with a reviewer persona goes first; I read what it flags.' },
-  { name: 'Design review', owner: 'both', who: 'Design agent + me', detail: 'Screens and flows are checked against our design systems before merge.' },
+  { name: 'Design review', owner: 'both', who: 'Design agent + me', detail: 'Screens, flows, copy and consent are checked against our design systems and legal requirements before merge.' },
   { name: 'Pull request', owner: 'human', who: 'Me', detail: 'A human merges. Always.' },
-  { name: 'Deploy', owner: 'infra', who: 'GCP', detail: 'Ships the way the plan said it would.' },
+  { name: 'Deploy', owner: 'infra', who: 'GCP', detail: 'Ships the way the plan said it would, once the legal registry clears it to reach end consumers.' },
   { name: 'Measure', owner: 'both', who: 'Agent reports, I judge', detail: 'Did the outcome we wrote down at the start actually happen? If not, a new item goes back in.' },
 ];
 
