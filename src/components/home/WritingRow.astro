@@ -1,6 +1,15 @@
 ---
+import { getCollection } from 'astro:content';
 import { standaloneEssays } from '../../data/writing';
-const essays = [...standaloneEssays].sort((a, b) => b.publishedAt.getTime() - a.publishedAt.getTime()).slice(0, 3);
+
+// Newest three pieces across blog posts and standalone essays.
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).map((p) => ({
+  title: p.data.title,
+  description: p.data.description,
+  slug: `/blog/${p.slug}/`,
+  publishedAt: p.data.publishedAt,
+}));
+const essays = [...posts, ...standaloneEssays].sort((a, b) => b.publishedAt.getTime() - a.publishedAt.getTime()).slice(0, 3);
 const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 ---
 <section class="wrow section" id="writing" aria-labelledby="writing-heading">
