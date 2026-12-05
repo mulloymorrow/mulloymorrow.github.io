@@ -22,7 +22,7 @@ const compute: Node[] = [
   { name: 'MacBooks + iOS Simulators', detail: 'Two MacBooks compile and test the iOS app, running local simulators so agents can check UI changes without a device.' },
 ];
 
-const governance = ['Rules', 'Laws', 'Tests', 'Code owners', 'Risk tiers'];
+const governance = ['Rules', 'Laws', 'Tests', 'Code owners', 'Risk tiers', 'Skills repo'];
 
 const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review', 'PR', 'Deploy', 'Measure'];
 ---
@@ -53,7 +53,7 @@ const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review'
       <div class="wsd-gov-chips">
         {governance.map((g) => <span class="wsd-gov-chip">{g}</span>)}
       </div>
-      <span class="wsd-detail">Code owners and risk tiers decide what an agent can do on its own, and what checks and evidence have to exist before it does something riskier. Clear limits are what let agents work autonomously.</span>
+      <span class="wsd-detail">Code owners and risk tiers decide what an agent can do on its own, and what checks and evidence have to exist before it does something riskier. A shared skills repository gives every agent the same playbook; they install what they need on their own. Clear limits are what let agents work autonomously.</span>
     </section>
 
     <!-- Agent seats -->
