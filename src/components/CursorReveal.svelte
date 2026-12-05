@@ -520,7 +520,7 @@
     <!-- Use clip-path only when not in revealMaze mode -->
     <g clip-path={revealMaze ? undefined : "url(#blob-clip)"}>
       <!-- Dark mysterious background -->
-      <rect x="0" y="0" width="100%" height="100%" fill="#1a1a2e" />
+      <rect x="0" y="0" width="100%" height="100%" style="fill: var(--maze-bg, #1a1a2e)" />
       
       <!-- Maze container with centering offset -->
       <g style="transform: translate({mazeData.offsetX}px, {mazeData.offsetY}px)">
@@ -531,7 +531,7 @@
             y={cell.y * mazeData.cellSize + 2}
             width={mazeData.cellSize - 4}
             height={mazeData.cellSize - 4}
-            fill="#3b82f6"
+            style="fill: var(--maze-visit, #3b82f6)"
             opacity="0.3"
           />
         {/each}
@@ -543,7 +543,7 @@
               `${i === 0 ? 'M' : 'L'} ${p.x * mazeData.cellSize + mazeData.cellSize / 2} ${p.y * mazeData.cellSize + mazeData.cellSize / 2}`
             ).join(' ')}
             fill="none"
-            stroke="#22c55e"
+            style="stroke: var(--maze-path, #22c55e)"
             stroke-width="3"
             stroke-linecap="round"
             stroke-linejoin="round"
@@ -555,7 +555,7 @@
         <path 
           d={mazePath} 
           fill="none" 
-          stroke="#e76f51" 
+          style="stroke: var(--maze-line, #e76f51)"
           stroke-width="1.5"
           stroke-linecap="square"
           opacity="0.9"
@@ -566,7 +566,7 @@
           <path 
             d={mazePath} 
             fill="none" 
-            stroke="#f4a261" 
+            style="stroke: var(--maze-line-2, #f4a261)"
             stroke-width="0.5"
             stroke-linecap="square"
             opacity="0.4"
@@ -578,7 +578,7 @@
           cx={mazeData.startX} 
           cy={mazeData.startY} 
           r={mazeData.cellSize * 0.35}
-          fill="#22c55e"
+          style="fill: var(--maze-start, #22c55e)"
           opacity="1"
         />
         <!-- Start glow -->
@@ -586,7 +586,7 @@
           cx={mazeData.startX} 
           cy={mazeData.startY} 
           r={mazeData.cellSize * 0.5}
-          fill="#22c55e"
+          style="fill: var(--maze-start, #22c55e)"
           opacity="0.3"
           filter="url(#maze-glow)"
         />
@@ -596,7 +596,7 @@
           cx={mazeData.endX} 
           cy={mazeData.endY} 
           r={mazeData.cellSize * 0.35}
-          fill="#ef4444"
+          style="fill: var(--maze-end, #ef4444)"
           opacity="1"
         />
         <!-- End glow -->
@@ -604,7 +604,7 @@
           cx={mazeData.endX} 
           cy={mazeData.endY} 
           r={mazeData.cellSize * 0.5}
-          fill="#ef4444"
+          style="fill: var(--maze-end, #ef4444)"
           opacity="0.3"
           filter="url(#maze-glow)"
         />
@@ -624,7 +624,7 @@
       <path 
         d={blobPath} 
         fill="none" 
-        stroke="#e76f51"
+        style="stroke: var(--maze-edge, #e76f51)"
         stroke-width="4"
         opacity="0.4"
         filter="url(#blob-blur)"
