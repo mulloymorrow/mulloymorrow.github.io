@@ -14,45 +14,36 @@ import PingPongVideo from './PingPongVideo.svelte';
     </div>
   
   <div class="hero__content container">
+    
+    <p class="hero__eyebrow animate-on-scroll delay-2">Founding CTO, Trellis Health · Seattle</p>
+
     <h1 class="hero__name animate-on-scroll delay-1">
-      Mulloy Morro<button class="hero__secret-w" id="maze-trigger" aria-label="Trigger maze animation">w</button>
+      Mulloy<br />Morro<button class="hero__secret-w" id="maze-trigger" aria-label="Trigger maze animation">w</button>
     </h1>
-    
-    <h2 class="hero__title animate-on-scroll delay-2">
-      Founder.<span class="text-accent"> Tech Leader. Builder.</span>
-    </h2>
-    
-    <p class="hero__tagline animate-on-scroll delay-3">
-      AI/ML leader and hands-on engineer with 14 years taking learning systems from research to production. Built ML teams from scratch at OfferUp and Compass, led Spotify's Home personalization org for 600M+ users, and now lead product and engineering at Trellis Health as Founding CTO, building multi-agent LLM systems.
+
+    <p class="hero__pitch animate-on-scroll delay-2">
+      I build AI systems people come back to: <span class="hero__pitch-hl">Spotify, OfferUp, Compass</span>, now CTO at Trellis Health.
     </p>
-    
+
+    <div class="hero__actions animate-on-scroll delay-3">
+      <a class="hero__btn hero__btn--primary" href="/consulting/">Talks &amp; consulting →</a>
+      <a class="hero__btn" href="#contact">Let's chat</a>
+    </div>
+
     <div class="hero__cta animate-on-scroll delay-4">
-      <SocialLinks size="lg" exclude={['Telegram']}>
-        <a href="/ai-mulloy/" class="ai-mulloy-link" title="Chat with AI-Mulloy">
+      <SocialLinks size="md" exclude={['Telegram']}>
+        <a href="/ai-mulloy/" class="ai-mulloy-link" title="Chat with AI-Mulloy" aria-label="Chat with AI-Mulloy">
           <PingPongVideo client:load src="/video/portrait_drawing.mp4" className="ai-mulloy-video" />
         </a>
       </SocialLinks>
     </div>
-
-    <nav class="hero__links animate-on-scroll delay-4" aria-label="On this page">
-      <a href="#writing">Writing</a>
-      <a href="/blog/the-body-beneath-the-feeling/">The Body Beneath the Feeling</a>
-      <a href="/philosophy">Philosophy</a>
-    </nav>
-    
-    <a href="#experience" class="hero__scroll-indicator animate-on-scroll delay-5">
-      <span class="hero__scroll-text">Explore my journey</span>
-      <svg class="hero__scroll-arrow" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 5v14M19 12l-7 7-7-7"/>
-      </svg>
-    </a>
   </div>
   </CursorReveal>
 </section>
 
 <style>
   .hero {
-    min-height: 100vh;
+    min-height: clamp(620px, 82vh, 780px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -122,11 +113,17 @@ import PingPongVideo from './PingPongVideo.svelte';
     -webkit-mask-image: radial-gradient(ellipse at center, black 0%, transparent 70%);
   }
   
+  /* Centre the hero copy vertically inside the cursor-reveal layer */
+  .hero :global(.cursor-reveal__content) {
+    display: flex;
+    align-items: center;
+  }
+
   .hero__content {
     position: relative;
     z-index: 1;
-    text-align: center;
-    padding: var(--space-8) 0;
+    text-align: left;
+    padding: var(--space-8) var(--space-6);
   }
   
   .hero__name {
@@ -167,8 +164,65 @@ import PingPongVideo from './PingPongVideo.svelte';
   
   .hero__cta {
     display: flex;
-    justify-content: center;
-    margin-bottom: var(--space-6);
+    justify-content: flex-start;
+    margin-top: var(--space-8);
+  }
+
+  .hero__eyebrow {
+    margin: 0 0 var(--space-5);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  .hero__pitch {
+    margin: var(--space-6) 0 0;
+    max-width: 680px;
+    font-size: clamp(1.25rem, 2.6vw, 1.625rem);
+    line-height: 1.4;
+    font-weight: 500;
+    color: var(--color-text-primary);
+  }
+
+  .hero__pitch-hl {
+    background: #ff6a2b;
+    color: #13302f;
+    padding: 0 0.2em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-8);
+  }
+
+  .hero__btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 0 26px;
+    border: 1.5px solid var(--color-text-primary);
+    border-radius: 999px;
+    color: var(--color-text-primary);
+    font-weight: 700;
+    text-decoration: none;
+    background: var(--color-bg-primary);
+  }
+
+  .hero__btn--primary {
+    background: var(--color-text-primary);
+    color: var(--color-bg-primary);
+  }
+
+  .hero__btn:hover {
+    background: #ff6a2b;
+    border-color: #ff6a2b;
+    color: #13302f;
   }
 
   .hero__links {
@@ -229,6 +283,10 @@ import PingPongVideo from './PingPongVideo.svelte';
     60% { transform: translateY(4px); }
   }
   
+  @media (max-width: 480px) {
+    .hero__content { padding: var(--space-8) var(--space-4); }
+  }
+
   @media (max-width: 768px) {
     .hero__tagline {
       font-size: var(--text-base);

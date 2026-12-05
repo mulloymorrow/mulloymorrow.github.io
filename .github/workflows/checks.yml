@@ -128,7 +128,9 @@ jobs:
       - name: Compare with baselines
         # A page or mode with no baseline yet gets one written here and passes.
         run: |
-          if [ "${{ inputs.update_screenshots }}" = "true" ]; then
+          # After a merge (push to gh-pages) or a manual "update screenshots" run, the site as it
+          # now stands becomes the baseline. On a pull request, compare against it.
+          if [ "${{ inputs.update_screenshots }}" = "true" ] || [ "${{ github.event_name }}" = "push" ]; then
             npx playwright test tests/visual.spec.ts --update-snapshots=all
           else
             npx playwright test tests/visual.spec.ts --update-snapshots=missing
