@@ -1,8 +1,9 @@
 /*
  * Liner notes — the default style for the consulting and talk pages.
- * Every rule is scoped to html.style-liner (written html.style-liner.style-liner:root
- * so it outranks the pages' own scoped styles), so the classic look is untouched
- * when a visitor switches back. Design system: "Mulloy Morrow — Liner Notes".
+ * Pages that use it add <LinerHead slot="head" />, which puts html.style-liner on
+ * the page. Rules are written html.style-liner.style-liner:root so they outrank the
+ * pages' own scoped styles. Pages without LinerHead keep the site's original look.
+ * Design system: "Mulloy Morrow — Liner Notes".
  *
  * Two modes, using the site's existing theme class:
  *   html.style-liner.theme-warm      → Paper (light, the default)
@@ -112,8 +113,6 @@ html.style-liner.style-liner:root .lsleeve { display: block; position: absolute;
 
 /* ---------- Talk and case-study pages (.article) ---------- */
 html.style-liner.style-liner:root .article__background { display: none; }
-
-html.style-liner.style-liner:root .article .style-switch { margin-bottom: var(--space-6); }
 
 html.style-liner.style-liner:root .article__header { text-align: left; max-width: 820px; }
 html.style-liner.style-liner:root .article__nav { justify-content: flex-start; }

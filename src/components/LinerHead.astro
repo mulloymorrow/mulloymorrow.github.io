@@ -1,11 +1,10 @@
 ---
-// Fonts and the pre-paint look for pages that offer the Liner notes style.
+// Fonts and the pre-paint mode for pages in the Liner notes style.
 // Use inside a page's head slot: <LinerHead slot="head" />
 //
-// Style:  Liner notes (default) or Classic, saved as 'site-style'.
-// Mode:   a saved 'site-theme' (set by the sun/moon switch) wins; otherwise
-//         Liner notes follows the visitor's system (paper by day, dark at night),
-//         and Classic keeps its usual dark default.
+// Mode: a saved 'site-theme' (set by the sun/moon switch) wins; otherwise the
+// page follows the visitor's system: paper by day, dark when the system is dark,
+// including when it switches while the page is open.
 ---
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,25 +13,19 @@
   (function () {
     var html = document.documentElement;
     var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-    function read(key) {
-      try { return localStorage.getItem(key); } catch (e) { return null; }
+    function saved() {
+      try { return localStorage.getItem('site-theme'); } catch (e) { return null; }
     }
     function apply() {
-      var style = read('site-style') || read('consulting-style');
-      var liner = style !== 'classic';
-      var saved = read('site-theme');
-      var dark;
-      if (saved === 'light' || saved === 'dark') dark = saved === 'dark';
-      else if (liner) dark = !!(media && media.matches);
-      else dark = true;
-      html.classList.toggle('style-liner', liner);
+      var s = saved();
+      var dark = s === 'light' || s === 'dark' ? s === 'dark' : !!(media && media.matches);
+      html.classList.add('style-liner');
       html.classList.toggle('theme-warm', !dark);
       window.__themeLocked = true;
     }
-    window.__applySiteLook = apply;
     apply();
     if (media) {
-      var onChange = function () { if (!read('site-theme')) apply(); };
+      var onChange = function () { if (!saved()) apply(); };
       if (media.addEventListener) media.addEventListener('change', onChange);
       else if (media.addListener) media.addListener(onChange);
     }

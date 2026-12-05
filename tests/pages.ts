@@ -1,28 +1,29 @@
 import type { Page } from '@playwright/test';
 
+// liner: pages converted to the Liner notes style. They follow the visitor's
+// system, so each is checked on a light and on a dark system.
+// The others keep the site's original look and are checked once.
 export const pages = [
-  { name: 'home', path: '/' },
-  { name: 'consulting', path: '/consulting/' },
-  { name: 'decisioning', path: '/work/decisioning-scales-with-energy/' },
-  { name: 'five-layer', path: '/work/five-layer-defense/' },
-  { name: 'spotify', path: '/work/spotify-presentation/' },
-  { name: 'blog-five-layer', path: '/blog/five-layer-defense-framework/' },
+  { name: 'home', path: '/', liner: false },
+  { name: 'consulting', path: '/consulting/', liner: true },
+  { name: 'decisioning', path: '/work/decisioning-scales-with-energy/', liner: true },
+  { name: 'five-layer', path: '/work/five-layer-defense/', liner: true },
+  { name: 'spotify', path: '/work/spotify-presentation/', liner: true },
+  { name: 'blog-five-layer', path: '/blog/five-layer-defense-framework/', liner: false },
 ];
 
-// liner = Liner notes on a light system, liner-dark = Liner notes on a dark system
-// (it should switch to the dark scheme by itself), classic = the classic look.
-export const styles = ['liner', 'liner-dark', 'classic'] as const;
-export type SiteStyle = (typeof styles)[number];
+export type Mode = 'light' | 'dark' | 'site';
 
-/** Pick the look before the page loads (the choice lives in localStorage; the mode follows the system). */
-export async function useStyle(page: Page, style: SiteStyle) {
-  await page.emulateMedia({ colorScheme: style === 'liner-dark' ? 'dark' : 'light' });
-  const siteStyle = style === 'classic' ? 'classic' : 'liner';
-  await page.addInitScript((s) => {
+export function modesFor(p: { liner: boolean }): Mode[] {
+  return p.liner ? ['light', 'dark'] : ['site'];
+}
+
+/** Set the visitor's system colour scheme and clear any saved sun/moon choice before the page loads. */
+export async function useMode(page: Page, mode: Mode) {
+  await page.emulateMedia({ colorScheme: mode === 'dark' ? 'dark' : 'light' });
+  await page.addInitScript(() => {
     try {
-      localStorage.setItem('site-style', s);
-      localStorage.removeItem('consulting-style');
       localStorage.removeItem('site-theme');
     } catch {}
-  }, siteStyle);
+  });
 }
