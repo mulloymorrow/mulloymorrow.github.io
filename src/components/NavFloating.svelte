@@ -53,23 +53,25 @@
   
   {#if expanded}
     <div class="nav-menu" id="nav-menu" role="menu">
-      <a href="/" class="nav-link" role="menuitem" onclick={close}>
-        <span>Home</span>
+      <a href="/#projects" class="nav-link" role="menuitem" onclick={close}>
+        <span>Work</span>
       </a>
-      <a href="/ai-mulloy/" class="nav-link" role="menuitem" onclick={close}>
-        <span>ai-Mulloy</span>
+      <a href="/consulting/" class="nav-link" role="menuitem" onclick={close}>
+        <span>Talks<span class="nav-long"> &amp; consulting</span></span>
       </a>
-      <a href="/blog" class="nav-link" role="menuitem" onclick={close}>
+      <a href="/blog/" class="nav-link" role="menuitem" onclick={close}>
         <span>Writing</span>
       </a>
-      <a href="/philosophy" class="nav-link" role="menuitem" onclick={close}>
-        <span>Philosophy</span>
-      </a>
-      <a href="/consulting" class="nav-link" role="menuitem" onclick={close}>
-        <span>Consulting</span>
-      </a>
-      <a href="/#contact" class="nav-link" role="menuitem" onclick={close}>
-        <span>Contact</span>
+      <a
+        href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3Ne5A2TEsWIIGzEI1aw74pxSIB-T5SLUmi0uTo--Up0eknZCSxrJI4LkgmrO8CEVjwiJWFnnwa"
+        class="nav-link nav-link--cta"
+        role="menuitem"
+        target="_blank"
+        rel="noopener noreferrer"
+        onclick={close}
+      >
+        <span>Let's chat</span>
+        <span class="visually-hidden"> (opens the booking calendar in a new tab)</span>
       </a>
     </div>
   {/if}
@@ -178,6 +180,30 @@
     animation: fadeSlideIn 0.3s ease-out backwards;
   }
   
+  /* "Let's chat": the one filled item, ink on page colour in every theme */
+  .nav-menu .nav-link.nav-link--cta {
+    margin-left: 4px;
+    background: var(--color-text-primary, #e4e4e7);
+    color: var(--color-bg-primary, #0a0a0f);
+    font-weight: 600;
+  }
+  .nav-menu .nav-link.nav-link--cta:hover,
+  .nav-menu .nav-link.nav-link--cta:focus-visible {
+    background: var(--color-text-secondary, #a1a1aa);
+    color: var(--color-bg-primary, #0a0a0f);
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
   .nav-link:nth-child(1) { animation-delay: 0.05s; }
   .nav-link:nth-child(2) { animation-delay: 0.1s; }
   .nav-link:nth-child(3) { animation-delay: 0.15s; }
@@ -255,11 +281,23 @@
     
     .nav-menu {
       flex: 1;
+      min-width: 0;
+      flex-wrap: wrap;
       justify-content: space-around;
+      row-gap: 4px;
     }
     
+    .nav-link {
+      padding: 8px 8px;
+    }
+
     .nav-link span {
       font-size: 0.8rem;
+    }
+
+    /* "Talks & consulting" → "Talks" so the menu fits on one line on phones */
+    .nav-long {
+      display: none;
     }
   }
 </style>

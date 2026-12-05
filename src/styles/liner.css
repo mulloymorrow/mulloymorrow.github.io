@@ -96,7 +96,9 @@ html.style-liner.style-liner:root .nav-floating {
   border-color: var(--ln-ink) !important;
 }
 html.style-liner.style-liner:root .nav-floating .nav-icon,
-html.style-liner.style-liner:root .nav-floating .nav-link { color: var(--ln-ink) !important; }
+html.style-liner.style-liner:root .nav-floating .nav-link:not(.nav-link--cta) { color: var(--ln-ink) !important; }
+html.style-liner.style-liner:root .nav-floating .nav-link--cta { background: var(--ln-ink); color: var(--ln-paper); }
+html.style-liner.style-liner:root .nav-floating .nav-link--cta:hover { background: #ff6a2b; color: #13302f; }
 
 /* ---------- Shared sleeve artwork (decorative, aria-hidden) ---------- */
 .lsleeve { display: none; }
