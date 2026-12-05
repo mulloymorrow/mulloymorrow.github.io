@@ -13,7 +13,7 @@ draft: false
 import WorkdaySystemDiagram from '../../components/WorkdaySystemDiagram.astro';
 import WorkItemLifecycle from '../../components/WorkItemLifecycle.astro';
 
-> **The short version.** I don't write most of the code anymore. I write down outcomes, and a registry of work items moves those outcomes through agents, CI and me until they ship and get measured. A governance layer of rules, tests, code owners, risk tiers and shared skills decides how much of that agents can do without me. My job is deciding what's worth doing, approving plans, reviewing what comes back, and merging. The hardware and subscriptions are the easy part. The registry is the part that makes it work.
+> **The short version.** I don't write most of the code anymore. I write down outcomes, and a registry of work items moves those outcomes through agents, CI and me until they ship and get measured. A governance layer of rules, tests, code owners, risk tiers, shared skills and design systems decides how much of that agents can do without me. My job is deciding what's worth doing, approving plans, reviewing what comes back, and merging. The hardware and subscriptions are the easy part. The registry is the part that makes it work.
 
 People keep asking what my day actually looks like now that most of my engineering runs through agents. So here it is, the whole setup, drawn as a system.
 
@@ -51,6 +51,8 @@ Registries tell agents what to work on. Governance tells them how far they can g
 This is what makes the autonomy possible, not what limits it. An agent that knows exactly where the lines are, and what proof it needs to cross one, doesn't have to stop and ask me every few minutes.
 
 Governance also includes a shared skills repository. Every agent has access to it and installs the skills it needs on its own, so a new session starts with the same playbook as the last one instead of rediscovering how we do things.
+
+Design systems sit in the same layer. They codify the design of anything user-facing, so an agent building a screen has a spec to build to, and the design review step has a spec to check against.
 
 The same idea runs through a second registry, for legal work. It tracks which legal decisions need to be made and what evidence has to be gathered before each one can be made. Agents gather the evidence; the decision waits until it's there.
 
