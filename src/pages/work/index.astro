@@ -1,0 +1,21 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Footer from '../../components/Footer.astro';
+import ProjectsSection from '../../components/ProjectsSection.astro';
+---
+<Layout
+  title="Work | Mulloy Morrow"
+  description="Every project: recommendation systems at Spotify and OfferUp, agentic AI in health and legal tech, and the ML platforms behind them."
+>
+  <main>
+    <nav class="breadcrumb container" aria-label="Breadcrumb">
+      <a href="/">Home</a><span aria-hidden="true"> / </span><span>Work</span>
+    </nav>
+    <ProjectsSection title="All work" />
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .breadcrumb { padding-top: var(--space-8); font-size: var(--text-sm); color: var(--color-text-muted); }
+</style>

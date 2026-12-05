@@ -1,0 +1,91 @@
+---
+// Work history as a numbered tracklist. Each track opens to show what I did there.
+import { experiences } from '../../data/experience';
+
+const isEducation = (e: any) => /^(M\.S\.|B\.S\.)/.test(e.role ?? '');
+const roles = experiences.filter((e) => !isEducation(e));
+
+const years = (period: string) => {
+  const ys = (period ?? '').match(/\d{4}/g) ?? [];
+  if (!ys.length) return '';
+  if (/present/i.test(period)) return `${ys[0]} – now`;
+  return ys.length > 1 && ys[0] !== ys[ys.length - 1] ? `${ys[0]} – ${ys[ys.length - 1]}` : ys[0];
+};
+// First paragraph of the summary, without the **bold** markers.
+const lead = (s: string) => (s ?? '').split(/\n\s*\n/)[0].replace(/\*\*/g, '');
+---
+<section class="tracks section" id="experience" aria-labelledby="experience-heading">
+  <div class="container">
+    <div class="home-head">
+      <h2 id="experience-heading" class="home-head__title">Experience</h2>
+      <p class="home-head__aside">Tracklist · open a track for more</p>
+    </div>
+    <ol class="tracks__list">
+      {roles.map((r, i) => (
+        <li class="tracks__item">
+          <details>
+            <summary class="tracks__row">
+              <span class="tracks__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <span class:list={['tracks__logo', { 'tracks__logo--dark': r.logoOnDark }]}>
+                {r.logo && <img src={r.logo} alt=""  width="28" height="28" />}
+              </span>
+              <span class="tracks__main">
+                <span class="tracks__company">{r.company}{r.badgeText && <span class="tracks__badge">{r.badgeText}</span>}</span>
+                <span class="tracks__role">{r.role}</span>
+              </span>
+              <span class="tracks__years">{years(r.period)}</span>
+              <span class="tracks__chev" aria-hidden="true">+</span>
+            </summary>
+            <div class="tracks__body">
+              <p>{lead(r.summary)}</p>
+              <p class="tracks__links">
+                {r.location && <span>{r.location}</span>}
+                {r.pinnedLink && (
+                  <a href={r.pinnedLink.url} {...(r.pinnedLink.external === false ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>{r.pinnedLink.label} →</a>
+                )}
+                {r.companyUrl && <a href={r.companyUrl} target="_blank" rel="noopener noreferrer">{r.company} site →</a>}
+              </p>
+            </div>
+          </details>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .tracks__list { list-style: none; margin: 0; padding: 0; }
+  .tracks__item { border-bottom: 1px solid var(--ln-rule); }
+  .tracks__row {
+    display: grid; grid-template-columns: 3rem 44px minmax(0, 1fr) auto 1.5rem; gap: var(--space-4);
+    align-items: center; padding: var(--space-4) 0; cursor: pointer; list-style: none;
+  }
+  .tracks__row::-webkit-details-marker { display: none; }
+  .tracks__row:focus-visible { outline: 2px solid var(--ln-accent-text); outline-offset: 4px; }
+  .tracks__num { font-family: var(--font-heading); font-size: 1.75rem; line-height: 1; color: #ff6a2b; }
+  /* Ink outline on paper only; in dark mode the orange stands on its own */
+  :global(html.theme-warm) .tracks__num { -webkit-text-stroke: 1px #13302f; }
+  .tracks__logo { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; background: #ffffff; border: 1px solid var(--ln-rule); border-radius: 50%; overflow: hidden; }
+  .tracks__logo--dark { background: #0b1f1e; }
+  .tracks__logo img { width: 28px; height: 28px; object-fit: contain; }
+  .tracks__main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .tracks__company { font-weight: 700; font-size: 1.125rem; color: var(--ln-ink); display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+  .tracks__badge { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 8px; border: 1px solid var(--ln-rule-strong); }
+  .tracks__role { color: var(--ln-ink-soft); font-size: var(--text-base); }
+  .tracks__years { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--ln-muted); white-space: nowrap; }
+  .tracks__chev { font-family: var(--font-mono); font-size: 1.25rem; color: var(--ln-ink); text-align: center; transition: transform 150ms ease; }
+  details[open] .tracks__chev { transform: rotate(45deg); }
+  .tracks__body { padding: 0 0 var(--space-5) calc(3rem + 44px + 2 * var(--space-4)); color: var(--ln-ink-soft); }
+  .tracks__body p { margin: 0 0 var(--space-3); max-width: 760px; line-height: 1.65; }
+  .tracks__links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); font-family: var(--font-mono); font-size: var(--text-sm); }
+  .tracks__links a { color: var(--ln-accent-text); }
+  @media (max-width: 640px) {
+    .tracks__row { grid-template-columns: 2.25rem 36px minmax(0, 1fr) 1.25rem; gap: var(--space-3); }
+    .tracks__num { font-size: 1.25rem; }
+    .tracks__logo { width: 36px; height: 36px; }
+    .tracks__logo img { width: 22px; height: 22px; }
+    .tracks__years { grid-column: 3; grid-row: 2; }
+    .tracks__chev { grid-column: 4; grid-row: 1; }
+    .tracks__body { padding-left: 0; }
+  }
+</style>

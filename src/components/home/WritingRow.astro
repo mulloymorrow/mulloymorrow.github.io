@@ -1,0 +1,32 @@
+---
+import { standaloneEssays } from '../../data/writing';
+const essays = [...standaloneEssays].sort((a, b) => b.publishedAt.getTime() - a.publishedAt.getTime()).slice(0, 3);
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+---
+<section class="wrow section" id="writing" aria-labelledby="writing-heading">
+  <div class="container">
+    <div class="home-head">
+      <h2 id="writing-heading" class="home-head__title">Writing</h2>
+      <p class="home-head__aside"><a href="/blog/">All writing</a></p>
+    </div>
+    <ul class="wrow__list">
+      {essays.map((e) => (
+        <li class="wrow__item">
+          <time class="wrow__date" datetime={e.publishedAt.toISOString()}>{fmt(e.publishedAt)}</time>
+          <h3 class="wrow__title"><a href={e.slug}>{e.title}</a></h3>
+          <p class="wrow__text">{e.description}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .wrow__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-6); }
+  .wrow__item { border-top: 3px solid var(--ln-rule-strong); padding-top: var(--space-4); }
+  .wrow__date { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ln-muted); }
+  .wrow__title { margin: var(--space-2) 0; font-family: var(--font-body); font-weight: 700; font-size: 1.25rem; line-height: 1.3; text-transform: none; }
+  .wrow__title a { color: var(--ln-ink); text-decoration: none; }
+  .wrow__title a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .wrow__text { margin: 0; color: var(--ln-ink-soft); line-height: 1.6; font-size: var(--text-sm); }
+</style>

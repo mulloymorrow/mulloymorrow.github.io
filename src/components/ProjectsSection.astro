@@ -142,17 +142,30 @@ const projects = [
     logo: "🚁"
   }
 ];
+
+interface Props {
+  /** Show only these projects, by title, in this order (the home page's selected work). */
+  only?: string[];
+  title?: string;
+  sectionId?: string;
+}
+const { only, title = 'Projects', sectionId = 'projects' } = Astro.props;
+const shown = only
+  ? only.map((t) => projects.find((p) => p.title === t)).filter((p): p is (typeof projects)[number] => Boolean(p))
+  : projects;
 ---
 
-<section class="projects section" id="projects">
+<section class="projects section" id={sectionId}>
   <div class="container">
-    <div class="projects__header animate-on-scroll">
-      <h2 class="projects__title">Projects</h2>
-      <p class="projects__subtitle">Building AI systems that deliver measurable impact</p>
+    <div class="projects__header animate-on-scroll home-head">
+      <h2 class="projects__title home-head__title">{title}</h2>
+      {only
+        ? <p class="home-head__aside"><a href="/work/">See all work ({projects.length})</a></p>
+        : <p class="projects__subtitle">Building AI systems that deliver measurable impact</p>}
     </div>
     
-    <div class="projects__grid">
-      {projects.map((project, index) => (
+    <div class:list={["projects__grid", { "projects__grid--selected": only }]}>
+      {shown.map((project, index) => (
         <div class={`projects__item animate-on-scroll delay-${Math.min(index + 1, 5)}`}>
           <ProjectCard project={project} client:visible />
         </div>
@@ -227,8 +240,14 @@ const projects = [
     }
   }
   
+  /* Home page: four picks as a 2 × 2 grid */
+  .projects__grid--selected {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   @media (max-width: 768px) {
-    .projects__grid {
+    .projects__grid,
+    .projects__grid--selected {
       grid-template-columns: minmax(0, 1fr);
     }
   }

@@ -1,0 +1,226 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Footer from '../components/Footer.astro';
+import { standaloneEssays } from '../data/writing';
+import { books } from '../data/books';
+
+const albumUrl = 'https://photos.app.goo.gl/HWs7ZUXZayy6RWZV6';
+
+// The album's cover and a few more photos, read from its share link when the site is built
+// (Google Photos can't be embedded). If Google doesn't answer, the card shows record-sleeve art instead.
+let albumPhotos: string[] = [];
+let albumTitle: string | null = null;
+try {
+  const res = await fetch(albumUrl, {
+    redirect: 'follow',
+    signal: AbortSignal.timeout(10000),
+    headers: { 'user-agent': 'Mozilla/5.0 (compatible; mulloymorrow.com site build)', 'accept-language': 'en-US' },
+  });
+  if (res.ok) {
+    const html = await res.text();
+    const title = html.match(/<meta[^>]+property="og:title"[^>]+content="([^"]+)"/i);
+    if (title) albumTitle = title[1].replace(/&amp;/g, '&').replace(/&#39;/g, "'");
+    const cover = html.match(/<meta[^>]+property="og:image"[^>]+content="(https:\/\/lh\d\.googleusercontent\.com\/[^"=]+)/i);
+    // Shared-album photos appear in the page as lh3.googleusercontent.com/pw/… addresses.
+    const found = [...html.matchAll(/https:\/\/lh\d\.googleusercontent\.com\/pw\/[A-Za-z0-9_-]{20,}/g)].map((m) => m[0]);
+    const unique = [...new Set([...(cover ? [cover[1]] : []), ...found])];
+    albumPhotos = unique.slice(0, 5).map((u) => `${u}=w1200-h800-c`);
+  }
+} catch (err) {
+  console.warn('[beyond] album fetch failed:', (err as Error).message);
+}
+console.log(`[beyond] album photos found: ${albumPhotos.length}`);
+
+// Keyframes for the album carousel: each photo is shown for 1/n of the cycle, with a short cross-fade.
+const n = albumPhotos.length;
+const slot = n ? 100 / n : 100;
+const fade = slot * 0.15;
+const albumKeyframes = n > 1
+  ? `@keyframes album-fade { 0% { opacity: 0; } ${fade.toFixed(2)}% { opacity: 1; } ${slot.toFixed(2)}% { opacity: 1; } ${(slot + fade).toFixed(2)}% { opacity: 0; } 100% { opacity: 0; } }`
+  : '';
+
+const shows = [
+  { label: 'Podcast pick', src: 'https://open.spotify.com/embed/show/79CkJF3UJTHFV8Dse3Oy0P?utm_source=generator&theme=0', height: 152 },
+  { label: 'Another great listen', src: 'https://open.spotify.com/embed/show/2MAi0BvDc6GTFvKFPXnkCL?utm_source=generator&theme=0', height: 152 },
+];
+const playlist = { label: 'Playlist vibes', src: 'https://open.spotify.com/embed/playlist/6IHC0s1tKVq4cZkhNqdfJG?utm_source=generator&theme=0', height: 352 };
+const musings = [
+  ...[...standaloneEssays].sort((a, b) => b.publishedAt.getTime() - a.publishedAt.getTime()).map((e) => ({ title: e.title, text: e.description, href: e.slug })),
+  { title: 'What Drives Me', text: 'My philosophy on building human-centered AI.', href: '/philosophy' },
+];
+---
+<Layout
+  title="Beyond Work | Mulloy Morrow"
+  description="Adventures, music, podcasts, books and the things that inspire Mulloy Morrow outside of work."
+>
+  <main class="beyond">
+    <header class="beyond__hero container">
+      <div class="beyond__intro">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span>Side B</span></nav>
+        <h1 class="beyond__title">Beyond <span class="beyond__hl">work</span></h1>
+        <p class="beyond__lede">Adventures, music, and the things that inspire me.</p>
+      </div>
+      <div class="beyond__sleeve" aria-hidden="true">
+        <span class="d d--o" style="left:10%;top:14%;width:58%"></span>
+        <span class="d d--t" style="left:34%;top:30%;width:56%"></span>
+        <span class="beyond__code">MM · Side B</span>
+      </div>
+    </header>
+
+    {albumKeyframes && <style is:inline set:html={albumKeyframes}></style>}
+    <section class="section container" aria-labelledby="adventures">
+      <div class="home-head"><h2 id="adventures" class="home-head__title">Adventures</h2><p class="home-head__aside">Photo album</p></div>
+      <a class="album" href={albumUrl} target="_blank" rel="noopener noreferrer">
+        <span class:list={['album__cover', { 'album__cover--carousel': albumPhotos.length > 1 }]} style={`--n: ${albumPhotos.length}`}>
+          {albumPhotos.length
+            ? albumPhotos.map((src, i) => (
+                <img src={src} alt="" loading={i === 0 ? 'eager' : 'lazy'} referrerpolicy="no-referrer" style={`--i: ${i}`} />
+              ))
+            : (<>
+                <span class="d d--t" style="left:8%;top:14%;width:44%"></span>
+                <span class="d d--o" style="left:30%;top:28%;width:40%"></span>
+                <span class="d d--t" style="left:52%;top:10%;width:38%"></span>
+              </>)}
+        </span>
+        <span class="album__text">
+          <span class="album__title">{albumTitle ?? 'Adventures Photo Album'}</span>
+          <span class="album__desc">Snapshots from travels, hikes, and explorations around the world. Life's best moments captured.</span>
+          <span class="album__cta">Open the album in Google Photos →</span>
+        </span>
+      </a>
+    </section>
+
+    <section class="section container" aria-labelledby="listening">
+      <div class="home-head"><h2 id="listening" class="home-head__title">Listening</h2><p class="home-head__aside"><a href="https://open.spotify.com/user/mulloymorrow" target="_blank" rel="noopener noreferrer">Follow on Spotify</a></p></div>
+      <div class="listen">
+        <div class="listen__col">
+          {shows.map((s) => (
+            <figure class="listen__item">
+              <figcaption class="listen__label">{s.label}</figcaption>
+              <iframe src={s.src} title={`Spotify: ${s.label}`} width="100%" height={s.height} loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+            </figure>
+          ))}
+          <div class="listen__item focus">
+            <p class="listen__label">Deep focus</p>
+            <h3 class="focus__title">Flow State Radio</h3>
+            <p class="focus__text">Hand-curated playlists designed for writers, coders, and builders. No vocals, no distractions — just steady energy to help you lock in.</p>
+            <a class="focus__link" href="https://www.flowstateradio.com/welcome" target="_blank" rel="noopener noreferrer">Start focusing →</a>
+          </div>
+        </div>
+        <figure class="listen__item listen__item--tall">
+          <figcaption class="listen__label">{playlist.label}</figcaption>
+          <iframe src={playlist.src} title="Spotify: Playlist vibes" width="100%" height={playlist.height} loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+        </figure>
+      </div>
+    </section>
+
+    {books.length > 0 && (
+      <section class="section container" aria-labelledby="books">
+        <div class="home-head"><h2 id="books" class="home-head__title">Books read</h2><p class="home-head__aside">The shelf</p></div>
+        <ol class="shelf">
+          {books.map((b, i) => (
+            <li class="shelf__row">
+              <span class="shelf__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <span><strong>{b.url ? <a href={b.url}>{b.title}</a> : b.title}</strong> <span class="shelf__author">· {b.author}</span></span>
+              {b.note && <span class="shelf__note">{b.note}</span>}
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+
+    <section class="section container" aria-labelledby="musings">
+      <div class="home-head"><h2 id="musings" class="home-head__title">Musings</h2><p class="home-head__aside">Long reads off the clock</p></div>
+      <ul class="musings">
+        {musings.map((m) => (
+          <li class="musings__item">
+            <h3 class="musings__title"><a href={m.href}>{m.title}</a></h3>
+            <p class="musings__text">{m.text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="section container">
+      <div class="support">
+        <div>
+          <h2 class="support__title">Support my work</h2>
+          <p class="support__text">If you've found my projects or content helpful, consider buying me a coffee! Your support helps fuel more open-source work and creative experiments.</p>
+        </div>
+        <a class="support__btn" href="https://buymeacoffee.com/mulloymorrow" target="_blank" rel="noopener noreferrer">Buy me a coffee →</a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .beyond { padding-bottom: var(--space-16); }
+  .section { padding-top: var(--space-12); padding-bottom: 0; }
+  .beyond__hero { display: flex; flex-wrap: wrap; gap: var(--space-10); align-items: center; padding-top: var(--space-12); padding-bottom: var(--space-10); border-bottom: 1.5px solid var(--ln-rule-strong); }
+  .beyond__intro { flex: 999 1 480px; min-width: 0; }
+  .breadcrumb { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--ln-muted); margin-bottom: var(--space-4); }
+  .beyond__title { margin: 0; font-family: var(--font-heading); font-weight: 400; font-size: clamp(3rem, 9vw, 6rem); line-height: 0.92; text-transform: uppercase; color: var(--ln-ink); }
+  .beyond__hl { background: #ff6a2b; color: #13302f; padding: 0 0.12em; }
+  .beyond__lede { margin: var(--space-5) 0 0; font-size: 1.25rem; color: var(--ln-ink-soft); max-width: 560px; }
+  .beyond__sleeve { flex: 1 1 220px; max-width: 280px; aspect-ratio: 1; position: relative; background: #e9e1d1; border: 1.5px solid var(--ln-rule-strong); overflow: hidden; }
+  .beyond__code { position: absolute; left: 8%; bottom: 7%; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #13302f; }
+  .d { position: absolute; aspect-ratio: 1; border-radius: 50%; mix-blend-mode: multiply; }
+  .d--o { background: #ff6a2b; } .d--t { background: #00838a; }
+
+  .album { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); border: 1.5px solid var(--ln-rule-strong); background: var(--ln-card); color: var(--ln-ink); text-decoration: none; transition: box-shadow 150ms ease; }
+  .album:hover { box-shadow: 8px 8px 0 var(--ln-rule-strong); }
+  .album__cover { position: relative; aspect-ratio: 3 / 2; background: #e9e1d1; overflow: hidden; border-right: 1.5px solid var(--ln-rule-strong); }
+  .album__cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  /* Auto carousel: each photo fades in for 4s in turn; pauses on hover or keyboard focus */
+  .album__cover--carousel img { opacity: 0; animation: album-fade calc(var(--n) * 4s) linear infinite; animation-delay: calc(var(--i) * 4s - 0.6s); }
+  .album__cover--carousel img:first-child { opacity: 1; }
+  .album:hover .album__cover--carousel img,
+  .album:focus-visible .album__cover--carousel img { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) {
+    .album__cover--carousel img { animation: none; opacity: 0; }
+    .album__cover--carousel img:first-child { opacity: 1; }
+  }
+  .album__text { display: flex; flex-direction: column; justify-content: center; gap: var(--space-3); padding: var(--space-8); }
+  .album__title { font-family: var(--font-heading); font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.05; text-transform: uppercase; }
+  .album__desc { color: var(--ln-ink-soft); line-height: 1.6; }
+  .album__cta { align-self: flex-start; margin-top: var(--space-2); display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; background: var(--ln-ink); color: var(--ln-paper); border-radius: 999px; font-weight: 700; }
+
+  .listen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+  .listen__col { display: flex; flex-direction: column; gap: var(--space-5); }
+  .listen__item { margin: 0; background: var(--ln-card); border: 1px solid var(--ln-rule); padding: var(--space-5); }
+  .listen__item iframe { display: block; border: 0; border-radius: 12px; }
+  .listen__label { margin: 0 0 var(--space-3); font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ln-accent-text); }
+  .focus__title { margin: 0 0 var(--space-2); font-family: var(--font-body); font-weight: 700; font-size: 1.125rem; text-transform: none; }
+  .focus__text { margin: 0 0 var(--space-3); color: var(--ln-ink-soft); line-height: 1.6; font-size: var(--text-sm); }
+  .focus__link { color: var(--ln-accent-text); font-weight: 700; }
+
+  .shelf { list-style: none; margin: 0; padding: 0; }
+  .shelf__row { display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto; gap: var(--space-4); align-items: baseline; padding: var(--space-4) 0; border-bottom: 1px solid var(--ln-rule); }
+  .shelf__num { font-family: var(--font-heading); font-size: 1.5rem; color: #ff6a2b; }
+  /* Ink outline on paper only; in dark mode the orange stands on its own */
+  :global(html.theme-warm) .shelf__num { -webkit-text-stroke: 1px #13302f; }
+  .shelf__author { color: var(--ln-ink-soft); }
+  .shelf__note { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--ln-muted); }
+
+  .musings { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-6); }
+  .musings__item { border-top: 3px solid var(--ln-rule-strong); padding-top: var(--space-4); }
+  .musings__title { margin: 0 0 var(--space-2); font-family: var(--font-body); font-weight: 700; font-size: 1.125rem; text-transform: none; line-height: 1.3; }
+  .musings__title a { color: var(--ln-ink); text-decoration: none; }
+  .musings__title a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .musings__text { margin: 0; color: var(--ln-ink-soft); line-height: 1.6; font-size: var(--text-sm); }
+
+  .support { display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: center; justify-content: space-between; background: var(--ln-sleeve); border: 1.5px solid var(--ln-rule-strong); padding: var(--space-8); }
+  .support__title { margin: 0 0 var(--space-2); font-family: var(--font-body); font-weight: 700; font-size: 1.25rem; text-transform: none; color: var(--ln-ink); }
+  .support__text { margin: 0; color: var(--ln-ink-soft); max-width: 600px; line-height: 1.6; }
+  .support__btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; background: var(--ln-ink); color: var(--ln-paper); border-radius: 999px; font-weight: 700; text-decoration: none; }
+  .support__btn:hover { background: #ff6a2b; color: #13302f; }
+
+  @media (max-width: 768px) {
+    .album { grid-template-columns: minmax(0, 1fr); }
+    .album__cover { border-right: 0; border-bottom: 1.5px solid var(--ln-rule-strong); }
+    .listen { grid-template-columns: minmax(0, 1fr); }
+    .shelf__row { grid-template-columns: 2.5rem minmax(0, 1fr); }
+    .shelf__note { grid-column: 2; }
+  }
+</style>

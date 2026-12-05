@@ -479,3 +479,18 @@ html.style-liner.style-liner:root .footer__name { font-family: var(--font-headin
 html.style-liner.style-liner:root .footer::before { display: none; }
 html.style-liner.style-liner:root .footer__built a { text-decoration: underline; text-underline-offset: 3px; }
 html.style-liner.style-liner:root .breadcrumb a { color: var(--ln-ink); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Home page section headers (also used on Beyond Work and All Work) */
+.home-head {
+  display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: baseline; justify-content: space-between;
+  border-bottom: 1.5px solid var(--ln-rule-strong); padding-bottom: var(--space-4); margin-bottom: var(--space-8);
+}
+.home-head__title {
+  margin: 0; font-family: var(--font-heading); font-weight: 400; font-size: clamp(2rem, 4.5vw, 2.75rem);
+  line-height: 1; text-transform: uppercase; letter-spacing: -0.01em; color: var(--ln-ink);
+}
+.home-head__aside {
+  margin: 0; font-family: var(--font-mono); font-size: var(--text-sm); letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ln-accent-text);
+}
+.home-head__aside a { color: var(--ln-accent-text); text-decoration: underline; text-underline-offset: 3px; }

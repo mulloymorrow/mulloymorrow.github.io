@@ -13,6 +13,8 @@ export const pages = [
   { name: 'blog-five-layer', path: '/blog/five-layer-defense-framework/' },
   { name: 'philosophy', path: '/philosophy/' },
   { name: 'ai-mulloy', path: '/ai-mulloy/' },
+  { name: 'beyond', path: '/beyond/' },
+  { name: 'work', path: '/work/' },
 ];
 
 export type Mode = 'light' | 'dark';

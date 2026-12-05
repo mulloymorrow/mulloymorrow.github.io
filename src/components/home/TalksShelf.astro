@@ -1,0 +1,63 @@
+---
+// The talks as album covers, linking to each talk page.
+const talks = [
+  { code: 'MM-01', kind: 'Leadership', title: 'Decisioning Scales with Energy', sleeve: 'Decisioning<br/>scales with<br/>energy', href: '/work/decisioning-scales-with-energy/', art: 'discs' },
+  { code: 'MM-02', kind: 'Regulated AI', title: 'Five Layers of Defense for AI Agents', sleeve: 'Five layers<br/>of defense', href: '/work/five-layer-defense/', art: 'bars' },
+  { code: 'MM-03', kind: 'Case study', title: 'Reinventing Spotify’s Discovery', sleeve: 'Reinventing<br/>discovery', href: '/work/spotify-presentation/', art: 'record' },
+];
+---
+<section class="talks section" id="talks" aria-labelledby="talks-heading">
+  <div class="container">
+    <div class="home-head">
+      <h2 id="talks-heading" class="home-head__title">Talks</h2>
+      <p class="home-head__aside">The discography · <a href="/consulting/">All talks &amp; consulting</a></p>
+    </div>
+    <ul class="talks__list">
+      {talks.map((t) => (
+        <li>
+          <a class="talks__item" href={t.href}>
+            <span class="talks__sleeve">
+              {t.art === 'discs' && (<>
+                <span class="d d--o" style="left:10%;top:12%;width:46%"></span>
+                <span class="d d--t" style="left:30%;top:12%;width:46%"></span>
+                <span class="d d--o" style="left:50%;top:12%;width:40%"></span>
+              </>)}
+              {t.art === 'bars' && (<>
+                <span class="b" style="left:12%;right:12%;top:10%"></span>
+                <span class="b" style="left:16%;right:16%;top:22%"></span>
+                <span class="b b--o" style="left:20%;right:20%;top:34%"></span>
+                <span class="b" style="left:24%;right:24%;top:46%"></span>
+                <span class="b" style="left:28%;right:28%;top:58%"></span>
+              </>)}
+              {t.art === 'record' && (<>
+                <span class="d d--t" style="left:18%;top:8%;width:64%"></span>
+                <span class="r" style="left:30%;top:20%;width:40%"></span>
+                <span class="dot" style="left:44%;top:34%;width:12%"></span>
+              </>)}
+              <span class="talks__sleeve-title" set:html={t.sleeve} />
+              <span class="talks__code">{t.code}</span>
+            </span>
+            <span class="talks__kind">{t.code} · {t.kind}</span>
+            <span class="talks__title">{t.title}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .talks__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-8); }
+  .talks__item { display: block; color: var(--ln-ink); text-decoration: none; }
+  .talks__sleeve { display: block; position: relative; aspect-ratio: 1; background: #f2ece0; border: 1.5px solid var(--ln-rule-strong); overflow: hidden; transition: box-shadow 150ms ease; }
+  .talks__item:hover .talks__sleeve { box-shadow: 8px 8px 0 var(--ln-rule-strong); }
+  .d { position: absolute; aspect-ratio: 1; border-radius: 50%; mix-blend-mode: multiply; }
+  .d--o { background: #ff6a2b; } .d--t { background: #00838a; }
+  .b { position: absolute; height: 9%; background: #00838a; } .b--o { background: #ff6a2b; }
+  .r { position: absolute; aspect-ratio: 1; border-radius: 50%; border: 2px solid #f2ece0; box-sizing: border-box; }
+  .dot { position: absolute; aspect-ratio: 1; border-radius: 50%; background: #ff6a2b; }
+  .talks__sleeve-title { position: absolute; left: 8%; bottom: 7%; font-family: var(--font-heading); font-size: clamp(1.25rem, 2vw, 1.625rem); line-height: 1; text-transform: uppercase; color: #13302f; }
+  .talks__code { position: absolute; right: 7%; bottom: 7%; font-family: var(--font-mono); font-size: 12px; color: #13302f; }
+  .talks__kind { display: block; margin-top: var(--space-4); font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ln-accent-text); }
+  .talks__title { display: block; margin-top: var(--space-1); font-weight: 700; font-size: 1.25rem; }
+</style>
