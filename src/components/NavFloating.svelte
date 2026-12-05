@@ -53,7 +53,7 @@
   
   {#if expanded}
     <div class="nav-menu" id="nav-menu" role="menu">
-      <a href="/#projects" class="nav-link" role="menuitem" onclick={close}>
+      <a href="/#work" class="nav-link" role="menuitem" onclick={close}>
         <span>Work</span>
       </a>
       <a href="/consulting/" class="nav-link" role="menuitem" onclick={close}>

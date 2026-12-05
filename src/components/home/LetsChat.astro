@@ -1,0 +1,23 @@
+---
+const booking = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ3Ne5A2TEsWIIGzEI1aw74pxSIB-T5SLUmi0uTo--Up0eknZCSxrJI4LkgmrO8CEVjwiJWFnnwa';
+---
+<section class="chat" id="contact" aria-labelledby="chat-heading">
+  <div class="container chat__inner">
+    <h2 id="chat-heading" class="chat__title">Have a hard AI problem? <span class="chat__hl">Let's chat.</span></h2>
+    <div class="chat__actions">
+      <a class="chat__btn" href={booking} target="_blank" rel="noopener noreferrer">Book a time →</a>
+      <a class="chat__link" href="/consulting/">Talks &amp; consulting</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .chat { background: var(--ln-band); color: var(--ln-band-ink); }
+  .chat__inner { display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: center; justify-content: space-between; padding-top: var(--space-16); padding-bottom: var(--space-16); }
+  .chat__title { margin: 0; max-width: 760px; font-family: var(--font-heading); font-weight: 400; font-size: clamp(2rem, 5vw, 3rem); line-height: 1; text-transform: uppercase; color: var(--ln-band-ink); }
+  .chat__hl { background: #ff6a2b; color: #13302f; padding: 0 0.15em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .chat__actions { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
+  .chat__btn { display: inline-flex; align-items: center; min-height: 56px; padding: 0 30px; background: #f2ece0; color: #13302f; border-radius: 999px; font-weight: 700; font-size: 1.125rem; text-decoration: none; }
+  .chat__btn:hover { background: #ff6a2b; color: #13302f; }
+  .chat__link { color: var(--ln-band-ink); text-decoration: underline; text-underline-offset: 4px; font-weight: 500; }
+</style>

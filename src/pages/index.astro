@@ -1,12 +1,14 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
-import PhilosophyTeaser from '../components/PhilosophyTeaser.astro';
-import WritingSection from '../components/WritingSection.astro';
-import TimelineSection from '../components/TimelineSection.astro';
+import ProofStrip from '../components/home/ProofStrip.astro';
+import TalksShelf from '../components/home/TalksShelf.astro';
 import ProjectsSection from '../components/ProjectsSection.astro';
-import PersonalSection from '../components/PersonalSection.astro';
-import ContactSection from '../components/ContactSection.astro';
+import ExperienceTracklist from '../components/home/ExperienceTracklist.astro';
+import EducationSection from '../components/home/EducationSection.astro';
+import WritingRow from '../components/home/WritingRow.astro';
+import BeyondTeaser from '../components/home/BeyondTeaser.astro';
+import LetsChat from '../components/home/LetsChat.astro';
 import Footer from '../components/Footer.astro';
 
 const site = Astro.site?.toString() ?? 'https://mulloymorrow.com';
@@ -41,12 +43,18 @@ const identitySchema = {
   <script type="application/ld+json" set:html={JSON.stringify(identitySchema)} slot="head" />
   <main>
     <Hero />
-    <PhilosophyTeaser />
-    <WritingSection />
-    <TimelineSection />
-    <ProjectsSection />
-    <PersonalSection />
-    <ContactSection />
+    <ProofStrip />
+    <TalksShelf />
+    <ProjectsSection
+      title="Selected work"
+      sectionId="work"
+      only={["Trellis Longitudinal Home", "Spotify's New Home Feed", "Agentic-AI for PFAS-Free Drinking Water", "Nalya.ai"]}
+    />
+    <ExperienceTracklist />
+    <EducationSection />
+    <WritingRow />
+    <BeyondTeaser />
+    <LetsChat />
   </main>
   <Footer />
 </Layout>

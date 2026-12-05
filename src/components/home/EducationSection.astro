@@ -1,0 +1,32 @@
+---
+import { experiences } from '../../data/experience';
+const degrees = experiences.filter((e) => /^(M\.S\.|B\.S\.)/.test(e.role ?? ''));
+---
+<section class="edu section" id="education" aria-labelledby="education-heading">
+  <div class="container">
+    <div class="home-head">
+      <h2 id="education-heading" class="home-head__title">Education</h2>
+      <p class="home-head__aside">UC San Diego</p>
+    </div>
+    <ul class="edu__list">
+      {degrees.map((d) => (
+        <li class="edu__card">
+          <span class="edu__logo"><img src={d.logo} alt="UC San Diego"  width="40" height="40" /></span>
+          <div>
+            <h3 class="edu__degree">{d.role}</h3>
+            <p class="edu__text">{d.summary}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .edu__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-5); }
+  .edu__card { display: flex; gap: var(--space-4); align-items: flex-start; background: var(--ln-card); border: 1px solid var(--ln-rule); padding: var(--space-6); }
+  .edu__logo { width: 52px; height: 52px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; background: #ffffff; border: 1px solid var(--ln-rule); border-radius: 50%; }
+  .edu__logo img { width: 34px; height: 34px; object-fit: contain; }
+  .edu__degree { margin: 0 0 var(--space-2); font-family: var(--font-body); font-weight: 700; font-size: 1.125rem; text-transform: none; color: var(--ln-ink); }
+  .edu__text { margin: 0; color: var(--ln-ink-soft); line-height: 1.6; font-size: var(--text-sm); }
+</style>
