@@ -60,15 +60,9 @@ A few things I've learned running it this way:
 
 ## The governance layer
 
-Registries tell agents what to work on. Governance tells them how far they can go on their own. It's a set of rules, laws and tests, plus code owners and a risk tier on every piece of work. Together those define what an agent can do autonomously, and what checks and evidence have to exist before it does something riskier.
+Registries tell agents what to work on. Governance tells them how far they can go alone: rules, laws and tests, plus code owners and a risk tier on every work item. Those set what an agent can do autonomously and what evidence it needs before anything riskier. Clear lines are what let agents work without asking me every few minutes.
 
-This is what makes the autonomy possible, not what limits it. An agent that knows exactly where the lines are, and what proof it needs to cross one, doesn't have to stop and ask me every few minutes.
-
-Governance also includes a shared skills repository. Every agent has access to it and installs the skills it needs on its own, so a new session starts with the same playbook as the last one instead of rediscovering how we do things.
-
-Design systems sit in the same layer. They codify the design of anything user-facing, so an agent building a screen has a spec to build to, and the design review step has a spec to check against.
-
-The same idea runs through a second registry, for legal work. It tracks which legal decisions need to be made and what evidence has to be gathered before each one can be made. But it gates what reaches the end consumer, a deployment or a release, not what gets built. Legal shapes the design from the start, including the copy and how consent works.
+The same layer holds a shared skills repository, which every agent installs from on its own, and design systems that spec anything user-facing. A legal registry tracks the legal decisions a release depends on. It gates what reaches customers, not what gets built.
 
 ## The night shift
 
