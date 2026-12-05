@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Footer from '../../components/Footer.astro';
+import Glyph from '../../components/Glyph.astro';
 const deckUrl = 'https://claude.ai/artifact/GStUKh6n8uPxDTwgA8y8Uw';
 const bookingPageUrl = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ3Ne5A2TEsWIIGzEI1aw74pxSIB-T5SLUmi0uTo--Up0eknZCSxrJI4LkgmrO8CEVjwiJWFnnwa';
 const bookingEmbedUrl = `${bookingPageUrl}?gv=true`;
@@ -104,11 +105,11 @@ const bookingEmbedUrl = `${bookingPageUrl}?gv=true`;
         <section class="talk-section">
           <h2>The talk in five parts</h2>
           <ol class="talk-acts">
-            <li><strong>The problem</strong>Three messages that look alike need three different answers: a cited lookup, a licensed handoff, an emergency. Routing is the safety system.</li>
-            <li><strong>The five layers</strong>Classify and triage, retrieve from vetted sources, constrain generation, refuse and escalate, expert review. Reliability budget goes to layers one and four.</li>
-            <li><strong>Commitments</strong>Six commitments that hold in every industry, and the shortcuts that don’t: disclaimers, citations as a feature, trusting the model to know its limits.</li>
-            <li><strong>Three industries</strong>Two healthcare cases walked through every layer, then the same layers filled in for legal and financial advice.</li>
-            <li><strong>Shipping it</strong>Expert edits as the eval signal, release gates, and what the pattern doesn’t solve.</li>
+            <li><Glyph name="alert" /><strong>The problem</strong><span class="talk-act__body">Three messages that look alike need three different answers: a cited lookup, a licensed handoff, an emergency. Routing is the safety system.</span></li>
+            <li><Glyph name="layers" /><strong>The five layers</strong><span class="talk-act__body">Classify and triage, retrieve from vetted sources, constrain generation, refuse and escalate, expert review. Reliability budget goes to layers one and four.</span></li>
+            <li><Glyph name="pillars" /><strong>Commitments</strong><span class="talk-act__body">Six commitments that hold in every industry, and the shortcuts that don’t: disclaimers, citations as a feature, trusting the model to know its limits.</span></li>
+            <li><Glyph name="venn" /><strong>Three industries</strong><span class="talk-act__body">Two healthcare cases walked through every layer, then the same layers filled in for legal and financial advice.</span></li>
+            <li><Glyph name="check" /><strong>Shipping it</strong><span class="talk-act__body">Expert edits as the eval signal, release gates, and what the pattern doesn’t solve.</span></li>
           </ol>
           <p class="talk-more">Want the long version? Read the full write-up: <a href="/blog/five-layer-defense-framework/">The Five-Layer Defense Architecture for AI Agents in Regulated, Evidence-Bound Industries</a>.</p>
         </section>

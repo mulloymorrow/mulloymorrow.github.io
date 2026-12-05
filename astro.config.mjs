@@ -4,6 +4,7 @@ import svelte from '@astrojs/svelte';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { essaySitemapUrls } from './src/data/writing.ts';
+import rehypeGlyphs from './src/lib/rehype-glyphs.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -18,6 +19,8 @@ export default defineConfig({
     }),
   ],
   markdown: {
+    // Liner-notes glyphs on long-read headings (also applies to MDX).
+    rehypePlugins: [rehypeGlyphs],
     // Emit both palettes as CSS variables; blog CSS picks one per site theme.
     shikiConfig: {
       themes: { light: 'github-light', dark: 'github-dark' },
