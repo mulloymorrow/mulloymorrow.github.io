@@ -1,0 +1,229 @@
+---
+/**
+ * Side B: the always-on system's rhythm. Nightly chores (night elves),
+ * the Friday loop, and the "Where our energy went" chart from the
+ * Decisioning Scales with Energy deck (illustrative data, as in the deck).
+ * Static, no JS.
+ */
+
+const deckUrl = 'https://claude.ai/artifact/AiZ4kwEY7zBUjR61fELbsE';
+
+const chores = [
+  { title: 'Check for bugs', note: 'Sweep logs, tests and error reports for anything new.' },
+  { title: 'Clean up docs', note: 'Fix drift between the docs and the code.' },
+  { title: 'Keep state consistent', note: 'Nothing stale: registries match reality.' },
+  { title: 'Cross-check GitHub vs plans', note: 'PRs and issues against the work items they belong to.' },
+  { title: 'Plan my day', note: 'What is urgent, what is important, and the high-ROI new items.' },
+  { title: 'Open PRs for small fixes', note: 'Reversible changes only, waiting for review, never merged alone.' },
+  { title: 'Turn what shipped into tests', note: 'Every new feature and bug fix that shipped today is a chance to add tests and raise coverage.', wide: true },
+];
+
+// Share of decision energy per week, top to bottom: maintenance, research, product, leverage.
+// Research follows the ink colour, so it stays visible in dark mode.
+const colors = { maintenance: '#c9c0ad', research: 'var(--ln-ink, #13302f)', product: '#00838a', leverage: '#ff6a2b' };
+const weeks = [
+  [40, 15, 35, 10], [37, 15, 35, 13], [32, 15, 36, 17],
+  [28, 15, 36, 21], [24, 15, 36, 25], [22, 15, 35, 28],
+];
+const order = ['maintenance', 'research', 'product', 'leverage'] as const;
+const legend = [
+  { key: 'leverage', name: 'Leverage', end: '28%', desc: 'Shared data, rules and scaffolding that make future decisions cheaper.' },
+  { key: 'product', name: 'Product', end: '35%', desc: 'What customers and partners see.' },
+  { key: 'research', name: 'Research', end: '15%', desc: 'Experiments where uncertainty is high.' },
+  { key: 'maintenance', name: 'Maintenance', end: '22%', desc: 'Upkeep, stale rules, incidents and rework.' },
+] as const;
+const chartLabel = 'Stacked bars for six weeks showing the share of decision energy. Leverage rises from 10% to 28%, maintenance falls from 40% to 22%, product holds near 35% and research at 15%. Illustrative data.';
+---
+
+<section class="ns diagram-embed" aria-labelledby="ns-title">
+  <header class="ns-head">
+    <span class="ns-eyebrow">Side B · The night shift</span>
+    <span id="ns-title" class="ns-title">The system <span class="ns-hl">works while I sleep</span></span>
+    <span class="ns-sub">I'm on a human schedule. The loaded system isn't. Every night a scheduled routine runs the chores, and every Friday a weekly loop checks where the energy went.</span>
+  </header>
+
+  <div class="ns-night">
+    <div class="ns-row">
+      <span class="ns-night-title">Night elves</span>
+      <span class="ns-night-when">Every night · scheduled</span>
+    </div>
+    <ol class="ns-chores">
+      {chores.map((c, i) => (
+        <li class:list={['ns-chore', { 'ns-chore--wide': c.wide }]}>
+          <span class="ns-chore-n">{String(i + 1).padStart(2, '0')}</span>
+          <span class="ns-chore-title">{c.title}</span>
+          <span class="ns-chore-note">{c.note}</span>
+        </li>
+      ))}
+    </ol>
+    <div class="ns-row ns-night-foot">
+      <span>Elves only take two-way doors. Anything that can't be undone waits for me in the morning.</span>
+      <span class="ns-chip">Morning: a short list</span>
+    </div>
+  </div>
+
+  <div class="ns-weekly">
+    <div class="ns-row ns-weekly-head">
+      <span class="ns-weekly-title">The weekly loop</span>
+      <span class="ns-weekly-when">Every Friday</span>
+    </div>
+    <div class="ns-cards">
+      <div class="ns-card ns-card--teal">
+        <span class="ns-card-title">Friday updates</span>
+        <span class="ns-card-note">What shipped, what moved and what's next, written up from the registries.</span>
+      </div>
+      <div class="ns-card ns-card--orange">
+        <span class="ns-card-title">Retro</span>
+        <span class="ns-card-note">What errors were made, what we learned, and how to spend less energy next week.</span>
+      </div>
+    </div>
+
+    <figure class="ns-chart">
+      <figcaption class="ns-row">
+        <span class="ns-chart-title">Where our energy went</span>
+        <span class="ns-chart-sub">Share of decision energy · 6 weeks</span>
+      </figcaption>
+      <div class="ns-plot">
+        <div class="ns-bars" role="img" aria-label={chartLabel}>
+          <div class="ns-axis" aria-hidden="true"><span>100%</span><span>50%</span><span>0%</span></div>
+          {weeks.map((w, i) => (
+            <div class="ns-week" aria-hidden="true">
+              <div class="ns-stack">
+                {order.map((k, j) => <div class="ns-seg" style={`height:${w[j]}%;background:${colors[k]}`}></div>)}
+              </div>
+              <span class="ns-week-label">W{i + 1}</span>
+            </div>
+          ))}
+        </div>
+        <ul class="ns-legend">
+          {legend.map((l) => (
+            <li>
+              <span class="ns-swatch" style={`background:${colors[l.key]}`} aria-hidden="true"></span>
+              <span><strong>{l.name} {l.end}</strong><span class="ns-legend-desc">{l.desc}</span></span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <p class="ns-note">Illustrative data from the deck: the shape we hope to see as leverage grows and maintenance shrinks.</p>
+    </figure>
+
+    <div class="ns-cta-row">
+      <a class="ns-cta" href={deckUrl} target="_blank" rel="noopener noreferrer">Read the Decisioning deck →</a>
+      <span>Decisioning Scales with Energy, the talk this chart comes from.</span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ns {
+    --ink: var(--ln-ink, var(--color-text-primary));
+    --soft: var(--ln-ink-soft, var(--color-text-secondary));
+    --muted: var(--ln-muted, var(--color-text-muted));
+    --card: var(--ln-card, var(--color-bg-surface));
+    --rule: var(--ln-rule, var(--color-border));
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin: 2rem 0;
+    container-type: inline-size;
+    font-family: var(--font-body, system-ui);
+  }
+  .ns-head { display: flex; flex-direction: column; gap: 6px; }
+  .ns-eyebrow, .ns-night-when, .ns-weekly-when, .ns-chart-sub, .ns-chore-n, .ns-chip, .ns-note, .ns-week-label, .ns-axis {
+    font-family: var(--font-mono, monospace);
+  }
+  .ns-eyebrow, .ns-night-when, .ns-weekly-when, .ns-chart-sub, .ns-chip { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; }
+  .ns-eyebrow, .ns-weekly-when { color: var(--ln-accent-text, var(--color-accent)); }
+  .ns-title, .ns-night-title, .ns-weekly-title { font-family: var(--font-heading, inherit); text-transform: uppercase; color: var(--ink); line-height: 1.15; }
+  .ns-title { font-size: 1.15rem; }
+  .ns-hl { background: #ff6a2b; color: #13302f; padding: 0 0.3em; }
+  .ns-sub { font-size: 0.92rem; line-height: 1.55; color: var(--soft); }
+  .ns-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; }
+
+  .ns-night {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px;
+    background: var(--ln-band, #13302f);
+    color: var(--ln-band-ink, #f2ece0);
+  }
+  .ns-night-title { font-size: 1.05rem; color: var(--ln-band-ink, #f2ece0); }
+  .ns-night-when { color: var(--ln-band-accent, #ffb08c); }
+  .ns-chores {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .ns-chore {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0 !important;
+    padding: 12px 14px !important;
+    background: rgba(242, 236, 224, 0.06);
+    border: 1px solid rgba(242, 236, 224, 0.18);
+  }
+  .ns-chore::before, .ns-chore::marker { content: none !important; }
+  .ns-chore--wide { border-left: 4px solid #ff6a2b; border-color: #ff6a2b; }
+  .ns-chore-n { font-size: 0.72rem; color: var(--ln-band-accent, #ffb08c); }
+  .ns-chore { color: var(--ln-band-ink, #f2ece0); }
+  .ns-chore-title { font-weight: 700; font-size: 0.92rem; color: var(--ln-band-ink, #f2ece0); }
+  .ns-chore-note { font-size: 0.8rem; line-height: 1.45; color: var(--ln-band-soft, #d6d0c3); }
+  .ns-night-foot { padding-top: 12px; border-top: 1px solid rgba(242, 236, 224, 0.18); font-size: 0.82rem; color: var(--ln-band-soft, #d6d0c3); align-items: center; }
+  .ns-chip { background: #ff6a2b; color: #13302f; padding: 4px 9px; }
+
+  .ns-weekly { display: flex; flex-direction: column; gap: 14px; }
+  .ns-weekly-head { padding-bottom: 8px; border-bottom: 1.5px solid var(--ink); }
+  .ns-weekly-title { font-size: 1.05rem; }
+  .ns-cards { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .ns-card { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; background: var(--card); border: 1px solid var(--rule); border-left: 4px solid; }
+  .ns-card--teal { border-left-color: #00838a; }
+  .ns-card--orange { border-left-color: #ff6a2b; }
+  .ns-card-title { font-weight: 700; font-size: 0.95rem; color: var(--ink); }
+  .ns-card-note { font-size: 0.82rem; line-height: 1.5; color: var(--soft); }
+
+  .ns-chart { margin: 0; display: flex; flex-direction: column; gap: 14px; padding: 18px 20px; background: var(--card); border: 1.5px solid var(--ink); }
+  .ns-chart-title { font-weight: 700; font-size: 1rem; color: var(--ink); }
+  .ns-chart-sub { color: var(--muted); }
+  .ns-plot { display: flex; flex-direction: column; gap: 16px; }
+  .ns-bars { display: grid; grid-template-columns: 34px repeat(6, minmax(0, 1fr)); gap: 10px; }
+  .ns-axis { display: flex; flex-direction: column; justify-content: space-between; height: 220px; font-size: 0.65rem; color: var(--muted); text-align: right; }
+  .ns-week { display: flex; flex-direction: column; gap: 6px; }
+  .ns-stack { height: 220px; display: flex; flex-direction: column; border: 1px solid var(--ink); }
+  .ns-seg + .ns-seg { border-top: 1px solid var(--card); }
+  .ns-week-label { font-size: 0.65rem; color: var(--muted); text-align: center; }
+  .ns-legend { list-style: none !important; margin: 0 !important; padding: 0 !important; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+  .ns-legend li { display: flex; gap: 8px; align-items: flex-start; margin: 0 !important; padding: 0 !important; }
+  .ns-legend li::before, .ns-legend li::marker { content: none !important; }
+  .ns-legend strong { display: block; font-size: 0.82rem; color: var(--ink); }
+  .ns-legend-desc { display: block; font-size: 0.74rem; line-height: 1.35; color: var(--soft); }
+  .ns-swatch { flex: none; width: 14px; height: 14px; margin-top: 2px; border: 1px solid var(--ink); }
+  .ns-note { margin: 0 !important; font-size: 0.68rem !important; color: var(--muted); }
+
+  .ns-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; font-size: 0.85rem; color: var(--soft); }
+  .ns-cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--ln-paper, var(--color-bg-primary)) !important;
+    font-weight: 700;
+    text-decoration: none !important;
+  }
+  .ns-cta:hover { background: #ff6a2b; color: #13302f !important; }
+
+  @container (min-width: 560px) {
+    .ns-chores { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ns-chore--wide { grid-column: 1 / -1; }
+    .ns-cards { grid-template-columns: 1fr 1fr; }
+    .ns-plot { flex-direction: row; align-items: center; }
+    .ns-bars { flex: 1; }
+    .ns-legend { width: 180px; grid-template-columns: 1fr; }
+  }
+</style>

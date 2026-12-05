@@ -17,6 +17,7 @@ related:
 
 import WorkdaySystemDiagram from '../../components/WorkdaySystemDiagram.astro';
 import WorkItemLifecycle from '../../components/WorkItemLifecycle.astro';
+import NightShift from '../../components/NightShift.astro';
 
 > **The short version.** I don't write most of the code anymore. I write down outcomes, and a registry of work items moves those outcomes through agents, CI and me until they ship and get measured. A governance layer of rules, tests, code owners, risk tiers, shared skills and design systems decides how much of that agents can do without me. My job is deciding what's worth doing, approving plans, reviewing what comes back, and merging. The hardware and subscriptions are the easy part. The registry is the part that makes it work.
 
@@ -38,7 +39,7 @@ When they do, the agents bring the evidence and the context with them, so I'm ju
 
 **Two MacBooks and local iOS simulators.** The iOS app needs real compile and test cycles on real hardware. The simulators run locally on the MacBooks, so agents can check a UI change without a device in hand. Two machines means one can be building or running simulators while the other is on a different branch.
 
-**Not every setup looks like this.** Everything above is the setup for the company where I run product and engineering. For consulting and personal projects I run a single Mac mini. For smaller personal projects, like this website, it's a MacBook and my phone on a single Claude Pro account. The tabs in the diagram switch between them.
+**Not every setup looks like this.** Everything above is the setup for the company where I run product and engineering. For consulting and personal projects I run a single Mac mini. For smaller personal projects, like this website, it's a MacBook and my phone on a single Claude Pro account. The keys in the diagram (A1, B2, C3) switch between them, like loading a different record.
 
 **The fuel.** Two Sonos Five speakers running a Spotify playlist (it's in the diagram, press play), plus Brazilian coffee and Mexican burritos. Not technically part of the system, but definitely part of the workday. If this post helped, you can [buy me a coffee, or a burrito](https://buymeacoffee.com/mulloymorrow).
 
@@ -68,6 +69,12 @@ Governance also includes a shared skills repository. Every agent has access to i
 Design systems sit in the same layer. They codify the design of anything user-facing, so an agent building a screen has a spec to build to, and the design review step has a spec to check against.
 
 The same idea runs through a second registry, for legal work. It tracks which legal decisions need to be made and what evidence has to be gathered before each one can be made. But it gates what reaches the end consumer, a deployment or a release, not what gets built. Legal shapes the design from the start, including the copy and how consent works.
+
+## The night shift
+
+I need sleep. The system doesn't. While I'm off, scheduled agents run the chores that keep it honest, and every Friday a weekly loop looks at where the energy actually went, so the next week costs less.
+
+<NightShift />
 
 ## What's missing
 
