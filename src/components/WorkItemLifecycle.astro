@@ -8,7 +8,7 @@ type Owner = 'agent' | 'human' | 'both' | 'infra';
 type Stage = { name: string; owner: Owner; who: string; detail: string };
 
 const stages: Stage[] = [
-  { name: 'Create', owner: 'both', who: 'Me or an agent', detail: 'A work item lands in the registry with the outcome we expect it to produce.' },
+  { name: 'Create', owner: 'both', who: 'Me or an agent', detail: 'A work item lands in the registry with the outcome we expect and a risk tier, which sets how much an agent can do without me.' },
   { name: 'Brainstorm', owner: 'agent', who: 'Persona agents', detail: 'Several agents with different contexts push on the idea before anyone commits to it.' },
   { name: 'Plan', owner: 'both', who: 'Agent drafts, I approve', detail: "How we'll build it, how we'll measure it, how we'll verify it, how it deploys on GCP." },
   { name: 'Break down', owner: 'agent', who: 'Planner agent', detail: 'The item is split into child work items, each small enough for one seat to finish.' },
@@ -43,7 +43,7 @@ const ownerLabel: Record<Owner, string> = {
 
   <div class="wil-contract" aria-label="What every work item carries">
     <span class="wil-contract-label">Every item carries</span>
-    <span>Expected outcome</span><span>How we measure it</span><span>How we verify it</span><span>How it deploys</span>
+    <span>Risk tier &amp; owner</span><span>Expected outcome</span><span>How we measure it</span><span>How we verify it</span><span>How it deploys</span>
   </div>
 
   <ol class="wil-track">

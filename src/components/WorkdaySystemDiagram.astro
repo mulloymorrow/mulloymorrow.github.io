@@ -22,13 +22,15 @@ const compute: Node[] = [
   { name: 'MacBooks + iOS Simulators', detail: 'Two MacBooks compile and test the iOS app, running local simulators so agents can check UI changes without a device.' },
 ];
 
+const governance = ['Rules', 'Laws', 'Tests', 'Code owners', 'Risk tiers'];
+
 const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review', 'PR', 'Deploy', 'Measure'];
 ---
 
 <figure class="diagram-embed wsd" aria-labelledby="wsd-title">
   <figcaption class="wsd-head">
     <span id="wsd-title" class="wsd-title">My workday, as a system</span>
-    <span class="wsd-sub">Agent seats pull work from the registry; compute verifies and ships it. I sit on top, and the music sits underneath.</span>
+    <span class="wsd-sub">A governance layer sets what agents may do on their own. Agent seats pull work from the registries; compute verifies and ships it. I sit on top, and the music sits underneath.</span>
   </figcaption>
 
   <div class="wsd-grid">
@@ -39,8 +41,20 @@ const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review'
         <span class="wsd-name">Me</span>
         <span class="wsd-detail">Sets outcomes, approves plans, reviews PRs and designs, makes the calls agents shouldn't.</span>
       </div>
-      <span class="wsd-arrow wsd-arrow--down" aria-hidden="true">creates &amp; claims work ↓</span>
+      <span class="wsd-arrow wsd-arrow--down" aria-hidden="true">writes the rules · creates &amp; claims work ↓</span>
     </div>
+
+    <!-- Governance -->
+    <section class="wsd-gov" aria-label="Governance layer">
+      <div class="wsd-gov-head">
+        <span class="wsd-tag wsd-tag--gov">Governance</span>
+        <span class="wsd-name">The guardrails agents work inside</span>
+      </div>
+      <div class="wsd-gov-chips">
+        {governance.map((g) => <span class="wsd-gov-chip">{g}</span>)}
+      </div>
+      <span class="wsd-detail">Code owners and risk tiers decide what an agent can do on its own, and what checks and evidence have to exist before it does something riskier. Clear limits are what let agents work autonomously.</span>
+    </section>
 
     <!-- Agent seats -->
     <section class="wsd-lane wsd-seats" aria-label="Agent seats">
@@ -57,8 +71,8 @@ const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review'
     <span class="wsd-arrow wsd-arrow--side wsd-a1" aria-hidden="true"><span>pull work <br />⇄ <br />hand back</span></span>
 
     <!-- Registry hub -->
-    <section class="wsd-hub" aria-label="Agent work registry">
-      <h4 class="wsd-lane-title">The hub</h4>
+    <section class="wsd-hub" aria-label="Registries">
+      <h4 class="wsd-lane-title">The registries</h4>
       <div class="wsd-node wsd-node--hub">
         <span class="wsd-name">Agent Work Registry</span>
         <span class="wsd-detail">Every work item carries its expected outcome, how we'll measure it, how we'll verify it and how it deploys. Items get passed like a hot potato between agents and humans.</span>
@@ -67,6 +81,10 @@ const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review'
             <span class="wsd-stage">{s}{i < stages.length - 1 && <span class="wsd-stage-sep" aria-hidden="true">→</span>}</span>
           ))}
         </div>
+      </div>
+      <div class="wsd-node wsd-node--legal">
+        <span class="wsd-name">Legal Registry</span>
+        <span class="wsd-detail">Tracks the legal decisions the work depends on, and the evidence we need to gather before each one gets made.</span>
       </div>
     </section>
 
@@ -153,12 +171,32 @@ const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review'
   }
   .wsd-node--gap .wsd-name { color: var(--color-text-secondary); }
   .wsd-tag--gap { color: var(--color-text-muted); }
+  .wsd-gov {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 14px;
+    border: 1px solid var(--color-border-hover);
+    border-radius: 8px;
+    background: var(--color-bg-elevated);
+  }
+  .wsd-gov-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .wsd-gov-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .wsd-gov-chip {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.72rem;
+    padding: 2px 9px;
+    border: 1px solid var(--color-border-hover);
+    border-radius: 999px;
+    color: var(--color-text-primary);
+  }
+  .wsd-tag--gov { color: var(--color-text-primary); }
+  .wsd-node--legal { --c: var(--wsd-human); }
   .wsd-node--hub {
     border: 1px solid var(--color-accent);
     border-left-width: 3px;
     box-shadow: 0 0 0 4px var(--color-accent-glow);
     padding: 14px;
-    flex: 1;
   }
 
   .wsd-tag {
@@ -230,12 +268,14 @@ const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review'
       grid-template-columns: 1fr auto 1.25fr auto 1fr;
       grid-template-areas:
         'me me me me me'
+        'gov gov gov gov gov'
         'seats a1 hub a2 compute'
         'sound sound sound sound sound';
       column-gap: 10px;
       row-gap: 14px;
     }
     .wsd-me { grid-area: me; }
+    .wsd-gov { grid-area: gov; }
     .wsd-seats { grid-area: seats; }
     .wsd-a1 { grid-area: a1; }
     .wsd-a2 { grid-area: a2; }
@@ -281,6 +321,17 @@ const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review'
   :global(html.style-liner) .wsd-tag--human { background: #ff6a2b; color: #13302f; }
   :global(html.style-liner) .wsd-tag--infra { background: var(--ln-ink); color: var(--ln-paper); }
   :global(html.style-liner) .wsd-tag--gap { background: transparent; color: var(--ln-muted); outline: 1px dashed var(--ln-muted); }
+  :global(html.style-liner) .wsd-gov {
+    background: var(--ln-band);
+    border: none;
+    border-radius: 2px;
+    color: var(--ln-band-ink);
+  }
+  :global(html.style-liner) .wsd-gov .wsd-name { color: var(--ln-band-ink); }
+  :global(html.style-liner) .wsd-gov .wsd-detail { color: var(--ln-band-soft); }
+  :global(html.style-liner) .wsd-tag--gov { background: #ff6a2b; color: #13302f; }
+  :global(html.style-liner) .wsd-gov-chip { border-color: var(--ln-band-soft); color: var(--ln-band-ink); border-radius: 2px; }
+  :global(html.style-liner) .wsd-node--legal { border-left-color: #ff6a2b; }
   :global(html.style-liner) .wsd-stage { color: var(--ln-ink); }
   :global(html.style-liner) .wsd-stage-sep { color: #ff6a2b; }
   :global(html.style-liner) .wsd-arrow { color: var(--ln-proof); }

@@ -13,7 +13,7 @@ draft: false
 import WorkdaySystemDiagram from '../../components/WorkdaySystemDiagram.astro';
 import WorkItemLifecycle from '../../components/WorkItemLifecycle.astro';
 
-> **The short version.** I don't write most of the code anymore. I write down outcomes, and a registry of work items moves those outcomes through agents, CI and me until they ship and get measured. My job is deciding what's worth doing, approving plans, reviewing what comes back, and merging. The hardware and subscriptions are the easy part. The registry is the part that makes it work.
+> **The short version.** I don't write most of the code anymore. I write down outcomes, and a registry of work items moves those outcomes through agents, CI and me until they ship and get measured. A governance layer of rules, tests, code owners and risk tiers decides how much of that agents can do without me. My job is deciding what's worth doing, approving plans, reviewing what comes back, and merging. The hardware and subscriptions are the easy part. The registry is the part that makes it work.
 
 People keep asking what my day actually looks like now that most of my engineering runs through agents. So here it is, the whole setup, drawn as a system.
 
@@ -43,6 +43,14 @@ A few things I've learned running it this way:
 - **Break work down early.** Big items stall. Splitting them into child items small enough for one session to finish is what keeps four seats busy instead of four seats waiting.
 - **Keep humans on the irreversible steps.** Agents brainstorm, plan, build, test and review. I approve plans, read the reviews and merge. Deploys follow the plan that was approved, not whatever the last agent thought was a good idea.
 - **Close the loop.** The last stage is measuring whether the outcome happened. When it didn't, that's not a failure of the system; it's the next work item.
+
+## The governance layer
+
+Registries tell agents what to work on. Governance tells them how far they can go on their own. It's a set of rules, laws and tests, plus code owners and a risk tier on every piece of work. Together those define what an agent can do autonomously, and what checks and evidence have to exist before it does something riskier.
+
+This is what makes the autonomy possible, not what limits it. An agent that knows exactly where the lines are, and what proof it needs to cross one, doesn't have to stop and ask me every few minutes.
+
+The same idea runs through a second registry, for legal work. It tracks which legal decisions need to be made and what evidence has to be gathered before each one can be made. Agents gather the evidence; the decision waits until it's there.
 
 ## What's missing
 
