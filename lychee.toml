@@ -17,4 +17,5 @@ exclude = [
   "^https?://fonts\\.(googleapis|gstatic)\\.com",
   "^https?://www\\.googletagmanager\\.com",
   "^https?://mulloymorrow\\.com",
+  "^https?://towardsdatascience\\.com",
 ]
