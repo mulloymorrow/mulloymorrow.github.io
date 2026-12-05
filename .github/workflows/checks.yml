@@ -133,7 +133,18 @@ jobs:
           fi
       - name: Compare with baselines
         if: steps.mode.outputs.update == 'false'
-        run: npx playwright test tests/visual.spec.ts
+        # New pages or modes get a baseline written on their first run.
+        run: npx playwright test tests/visual.spec.ts --update-snapshots=missing
+      - name: Commit baselines for new pages or modes
+        if: always() && steps.mode.outputs.update == 'false' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+        run: |
+          git add tests/visual.spec.ts-snapshots
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Add screenshot baselines for new pages or modes"
+            git push
+          fi
       - name: Make and commit new baselines
         if: steps.mode.outputs.update == 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
         run: |
