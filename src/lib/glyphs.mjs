@@ -98,7 +98,11 @@ export function shapesFor(name) {
 
 const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-/** SVG markup string, for Astro components. */
+/**
+ * SVG markup string, for Astro components.
+ * @param {string} name
+ * @param {{ className?: string, shapes?: Array<[string, Record<string, string|number>]> }} [opts]
+ */
 export function glyphSvg(name, { className = 'glyph', shapes } = {}) {
   const body = (shapes ?? shapesFor(name))
     .map(([tag, attrs]) => `<${tag} ${Object.entries(attrs).map(([k, v]) => `${k}="${esc(v)}"`).join(' ')}/>`)
@@ -106,7 +110,11 @@ export function glyphSvg(name, { className = 'glyph', shapes } = {}) {
   return `<svg class="${esc(className)}" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false">${body}</svg>`;
 }
 
-/** hast element, for the rehype plugin. */
+/**
+ * hast element, for the rehype plugin.
+ * @param {string} name
+ * @param {{ className?: string[], shapes?: Array<[string, Record<string, string|number>]> }} [opts]
+ */
 export function glyphHast(name, { className = ['glyph'], shapes } = {}) {
   return {
     type: 'element',
