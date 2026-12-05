@@ -17,10 +17,8 @@ const seats: Node[] = [
 
 const compute: Node[] = [
   { name: 'GCP Cloud Build', detail: 'Every backend pull request fans out into Linux Docker containers that run the test suite.' },
-  { name: 'Vertex AI', detail: 'Models and AI services on GCP.' },
   { name: 'GCP deploy', detail: 'Where verified work ships to production.' },
-  { name: 'MacBook', count: '×2', detail: 'Compile and on-device testing for the iOS app.' },
-  { name: 'iOS Simulators', detail: 'Run locally on the MacBooks, so agents can check UI changes without a device.' },
+  { name: 'MacBooks + iOS Simulators', detail: 'Two MacBooks compile and test the iOS app, running local simulators so agents can check UI changes without a device.' },
 ];
 
 const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review', 'PR', 'Deploy', 'Measure'];
