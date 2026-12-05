@@ -1,0 +1,179 @@
+---
+/**
+ * The life of one work item in the agent work registry.
+ * Static (no JS). Each stage shows who usually holds the item.
+ */
+
+type Owner = 'agent' | 'human' | 'both' | 'infra';
+type Stage = { name: string; owner: Owner; who: string; detail: string };
+
+const stages: Stage[] = [
+  { name: 'Create', owner: 'both', who: 'Me or an agent', detail: 'A work item lands in the registry with the outcome we expect it to produce.' },
+  { name: 'Brainstorm', owner: 'agent', who: 'Persona agents', detail: 'Several agents with different contexts push on the idea before anyone commits to it.' },
+  { name: 'Plan', owner: 'both', who: 'Agent drafts, I approve', detail: "How we'll build it, how we'll measure it, how we'll verify it, how it deploys on GCP." },
+  { name: 'Break down', owner: 'agent', who: 'Planner agent', detail: 'The item is split into child work items, each small enough for one seat to finish.' },
+  { name: 'Build', owner: 'agent', who: 'Claude seats · MacBooks', detail: 'Backend work in Claude Code sessions; iOS changes compiled and tested on the MacBooks.' },
+  { name: 'Verify', owner: 'infra', who: 'GCP Cloud Build', detail: 'Linux Docker containers run the backend tests on every PR. iOS runs on device and simulator.' },
+  { name: 'Code review', owner: 'both', who: 'Reviewer agent + me', detail: 'An agent with a reviewer persona goes first; I read what it flags.' },
+  { name: 'Design review', owner: 'both', who: 'Design agent + me', detail: 'Screens and flows are checked against the design before merge.' },
+  { name: 'Pull request', owner: 'human', who: 'Me', detail: 'A human merges. Always.' },
+  { name: 'Deploy', owner: 'infra', who: 'GCP', detail: 'Ships the way the plan said it would.' },
+  { name: 'Measure', owner: 'both', who: 'Agent reports, I judge', detail: 'Did the outcome we wrote down at the start actually happen? If not, a new item goes back in.' },
+];
+
+const ownerLabel: Record<Owner, string> = {
+  agent: 'Agent',
+  human: 'Human',
+  both: 'Agent + human',
+  infra: 'Infra',
+};
+---
+
+<figure class="diagram-embed wil" aria-labelledby="wil-title">
+  <figcaption class="wil-head">
+    <span id="wil-title" class="wil-title">The life of one work item</span>
+    <span class="wil-sub">The item is the hot potato. Whoever holds it does one job, writes down what they did, and passes it on.</span>
+    <span class="wil-legend" aria-hidden="true">
+      <span class="wil-pill wil-pill--agent">Agent</span>
+      <span class="wil-pill wil-pill--human">Human</span>
+      <span class="wil-pill wil-pill--both">Agent + human</span>
+      <span class="wil-pill wil-pill--infra">Infra</span>
+    </span>
+  </figcaption>
+
+  <div class="wil-contract" aria-label="What every work item carries">
+    <span class="wil-contract-label">Every item carries</span>
+    <span>Expected outcome</span><span>How we measure it</span><span>How we verify it</span><span>How it deploys</span>
+  </div>
+
+  <ol class="wil-track">
+    {stages.map((s, i) => (
+      <li class={`wil-stage wil-stage--${s.owner}`}>
+        <span class="wil-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+        <span class="wil-body">
+          <span class="wil-row">
+            <span class="wil-name">{s.name}</span>
+            <span class={`wil-pill wil-pill--${s.owner}`}><span class="wil-sr">Held by: </span>{ownerLabel[s.owner]}</span>
+          </span>
+          <span class="wil-who">{s.who}</span>
+          <span class="wil-detail">{s.detail}</span>
+        </span>
+      </li>
+    ))}
+  </ol>
+
+  <div class="wil-loop" aria-hidden="true">↺ Measure feeds the next Create</div>
+</figure>
+
+<style>
+  .wil {
+    --wil-agent: var(--color-accent);
+    --wil-human: var(--color-accent-warm, #f4a261);
+    --wil-infra: var(--color-accent-cool, #457b9d);
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 2rem 0;
+    font-family: var(--font-body, system-ui);
+    container-type: inline-size;
+  }
+
+  .wil-head { display: flex; flex-direction: column; gap: 4px; margin-bottom: 14px; }
+  .wil-title { font-family: var(--font-display, inherit); font-weight: 600; font-size: 1.05rem; color: var(--color-text-primary); }
+  .wil-sub { font-size: 0.85rem; color: var(--color-text-secondary); line-height: 1.45; }
+  .wil-legend { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+
+  .wil-contract {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    padding: 10px 12px;
+    margin-bottom: 16px;
+    border: 1px dashed var(--color-border-hover);
+    border-radius: 8px;
+    font-size: 0.8rem;
+    color: var(--color-text-primary);
+  }
+  .wil-contract > span:not(.wil-contract-label) {
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    padding: 2px 10px;
+  }
+  .wil-contract-label {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin-right: 4px;
+  }
+
+  .wil-track {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    counter-reset: none;
+  }
+  .wil-stage {
+    --c: var(--wil-agent);
+    display: flex;
+    gap: 10px;
+    margin: 0 !important;
+    padding: 10px 12px !important;
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--c);
+    border-radius: 8px;
+  }
+  .wil-stage::before, .wil-stage::marker { content: none !important; display: none; }
+  .wil-stage--human { --c: var(--wil-human); }
+  .wil-stage--infra { --c: var(--wil-infra); }
+
+  .wil-num { font-family: var(--font-mono, monospace); font-size: 0.75rem; color: var(--color-text-muted); padding-top: 2px; }
+  .wil-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .wil-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .wil-name { font-weight: 600; font-size: 0.95rem; color: var(--color-text-primary); }
+  .wil-who { font-family: var(--font-mono, monospace); font-size: 0.72rem; color: var(--c); }
+  .wil-detail { font-size: 0.8rem; line-height: 1.45; color: var(--color-text-secondary); }
+
+  .wil-pill {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 1px 6px;
+    border-radius: 4px;
+    border: 1px solid currentColor;
+    color: var(--wil-agent);
+  }
+  .wil-pill--human { color: var(--wil-human); }
+  .wil-pill--infra { color: var(--wil-infra); }
+  .wil-pill--both {
+    color: var(--color-text-primary);
+    border-color: var(--wil-human);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--wil-agent) 18%, transparent), color-mix(in srgb, var(--wil-human) 18%, transparent));
+  }
+
+  .wil-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .wil-loop {
+    margin-top: 12px;
+    text-align: center;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.75rem;
+    color: var(--color-accent);
+  }
+
+  @container (min-width: 560px) {
+    .wil-track { grid-template-columns: repeat(2, 1fr); }
+  }
+  @container (min-width: 960px) {
+    .wil-track { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>

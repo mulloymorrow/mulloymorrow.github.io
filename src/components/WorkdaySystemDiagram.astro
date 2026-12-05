@@ -1,0 +1,239 @@
+---
+/**
+ * System map of Mulloy's daily working setup.
+ * Static (no JS). Desktop: three lanes feeding a central registry.
+ * Mobile: lanes stack vertically with down arrows.
+ * Edit the arrays below to change what the diagram shows.
+ */
+
+type Node = { name: string; detail: string; count?: string };
+
+const seats: Node[] = [
+  { name: 'Claude Ultra', count: '×4', detail: 'Four Anthropic accounts at $200/mo each. Parallel Claude Code sessions, each with its own persona and context.' },
+  { name: 'Clawdbot', detail: 'Always-on bot agent that picks up and nudges work between sessions.' },
+  { name: 'Google Antigravity', detail: "Google's agentic IDE, a second opinion and a second pair of hands." },
+];
+
+const compute: Node[] = [
+  { name: 'GCP Cloud Build', detail: 'Every backend pull request fans out into Linux Docker containers that run the test suite.' },
+  { name: 'Vertex AI', detail: 'Models and AI services on GCP.' },
+  { name: 'GCP deploy', detail: 'Where verified work ships to production.' },
+  { name: 'MacBook', count: '×2', detail: 'Compile, simulator and device testing for the iOS app.' },
+];
+
+const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review', 'PR', 'Deploy', 'Measure'];
+---
+
+<figure class="diagram-embed wsd" aria-labelledby="wsd-title">
+  <figcaption class="wsd-head">
+    <span id="wsd-title" class="wsd-title">My workday, as a system</span>
+    <span class="wsd-sub">Agent seats pull work from the registry; compute verifies and ships it. I sit on top, and the music sits underneath.</span>
+  </figcaption>
+
+  <div class="wsd-grid">
+    <!-- Me -->
+    <div class="wsd-me">
+      <div class="wsd-node wsd-node--human">
+        <span class="wsd-tag wsd-tag--human">Human</span>
+        <span class="wsd-name">Me</span>
+        <span class="wsd-detail">Sets outcomes, approves plans, reviews PRs and designs, makes the calls agents shouldn't.</span>
+      </div>
+      <span class="wsd-arrow wsd-arrow--down" aria-hidden="true">creates &amp; claims work ↓</span>
+    </div>
+
+    <!-- Agent seats -->
+    <section class="wsd-lane wsd-seats" aria-label="Agent seats">
+      <h4 class="wsd-lane-title">Agent seats</h4>
+      {seats.map((n) => (
+        <div class="wsd-node">
+          <span class="wsd-tag">Agent</span>
+          <span class="wsd-name">{n.name}{n.count && <span class="wsd-count">{n.count}</span>}</span>
+          <span class="wsd-detail">{n.detail}</span>
+        </div>
+      ))}
+    </section>
+
+    <span class="wsd-arrow wsd-arrow--side wsd-a1" aria-hidden="true"><span>pull work <br />⇄ <br />hand back</span></span>
+
+    <!-- Registry hub -->
+    <section class="wsd-hub" aria-label="Agent work registry">
+      <h4 class="wsd-lane-title">The hub</h4>
+      <div class="wsd-node wsd-node--hub">
+        <span class="wsd-name">Agent Work Registry</span>
+        <span class="wsd-detail">Every work item carries its expected outcome, how we'll measure it, how we'll verify it and how it deploys. Items get passed like a hot potato between agents and humans.</span>
+        <div class="wsd-stages" aria-label="Work item stages">
+          {stages.map((s, i) => (
+            <span class="wsd-stage">{s}{i < stages.length - 1 && <span class="wsd-stage-sep" aria-hidden="true">→</span>}</span>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <span class="wsd-arrow wsd-arrow--side wsd-a2" aria-hidden="true"><span>run tests <br />⇄ <br />results</span></span>
+
+    <!-- Compute -->
+    <section class="wsd-lane wsd-compute" aria-label="Build, verify and ship">
+      <h4 class="wsd-lane-title">Build, verify, ship</h4>
+      {compute.map((n) => (
+        <div class="wsd-node wsd-node--infra">
+          <span class="wsd-tag wsd-tag--infra">Infra</span>
+          <span class="wsd-name">{n.name}{n.count && <span class="wsd-count">{n.count}</span>}</span>
+          <span class="wsd-detail">{n.detail}</span>
+        </div>
+      ))}
+    </section>
+
+    <!-- Soundtrack -->
+    <div class="wsd-sound">
+      <span class="wsd-sound-label">Soundtrack</span>
+      <span class="wsd-sound-item"><strong>Sonos Five</strong> ×2</span>
+      <span class="wsd-sound-sep" aria-hidden="true">◂ ♫ ▸</span>
+      <span class="wsd-sound-item"><strong>Spotify</strong> playlist on repeat</span>
+    </div>
+  </div>
+</figure>
+
+<style>
+  .wsd {
+    --wsd-agent: var(--color-accent);
+    --wsd-human: var(--color-accent-warm, #f4a261);
+    --wsd-infra: var(--color-accent-cool, #457b9d);
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 2rem 0;
+    font-family: var(--font-body, system-ui);
+    container-type: inline-size;
+  }
+
+  .wsd-head { display: flex; flex-direction: column; gap: 4px; margin-bottom: 18px; }
+  .wsd-title { font-family: var(--font-display, inherit); font-weight: 600; font-size: 1.05rem; color: var(--color-text-primary); }
+  .wsd-sub { font-size: 0.85rem; color: var(--color-text-secondary); line-height: 1.45; }
+
+  .wsd-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .wsd-me { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .wsd-me .wsd-node { max-width: 420px; width: 100%; }
+
+  .wsd-lane, .wsd-hub { display: flex; flex-direction: column; gap: 8px; margin: 0; }
+  .wsd-lane-title {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.7rem !important;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted) !important;
+    margin: 0 !important;
+  }
+
+  .wsd-node {
+    --c: var(--wsd-agent);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 10px 12px;
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--c);
+    border-radius: 8px;
+  }
+  .wsd-node--human { --c: var(--wsd-human); }
+  .wsd-node--infra { --c: var(--wsd-infra); }
+  .wsd-node--hub {
+    border: 1px solid var(--color-accent);
+    border-left-width: 3px;
+    box-shadow: 0 0 0 4px var(--color-accent-glow);
+    padding: 14px;
+    flex: 1;
+  }
+
+  .wsd-tag {
+    align-self: flex-start;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 1px 6px;
+    border-radius: 4px;
+    color: var(--wsd-agent);
+    border: 1px solid currentColor;
+  }
+  .wsd-tag--human { color: var(--wsd-human); }
+  .wsd-tag--infra { color: var(--wsd-infra); }
+
+  .wsd-name { font-weight: 600; font-size: 0.95rem; color: var(--color-text-primary); }
+  .wsd-count {
+    margin-left: 6px;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.8rem;
+    color: var(--c);
+  }
+  .wsd-detail { font-size: 0.8rem; line-height: 1.45; color: var(--color-text-secondary); }
+
+  .wsd-stages { display: flex; flex-wrap: wrap; gap: 4px 2px; margin-top: 8px; }
+  .wsd-stage {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.7rem;
+    color: var(--color-text-primary);
+  }
+  .wsd-stage-sep { color: var(--color-accent); margin: 0 4px; }
+
+  .wsd-arrow {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.7rem;
+    color: var(--color-text-muted);
+    text-align: center;
+  }
+  .wsd-arrow--side { display: flex; align-items: center; justify-content: center; }
+  .wsd-arrow--side span { display: inline-block; }
+  /* On narrow screens the side arrows become down arrows */
+  .wsd-arrow--side span br { display: none; }
+
+  .wsd-sound {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px 14px;
+    padding: 10px 14px;
+    border: 1px dashed var(--color-border-hover);
+    border-radius: 8px;
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+  }
+  .wsd-sound-label {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent-secondary, #1db954);
+  }
+  .wsd-sound strong { color: var(--color-text-primary); font-weight: 600; }
+  .wsd-sound-sep { color: var(--color-accent-secondary, #1db954); letter-spacing: 0.15em; }
+
+  @container (min-width: 700px) {
+    .wsd-grid {
+      grid-template-columns: 1fr auto 1.25fr auto 1fr;
+      grid-template-areas:
+        'me me me me me'
+        'seats a1 hub a2 compute'
+        'sound sound sound sound sound';
+      column-gap: 10px;
+      row-gap: 14px;
+    }
+    .wsd-me { grid-area: me; }
+    .wsd-seats { grid-area: seats; }
+    .wsd-a1 { grid-area: a1; }
+    .wsd-a2 { grid-area: a2; }
+    .wsd-hub { grid-area: hub; }
+    .wsd-compute { grid-area: compute; }
+    .wsd-sound { grid-area: sound; }
+    .wsd-arrow--side span br { display: initial; }
+    .wsd-arrow--side { min-width: 64px; line-height: 1.5; }
+  }
+</style>
