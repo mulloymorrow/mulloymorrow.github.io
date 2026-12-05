@@ -6,7 +6,15 @@
  * Edit the arrays below to change what the diagram shows.
  */
 
-type Node = { name: string; detail: string; count?: string; gap?: boolean };
+/**
+ * Logos: set `logo` to a file in public/logos/ to show a brand mark beside a name.
+ * Use each company's official asset from its press or brand page, e.g.
+ * claude.svg, grok.svg, cursor.svg, antigravity.svg, gcp.svg, apple.svg, sonos.svg.
+ * Boxes without a logo render exactly as before.
+ */
+type Node = { name: string; detail: string; count?: string; gap?: boolean; logo?: string };
+
+const soundtrack = { sonosLogo: '', spotifyLogo: '/logos/spotify.png' };
 
 const seats: Node[] = [
   { name: 'Claude Ultra', count: '×4', detail: 'Four Anthropic accounts at $200/mo each. Parallel Claude Code sessions, each with its own persona and context.' },
@@ -62,7 +70,7 @@ const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review'
       {seats.map((n) => (
         <div class:list={['wsd-node', { 'wsd-node--gap': n.gap }]}>
           <span class:list={['wsd-tag', { 'wsd-tag--gap': n.gap }]}>{n.gap ? 'Gap' : 'Agent'}</span>
-          <span class="wsd-name">{n.name}{n.count && <span class="wsd-count">{n.count}</span>}</span>
+          <span class="wsd-name">{n.logo && <img class="wsd-logo" src={n.logo} alt="" width="18" height="18" loading="lazy" />}{n.name}{n.count && <span class="wsd-count">{n.count}</span>}</span>
           <span class="wsd-detail">{n.detail}</span>
         </div>
       ))}
@@ -96,7 +104,7 @@ const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review'
       {compute.map((n) => (
         <div class="wsd-node wsd-node--infra">
           <span class="wsd-tag wsd-tag--infra">Infra</span>
-          <span class="wsd-name">{n.name}{n.count && <span class="wsd-count">{n.count}</span>}</span>
+          <span class="wsd-name">{n.logo && <img class="wsd-logo" src={n.logo} alt="" width="18" height="18" loading="lazy" />}{n.name}{n.count && <span class="wsd-count">{n.count}</span>}</span>
           <span class="wsd-detail">{n.detail}</span>
         </div>
       ))}
@@ -105,9 +113,9 @@ const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review'
     <!-- Soundtrack -->
     <div class="wsd-sound">
       <span class="wsd-sound-label">Soundtrack</span>
-      <span class="wsd-sound-item"><strong>Sonos Five</strong> ×2</span>
+      <span class="wsd-sound-item">{soundtrack.sonosLogo && <img class="wsd-logo" src={soundtrack.sonosLogo} alt="" width="18" height="18" loading="lazy" />}<strong>Sonos Five</strong> ×2</span>
       <span class="wsd-sound-sep" aria-hidden="true">◂ ♫ ▸</span>
-      <span class="wsd-sound-item"><strong>Spotify</strong> playlist on repeat</span>
+      <span class="wsd-sound-item">{soundtrack.spotifyLogo && <img class="wsd-logo" src={soundtrack.spotifyLogo} alt="" width="20" height="20" loading="lazy" />}<strong>Spotify</strong> playlist on repeat</span>
     </div>
   </div>
 </figure>
@@ -220,6 +228,14 @@ const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review'
     font-size: 0.8rem;
     color: var(--c);
   }
+  .wsd-logo {
+    display: inline-block;
+    vertical-align: -0.2em;
+    margin-right: 6px;
+    object-fit: contain;
+  }
+  .wsd-sound-item { display: inline-flex; align-items: center; gap: 0.3em; }
+  .wsd-sound-item .wsd-logo { margin-right: 2px; }
   .wsd-detail { font-size: 0.8rem; line-height: 1.45; color: var(--color-text-secondary); }
 
   .wsd-stages { display: flex; flex-wrap: wrap; gap: 4px 2px; margin-top: 8px; }
