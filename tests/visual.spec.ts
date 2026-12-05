@@ -2,7 +2,8 @@ import { test, expect } from '@playwright/test';
 import { pages, modesFor, useMode } from './pages';
 
 // Screenshot comparison against committed baselines in tests/visual.spec.ts-snapshots/.
-// Refresh them after an intended design change: run the CI workflow with "update screenshots",
+// They are saved on gh-pages after each merge. Refresh them after an intended design change:
+// run the Checks workflow with "update screenshots",
 // or locally with `npx playwright test tests/visual.spec.ts --update-snapshots`
 // (baselines are made on Linux in CI, so local ones from macOS won't match).
 for (const p of pages.filter((x) => x.name !== 'home')) {

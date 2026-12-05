@@ -325,3 +325,157 @@ html.style-liner.style-liner:root .questions-cta__link {
 }
 html.style-liner.style-liner:root .questions-cta__link:hover { background: #f2ece0; color: #13302f; box-shadow: none; }
 html.style-liner.style-liner:root .article__footer-link { border-radius: 999px; border: 1.5px solid var(--ln-rule-strong); color: var(--ln-ink); }
+
+/* =====================================================================
+ * Site-wide: home, writing, philosophy, ai-Mulloy and the other work pages
+ * ===================================================================== */
+
+/* Square corners everywhere (buttons that are pills say so explicitly) */
+:root.style-liner.style-liner {
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+}
+
+/* Gradient headings become solid ink, set in caps */
+html.style-liner.style-liner:root :is(
+  .hero__name, .teaser__title, .writing__title, .timeline__title, .projects__title,
+  .personal__title, .contact__title, .blog__title, .philosophy__title, .ai-mulloy__title
+) {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+  color: var(--ln-ink);
+  font-family: var(--font-heading);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.98;
+}
+html.style-liner.style-liner:root :is(
+  .writing__title, .timeline__title, .projects__title, .personal__title, .contact__title
+) {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+}
+
+/* Section headers: left-aligned, like the talk pages */
+html.style-liner.style-liner:root :is(
+  .writing__header, .timeline__header, .projects__header, .personal__header, .contact__header
+) {
+  text-align: left;
+  border-bottom: 1.5px solid var(--ln-rule-strong);
+  padding-bottom: var(--space-4);
+}
+html.style-liner.style-liner:root :is(
+  .writing__lede, .timeline__subtitle, .projects__subtitle, .personal__subtitle, .contact__subtitle
+) {
+  margin-left: 0;
+  margin-right: 0;
+  color: var(--ln-ink-soft);
+}
+html.style-liner.style-liner:root :is(.writing__label, .teaser__label) {
+  color: var(--ln-accent-text);
+  letter-spacing: 0.12em;
+}
+
+/* ---------- Home hero (the cursor reveal and the maze stay as they are) ---------- */
+html.style-liner.style-liner:root .hero__blob { display: none; }
+html.style-liner.style-liner:root .hero__pattern { opacity: 0.6; }
+html.style-liner.style-liner:root .hero__name {
+  font-size: clamp(3rem, 10vw, 7rem);
+  line-height: 0.92;
+}
+/* The secret "w" that starts the maze: same ink as the name, still a button */
+html.style-liner.style-liner:root .hero__secret-w {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+  color: inherit;
+}
+html.style-liner.style-liner:root .hero__title {
+  font-family: var(--font-body);
+  font-weight: 700;
+  color: var(--ln-ink);
+}
+html.style-liner.style-liner:root .hero__title .text-accent {
+  color: #13302f;
+  background: #ff6a2b;
+  padding: 0 0.2em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+html.style-liner.style-liner:root .hero__tagline { color: var(--ln-ink-soft); }
+html.style-liner.style-liner:root .hero__links a {
+  font-family: var(--font-mono);
+  color: var(--ln-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+html.style-liner.style-liner:root .hero__scroll-indicator { color: var(--ln-ink); }
+
+/* The maze revealed under the cursor: printed on sleeve paper by day, dark at night */
+:root.style-liner.style-liner {
+  --maze-bg: #0b1f1e;
+  --maze-line: #ff6a2b;
+  --maze-line-2: #ffb08c;
+  --maze-visit: #00838a;
+  --maze-path: #f2ece0;
+  --maze-start: #5fc4c8;
+  --maze-end: #ff6a2b;
+  --maze-edge: #ff6a2b;
+}
+:root.style-liner.style-liner.theme-warm {
+  --maze-bg: #e9e1d1;
+  --maze-line: #00838a;
+  --maze-line-2: #ff6a2b;
+  --maze-visit: #ff6a2b;
+  --maze-path: #13302f;
+  --maze-start: #00838a;
+  --maze-end: #ff6a2b;
+  --maze-edge: #13302f;
+}
+
+/* ---------- Cards across the site ---------- */
+html.style-liner.style-liner:root :is(
+  .teaser__card, .timeline-content, .project-card, .personal__card, .focus-card,
+  .contact__intro, .support__content, .blog-card
+) {
+  background: var(--ln-card);
+  border: 1px solid var(--ln-rule);
+  box-shadow: none;
+}
+html.style-liner.style-liner:root :is(.teaser__card, .project-card, .blog-card, .personal__card):hover {
+  border-color: var(--ln-rule-strong);
+  box-shadow: 6px 6px 0 var(--ln-rule-strong);
+}
+html.style-liner.style-liner:root .timeline-card.expanded .timeline-content { border-color: var(--ln-rule-strong); }
+html.style-liner.style-liner:root :is(.teaser__card, .personal__card)::before { display: none; }
+
+html.style-liner.style-liner:root :is(.timeline-company, .card__title, .blog-card__title, .focus-card__title) {
+  font-family: var(--font-body);
+  font-weight: 700;
+}
+
+/* Primary buttons across the site: ink pills with an arrow feel */
+html.style-liner.style-liner:root :is(.teaser__cta, .writing__all, .contact__cta, .questions-cta__link) {
+  background: var(--ln-ink);
+  color: var(--ln-paper);
+  border-radius: 999px;
+  border: 0;
+}
+html.style-liner.style-liner:root :is(.teaser__cta, .writing__all, .contact__cta):hover {
+  background: #ff6a2b;
+  color: #13302f;
+  box-shadow: none;
+}
+
+/* Footer */
+html.style-liner.style-liner:root .footer { background: var(--ln-sleeve); border-top: 1.5px solid var(--ln-rule-strong); }
+html.style-liner.style-liner:root .footer__name { font-family: var(--font-heading); font-weight: 400; text-transform: uppercase; letter-spacing: 0.01em; }
+html.style-liner.style-liner:root .footer::before { display: none; }
+html.style-liner.style-liner:root .footer__built a { text-decoration: underline; text-underline-offset: 3px; }
+html.style-liner.style-liner:root .breadcrumb a { color: var(--ln-ink); text-decoration: underline; text-underline-offset: 3px; }
