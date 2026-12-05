@@ -1,4 +1,6 @@
 ---
+import { coffeeIcon } from '../data/icons';
+
 /**
  * System map of Mulloy's daily working setup.
  * Static (no JS). Desktop: three lanes feeding a central registry.
@@ -62,10 +64,10 @@ const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review'
           <iframe src={playlistEmbed} title="Spotify playlist: what's playing while I work" width="100%" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
         </figure>
         <div class="wsd-fuel-card wsd-fuel-card--coffee">
-          <span class="wsd-fuel-label">Fuel</span>
+          <span class="wsd-fuel-label"><span class="wsd-icon" aria-hidden="true" set:html={coffeeIcon} />Fuel</span>
           <span class="wsd-name">Brazilian coffee</span>
           <span class="wsd-detail">The other thing this whole system runs on. If the post helped, top up the tank.</span>
-          <a class="wsd-coffee-btn" href={fuel.coffeeUrl} target="_blank" rel="noopener noreferrer">Buy me a coffee →</a>
+          <a class="wsd-coffee-btn" href={fuel.coffeeUrl} target="_blank" rel="noopener noreferrer"><span class="wsd-icon wsd-icon--btn" aria-hidden="true" set:html={coffeeIcon} />Buy me a coffee →</a>
         </div>
       </div>
       <span class="wsd-arrow wsd-arrow--down" aria-hidden="true">writes the rules · creates &amp; claims work ↓</span>
@@ -199,6 +201,9 @@ const stages = ['Brainstorm', 'Plan', 'Child items', 'Build', 'Verify', 'Review'
     font-size: 0.85rem;
     text-decoration: none !important;
   }
+  .wsd-icon { display: inline-flex; width: 16px; height: 16px; margin-right: 6px; flex: none; }
+  .wsd-icon :global(svg) { width: 100%; height: 100%; }
+  .wsd-icon--btn { width: 18px; height: 18px; margin-right: 8px; }
   .wsd-coffee-btn:hover { background: #ff6a2b; color: #13302f !important; }
   @container (min-width: 560px) {
     .wsd-fuel { grid-template-columns: 1.4fr 1fr; }
