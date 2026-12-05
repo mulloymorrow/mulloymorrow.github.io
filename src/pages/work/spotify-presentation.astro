@@ -1,12 +1,16 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Footer from '../../components/Footer.astro';
+import LinerHead from '../../components/LinerHead.astro';
+import StyleSwitch from '../../components/StyleSwitch.astro';
+import '../../styles/liner.css';
 ---
 
 <Layout 
   title="Reinventing Spotify's Discovery | Mulloy Morrow"
   description="How I led the transformation of Spotify's music discovery systems using machine learning. Choose between a leadership-focused narrative or a technical deep dive."
 >
+  <LinerHead slot="head" />
   <main class="article">
     <div class="article__background">
       <div class="article__blob article__blob--1"></div>
@@ -15,6 +19,7 @@ import Footer from '../../components/Footer.astro';
     </div>
     
     <article class="container">
+      <StyleSwitch />
       <header class="article__header">
         <nav class="article__nav">
           <a href="/" class="article__back">
