@@ -4,41 +4,98 @@
  * so it outranks the pages' own scoped styles), so the classic look is untouched
  * when a visitor switches back. Design system: "Mulloy Morrow — Liner Notes".
  *
- * Inks: paper #f2ece0, sleeve #e9e1d1, card #f8f4ec, ink #13302f,
- * sunset #ff6a2b (fills only), teal #00838a (fills only),
- * accent text #006a70 on paper and #ffb08c on the dark band.
+ * Two modes, using the site's existing theme class:
+ *   html.style-liner.theme-warm      → Paper (light, the default)
+ *   html.style-liner (no theme-warm) → Band  (dark: follows the visitor's system, or the sun/moon switch)
+ * Record-sleeve artwork stays on paper in both modes, like a printed cover.
  */
 
-:root.style-liner,
-:root.style-liner.theme-warm {
-  --color-bg-primary: #f2ece0;
-  --color-bg-secondary: #e9e1d1;
-  --color-bg-surface: #f8f4ec;
-  --color-bg-elevated: #f8f4ec;
-  --color-bg-hover: #ece4d4;
-  --color-accent: #006a70;
-  --color-accent-dim: #00575c;
-  --color-accent-glow: rgba(255, 106, 43, 0.14);
-  --color-text-primary: #13302f;
-  --color-text-secondary: #2c403f;
-  --color-text-muted: #5c5649;
-  --color-border: #c9c0ad;
-  --color-border-hover: #13302f;
+/* ---------- Mode palettes ---------- */
+:root.style-liner.style-liner {
+  /* Band (dark) */
+  --ln-paper: #0e2524;        /* page ground */
+  --ln-sleeve: #13302f;       /* quiet panels, credits strip */
+  --ln-card: #173836;         /* cards, diagrams */
+  --ln-ink: #f2ece0;          /* headings, primary buttons, structural rules */
+  --ln-ink-soft: #d6d0c3;     /* body copy */
+  --ln-muted: #b7b0a2;        /* labels, captions */
+  --ln-proof: #d6d0c3;        /* mono credit lines */
+  --ln-accent-text: #ffb08c;  /* eyebrows, links */
+  --ln-rule: #34504e;
+  --ln-rule-strong: #f2ece0;
+  --ln-band: #081a19;         /* featured-talks band: a step darker than the page */
+  --ln-band-ink: #f2ece0;
+  --ln-band-soft: #d6d0c3;
+  --ln-band-accent: #ffb08c;
+  --ln-nav-bg: rgba(14, 37, 36, 0.94);
+
+  --color-bg-primary: var(--ln-paper);
+  --color-bg-secondary: var(--ln-sleeve);
+  --color-bg-surface: var(--ln-card);
+  --color-bg-elevated: var(--ln-card);
+  --color-bg-hover: #1d4240;
+  --color-accent: var(--ln-accent-text);
+  --color-accent-dim: #ff9a6b;
+  --color-accent-glow: rgba(255, 106, 43, 0.18);
+  --color-text-primary: var(--ln-ink);
+  --color-text-secondary: var(--ln-ink-soft);
+  --color-text-muted: var(--ln-muted);
+  --color-border: var(--ln-rule);
+  --color-border-hover: var(--ln-ink);
   --gradient-bg: none;
-  --shadow-lg: 0 12px 24px rgba(19, 48, 47, 0.12);
+  --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.4);
   --font-heading: 'Archivo Black', 'Space Grotesk', system-ui, sans-serif;
   --font-body: 'DM Sans', 'Inter', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', 'JetBrains Mono', monospace;
 }
 
-/* The light/dark switch doesn't apply to this paper style */
-html.style-liner.style-liner:root .theme-toggle-wrapper { display: none; }
+:root.style-liner.style-liner.theme-warm {
+  /* Paper (light, default) */
+  --ln-paper: #f2ece0;
+  --ln-sleeve: #e9e1d1;
+  --ln-card: #f8f4ec;
+  --ln-ink: #13302f;
+  --ln-ink-soft: #2c403f;
+  --ln-muted: #5c5649;
+  --ln-proof: #4f4a3f;
+  --ln-accent-text: #006a70;
+  --ln-rule: #c9c0ad;
+  --ln-rule-strong: #13302f;
+  --ln-band: #13302f;
+  --ln-band-ink: #f2ece0;
+  --ln-band-soft: #d6d0c3;
+  --ln-band-accent: #ffb08c;
+  --ln-nav-bg: rgba(242, 236, 224, 0.94);
+
+  --color-bg-hover: #ece4d4;
+  --color-accent-dim: #00575c;
+  --color-accent-glow: rgba(255, 106, 43, 0.14);
+  --shadow-lg: 0 12px 24px rgba(19, 48, 47, 0.12);
+}
+
+html.style-liner { color-scheme: dark; }
+html.style-liner.theme-warm { color-scheme: light; }
+
+/* The sun/moon switch: same button, Liner colours */
+html.style-liner.style-liner:root .theme-toggle {
+  background: var(--ln-nav-bg);
+  border: 1.5px solid var(--ln-ink);
+  color: var(--ln-ink);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+html.style-liner.style-liner:root .theme-toggle:hover {
+  background: #ff6a2b;
+  border-color: #ff6a2b;
+  color: #13302f;
+  box-shadow: none;
+}
 html.style-liner.style-liner:root .nav-floating {
-  background: rgba(242, 236, 224, 0.94) !important;
-  border-color: #13302f !important;
+  background: var(--ln-nav-bg) !important;
+  border-color: var(--ln-ink) !important;
 }
 html.style-liner.style-liner:root .nav-floating .nav-icon,
-html.style-liner.style-liner:root .nav-floating .nav-link { color: #13302f !important; }
+html.style-liner.style-liner:root .nav-floating .nav-link { color: var(--ln-ink) !important; }
 
 /* ---------- Shared sleeve artwork (decorative, aria-hidden) ---------- */
 .lsleeve { display: none; }
@@ -61,16 +118,16 @@ html.style-liner.style-liner:root .article .style-switch { margin-bottom: var(--
 html.style-liner.style-liner:root .article__header { text-align: left; max-width: 820px; }
 html.style-liner.style-liner:root .article__nav { justify-content: flex-start; }
 html.style-liner.style-liner:root .article__back,
-html.style-liner.style-liner:root .article__breadcrumb { color: #13302f; }
+html.style-liner.style-liner:root .article__breadcrumb { color: var(--ln-ink); }
 html.style-liner.style-liner:root .article__meta { justify-content: flex-start; }
 html.style-liner.style-liner:root .article__tag {
-  background: #13302f;
-  color: #f2ece0;
+  background: var(--ln-ink);
+  color: var(--ln-paper);
   border-radius: 0;
   padding: 4px 10px;
   letter-spacing: 0.1em;
 }
-html.style-liner.style-liner:root .article__date { color: #5c5649; }
+html.style-liner.style-liner:root .article__date { color: var(--ln-muted); }
 html.style-liner.style-liner:root .article__title {
   font-weight: 400;
   font-size: clamp(2.5rem, 6vw, 4.75rem);
@@ -79,13 +136,13 @@ html.style-liner.style-liner:root .article__title {
   text-transform: uppercase;
   background: none;
   -webkit-text-fill-color: currentColor;
-  color: #13302f;
+  color: var(--ln-ink);
 }
 html.style-liner.style-liner:root .article__subtitle {
   margin: 0;
   max-width: 640px;
   font-size: 1.25rem;
-  color: #2c403f;
+  color: var(--ln-ink-soft);
 }
 
 html.style-liner.style-liner:root .article h2 {
@@ -95,13 +152,13 @@ html.style-liner.style-liner:root .article h2 {
   line-height: 1;
 }
 
-/* The deck: a record sleeve on paper */
+/* The deck: a record sleeve, printed on paper in both modes */
 html.style-liner.style-liner:root .deck-card {
-  border: 1.5px solid #13302f;
+  border: 1.5px solid var(--ln-rule-strong);
   border-radius: 0;
   background: #f2ece0;
 }
-html.style-liner.style-liner:root .deck-card:hover { box-shadow: 8px 8px 0 #13302f; }
+html.style-liner.style-liner:root .deck-card:hover { box-shadow: 8px 8px 0 var(--ln-rule-strong); }
 html.style-liner.style-liner:root .deck-card__frame { aspect-ratio: 16 / 9; background: #f2ece0; overflow: hidden; }
 html.style-liner.style-liner:root .deck-card__image { display: none; }
 html.style-liner.style-liner:root .deck-card__cover { top: auto; bottom: 10%; width: 56%; gap: 2cqw; }
@@ -135,19 +192,19 @@ html.style-liner.style-liner:root .deck-card__cta { color: #ffb08c; font-weight:
 
 /* Booking prompt */
 html.style-liner.style-liner:root .talk-book {
-  border: 1.5px solid #13302f;
+  border: 1.5px solid var(--ln-rule-strong);
   border-radius: 0;
-  background: #e9e1d1;
+  background: var(--ln-sleeve);
 }
 html.style-liner.style-liner:root .talk-book__text h2 { font-size: 1.75rem; }
-html.style-liner.style-liner:root .talk-book__text p { color: #2c403f; }
+html.style-liner.style-liner:root .talk-book__text p { color: var(--ln-ink-soft); }
 html.style-liner.style-liner:root .talk-book__button {
   display: inline-flex;
   align-items: center;
   min-height: 52px;
   padding: 0 28px;
-  background: #13302f;
-  color: #f2ece0;
+  background: var(--ln-ink);
+  color: var(--ln-paper);
   font-weight: 700;
 }
 html.style-liner.style-liner:root .talk-book__button::after { content: '→'; margin-left: 10px; }
@@ -168,12 +225,12 @@ html.style-liner.style-liner:root .talk-section h2::after {
   font-family: var(--font-mono);
   font-size: var(--text-sm);
   letter-spacing: 0.12em;
-  color: #006a70;
+  color: var(--ln-accent-text);
 }
 html.style-liner.style-liner:root .talk-acts {
   gap: 0;
   counter-reset: track;
-  border-top: 1.5px solid #13302f;
+  border-top: 1.5px solid var(--ln-rule-strong);
 }
 html.style-liner.style-liner:root .talk-acts li {
   counter-increment: track;
@@ -182,10 +239,10 @@ html.style-liner.style-liner:root .talk-acts li {
   column-gap: var(--space-4);
   padding: var(--space-6) 0;
   border: 0;
-  border-bottom: 1px solid #c9c0ad;
+  border-bottom: 1px solid var(--ln-rule);
   border-radius: 0;
   background: transparent;
-  color: #2c403f;
+  color: var(--ln-ink-soft);
   line-height: 1.65;
 }
 html.style-liner.style-liner:root .talk-acts li::before {
@@ -200,64 +257,64 @@ html.style-liner.style-liner:root .talk-acts li::before {
 html.style-liner.style-liner:root .talk-acts strong {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #13302f;
+  color: var(--ln-ink);
   margin-bottom: var(--space-2);
 }
 html.style-liner.style-liner:root .talk-more {
   margin-top: var(--space-6);
   font-family: var(--font-mono);
   font-size: 0.875rem;
-  color: #4f4a3f;
+  color: var(--ln-proof);
 }
 
 /* ---------- Spotify case study extras ---------- */
 html.style-liner.style-liner:root .deck-switcher { justify-content: flex-start; }
 html.style-liner.style-liner:root .deck-switcher__tab {
-  border: 1.5px solid #13302f;
+  border: 1.5px solid var(--ln-rule-strong);
   border-radius: 0;
-  background: #f8f4ec;
-  color: #13302f;
+  background: var(--ln-card);
+  color: var(--ln-ink);
 }
 html.style-liner.style-liner:root .deck-switcher__tab.is-active {
-  background: #13302f;
-  border-color: #13302f;
-  color: #f2ece0;
+  background: var(--ln-ink);
+  border-color: var(--ln-ink);
+  color: var(--ln-paper);
   box-shadow: none;
 }
-html.style-liner.style-liner:root .deck-switcher__tab.is-active .deck-switcher__icon { color: #ffb08c; }
-html.style-liner.style-liner:root .deck-switcher__tab.is-active .deck-switcher__sublabel { color: #d6d0c3; }
+html.style-liner.style-liner:root .deck-switcher__tab.is-active .deck-switcher__icon { color: var(--ln-paper); }
+html.style-liner.style-liner:root .deck-switcher__tab.is-active .deck-switcher__sublabel { color: var(--ln-paper); }
 html.style-liner.style-liner:root .deck-switcher__label { font-family: var(--font-body); font-weight: 700; }
 html.style-liner.style-liner:root .presentation-embed {
-  border: 1.5px solid #13302f;
+  border: 1.5px solid var(--ln-rule-strong);
   border-radius: 0;
   box-shadow: none;
 }
-html.style-liner.style-liner:root .presentation-embed__hint { background: #e9e1d1; border-top: 1.5px solid #13302f; color: #4f4a3f; }
+html.style-liner.style-liner:root .presentation-embed__hint { background: var(--ln-sleeve); border-top: 1.5px solid var(--ln-rule-strong); color: var(--ln-proof); }
 
 html.style-liner.style-liner:root .further-reading__title { font-size: clamp(2rem, 4vw, 2.75rem); text-align: left; }
-html.style-liner.style-liner:root .further-reading__intro { text-align: left; margin-left: 0; color: #2c403f; }
+html.style-liner.style-liner:root .further-reading__intro { text-align: left; margin-left: 0; color: var(--ln-ink-soft); }
 html.style-liner.style-liner:root .reading-card {
   border-radius: 0;
-  border: 1px solid #c9c0ad;
-  background: #f8f4ec;
+  border: 1px solid var(--ln-rule);
+  background: var(--ln-card);
 }
-html.style-liner.style-liner:root .reading-card:hover { border-color: #13302f; box-shadow: 6px 6px 0 #13302f; }
-html.style-liner.style-liner:root .reading-card--multi:hover { border-color: #c9c0ad; box-shadow: none; }
-html.style-liner.style-liner:root .reading-card__icon { background: #13302f; color: #ffb08c; border-radius: 0; }
+html.style-liner.style-liner:root .reading-card:hover { border-color: var(--ln-rule-strong); box-shadow: 6px 6px 0 var(--ln-rule-strong); }
+html.style-liner.style-liner:root .reading-card--multi:hover { border-color: var(--ln-rule); box-shadow: none; }
+html.style-liner.style-liner:root .reading-card__icon { background: var(--ln-ink); color: var(--ln-paper); border-radius: 0; }
 html.style-liner.style-liner:root .reading-card__title { font-family: var(--font-body); font-weight: 700; font-size: 1.0625rem; }
-html.style-liner.style-liner:root .reading-card__description { color: #2c403f; }
-html.style-liner.style-liner:root .reading-card__tag { background: #13302f; color: #f2ece0; border-radius: 0; letter-spacing: 0.08em; text-transform: uppercase; }
-html.style-liner.style-liner:root .reading-card__link { border-radius: 0; background: #f2ece0; }
+html.style-liner.style-liner:root .reading-card__description { color: var(--ln-ink-soft); }
+html.style-liner.style-liner:root .reading-card__tag { background: var(--ln-ink); color: var(--ln-paper); border-radius: 0; letter-spacing: 0.08em; text-transform: uppercase; }
+html.style-liner.style-liner:root .reading-card__link { border-radius: 0; background: var(--ln-paper); }
 
 html.style-liner.style-liner:root .questions-cta {
-  background: #13302f;
+  background: var(--ln-band);
   border: 0;
   border-radius: 0;
-  color: #f2ece0;
+  color: var(--ln-band-ink);
 }
 html.style-liner.style-liner:root .questions-cta::before { display: none; }
-html.style-liner.style-liner:root .questions-cta__title { color: #f2ece0; font-size: clamp(2rem, 4vw, 2.75rem); }
-html.style-liner.style-liner:root .questions-cta__text { color: #d6d0c3; }
+html.style-liner.style-liner:root .questions-cta__title { color: var(--ln-band-ink); font-size: clamp(2rem, 4vw, 2.75rem); }
+html.style-liner.style-liner:root .questions-cta__text { color: var(--ln-band-soft); }
 html.style-liner.style-liner:root .questions-cta__link {
   background: #ff6a2b;
   color: #13302f;
@@ -266,4 +323,4 @@ html.style-liner.style-liner:root .questions-cta__link {
   font-weight: 700;
 }
 html.style-liner.style-liner:root .questions-cta__link:hover { background: #f2ece0; color: #13302f; box-shadow: none; }
-html.style-liner.style-liner:root .article__footer-link { border-radius: 999px; border: 1.5px solid #13302f; color: #13302f; }
+html.style-liner.style-liner:root .article__footer-link { border-radius: 999px; border: 1.5px solid var(--ln-rule-strong); color: var(--ln-ink); }
