@@ -1,6 +1,6 @@
 ---
-title: "How I Work Right Now: Agent Seats, a Work Registry, and Two Sonos Fives"
-description: "A look at my actual daily setup: four Claude Ultra seats, a work registry that passes items between agents and humans like a hot potato, GCP for CI and deploys, two MacBooks and local simulators for iOS, the one piece still missing, and the music, coffee and burritos underneath it all."
+title: "A Field Guide to Wrangling AI*"
+description: "How I actually work with AI agents: governance that sets how far agents can go alone, registries that pass work between agents and humans, the setups behind it, and why my job is the novel, the ambiguous and human judgement."
 publishedAt: 2026-12-05
 tags:
   - AI Agents
@@ -8,6 +8,11 @@ tags:
   - Engineering Leadership
   - Multi-Agent Systems
 draft: false
+related:
+  - title: Decisioning Scales with Energy (talk)
+    href: /work/decisioning-scales-with-energy/
+  - title: Five Layers of Defense for AI Agents (talk)
+    href: /work/five-layer-defense/
 ---
 
 import WorkdaySystemDiagram from '../../components/WorkdaySystemDiagram.astro';
@@ -19,6 +24,12 @@ People keep asking what my day actually looks like now that most of my engineeri
 
 <WorkdaySystemDiagram />
 
+## My job in the system
+
+Everything in that diagram exists so I can spend my energy where it counts: on the novel, the new and the ambiguous. That's the core idea of my talk [Decisioning Scales with Energy](/work/decisioning-scales-with-energy/). Every decision costs energy, so you route each one to the cheapest decider that's good enough. Rules and agents take the routine ones. The decisions no rule covers yet come to me.
+
+When they do, the agents bring the evidence and the context with them, so I'm judging, not digging. That's the whole job: connecting agents to human judgement. It's also why the top of the diagram is me, a playlist and something to eat. A well-fed human in a good headspace makes better calls.
+
 ## The pieces
 
 **Agent seats.** I run four Anthropic Claude Ultra accounts at $200 a month each. Four seats means four Claude Code sessions working in parallel, each with its own persona and context, so a planner, a builder and a reviewer aren't sharing (and polluting) one context window. Next to those, Grok Bot works as an orchestrator: it spins up agents in the Cursor IDE to build features, run code reviews and fix bugs. Google Antigravity is my second agentic IDE, for when I want a different model's take on a problem.
@@ -26,6 +37,8 @@ People keep asking what my day actually looks like now that most of my engineeri
 **GCP.** Every pull request on the backend triggers Cloud Build, which fans the test suite out across Linux Docker containers. GCP is also where verified work deploys.
 
 **Two MacBooks and local iOS simulators.** The iOS app needs real compile and test cycles on real hardware. The simulators run locally on the MacBooks, so agents can check a UI change without a device in hand. Two machines means one can be building or running simulators while the other is on a different branch.
+
+**Not every setup looks like this.** Everything above is the setup for the company where I run product and engineering. For consulting and personal projects I run a single Mac mini. For smaller personal projects, like this website, it's a MacBook and my phone on a single Claude Pro account. The tabs in the diagram switch between them.
 
 **The fuel.** Two Sonos Five speakers running a Spotify playlist (it's in the diagram, press play), plus Brazilian coffee and Mexican burritos. Not technically part of the system, but definitely part of the workday. If this post helped, you can [buy me a coffee, or a burrito](https://buymeacoffee.com/mulloymorrow).
 
@@ -40,7 +53,7 @@ The rule I care most about: **a work item isn't allowed to start until it says w
 A few things I've learned running it this way:
 
 - **Separate the personas.** A reviewer agent that shares context with the builder agent mostly agrees with it. Giving each stage its own seat and its own context is what makes review worth anything.
-- **Break work down early.** Big items stall. Splitting them into child items small enough for one session to finish is what keeps four seats busy instead of four seats waiting.
+- **Break work down early.** Big items stall. Splitting them into child items small enough for one session to finish is what keeps four seats busy instead of four seats waiting. It's also what lets me split work across five separate AI accounts, often on completely different LLM providers: Claude, Cursor with Grok Bot, Codex.
 - **Keep humans on the irreversible steps.** Agents brainstorm, plan, build, test and review. I approve plans, read the reviews and merge. Deploys follow the plan that was approved, not whatever the last agent thought was a good idea.
 - **Close the loop.** The last stage is measuring whether the outcome happened. When it didn't, that's not a failure of the system; it's the next work item.
 
@@ -54,7 +67,7 @@ Governance also includes a shared skills repository. Every agent has access to i
 
 Design systems sit in the same layer. They codify the design of anything user-facing, so an agent building a screen has a spec to build to, and the design review step has a spec to check against.
 
-The same idea runs through a second registry, for legal work. It tracks which legal decisions need to be made and what evidence has to be gathered before each one can be made. But it gates what reaches the end consumer, a deployment or a release, not what gets built. Legal shapes the design from the start, including the copy and how consent works. If we made building wait on legal evidence, though, we'd hit a catch-22: often the evidence a legal decision needs only exists once something has been built.
+The same idea runs through a second registry, for legal work. It tracks which legal decisions need to be made and what evidence has to be gathered before each one can be made. But it gates what reaches the end consumer, a deployment or a release, not what gets built. Legal shapes the design from the start, including the copy and how consent works.
 
 ## What's missing
 
@@ -62,8 +75,10 @@ A good local LLM. Everything in the agent column today is a hosted model. I'd li
 
 ## What it costs
 
-The Claude seats are $800 a month. Add GCP usage and two laptops I already owned, and it's still a small fraction of what one engineer costs. The expensive part isn't the subscriptions. It's the discipline of writing down outcomes and verification before anything gets built, and that part costs the same whether the work goes to an agent or a person.
+On the company setup, the Claude seats are $800 a month. Add GCP usage and two laptops I already owned, and it's still a small fraction of what one engineer costs. The expensive part isn't the subscriptions. It's the discipline of writing down outcomes and verification before anything gets built, and that part costs the same whether the work goes to an agent or a person.
 
 ---
 
 *If you're building something similar, or want to talk through how this could work on your team, I'm happy to compare notes. Find me on [LinkedIn](https://linkedin.com/in/mulloymorrow) or through my [consulting page](/consulting).*
+
+<p class="footnote"><small>* And avoid the doomsday apocalypse.</small></p>

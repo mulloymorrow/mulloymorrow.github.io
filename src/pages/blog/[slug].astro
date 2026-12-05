@@ -122,9 +122,9 @@ const articleSchema = {
       <div class="blog-post__related">
         <h2>Also read</h2>
         <ul>
-          {standaloneEssays.map((essay) => (
-            <li><a href={essay.slug}>{essay.title}</a></li>
-          ))}
+          {post.data.related
+            ? post.data.related.map((link) => <li><a href={link.href}>{link.title}</a></li>)
+            : standaloneEssays.map((essay) => <li><a href={essay.slug}>{essay.title}</a></li>)}
         </ul>
       </div>
       <div class="blog-post__nav">
