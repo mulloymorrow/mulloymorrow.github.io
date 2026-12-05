@@ -92,7 +92,7 @@ const featured = [...standaloneEssays].sort(
     margin: var(--space-8) auto 0;
     padding: var(--space-3) var(--space-5);
     background: var(--color-accent);
-    color: white;
+    color: var(--color-bg-primary);
     font-weight: 600;
     font-size: var(--text-sm);
     border-radius: var(--radius-md);
@@ -112,7 +112,14 @@ const featured = [...standaloneEssays].sort(
   .writing__all:hover {
     background: var(--color-accent-dim);
     transform: translateX(4px);
-    color: white;
+    color: var(--color-bg-primary);
+  }
+
+  /* Warm theme: the orange accent is too light for text on it, so use ink. */
+  :global(html.theme-warm) .writing__all,
+  :global(html.theme-warm) .writing__all:hover {
+    background: var(--color-text-primary);
+    color: #ffffff;
   }
 
   @media (max-width: 768px) {

@@ -43,12 +43,6 @@
     isExpanded = false;
   }
   
-  function handleCardKeydown(event: KeyboardEvent) {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      toggle();
-    }
-  }
   
   // Global escape key handler
   function handleGlobalKeydown(event: KeyboardEvent) {
@@ -116,13 +110,13 @@
 {/if}
 
 <div class="project-card" class:expanded={isExpanded} class:featured={project.featured}>
+  <!-- Clicking anywhere on the card toggles it for mouse users; keyboard and
+       screen-reader users get the real button at the bottom. -->
+  <!-- svelte-ignore a11y_click_events_have_key_events -->
+  <!-- svelte-ignore a11y_no_static_element_interactions -->
   <div 
     class="project-content"
-    role="button"
-    tabindex="0"
     on:click={toggle}
-    on:keydown={handleCardKeydown}
-    aria-expanded={isExpanded}
   >
     <div class="project-header">
       {#if project.logo}
@@ -321,8 +315,15 @@
       </div>
     {/if}
     
-    <div class="project-expand">
+    <button
+      type="button"
+      class="project-expand"
+      aria-expanded={isExpanded}
+      aria-label={isExpanded ? `Hide details for ${project.title}` : `Show details for ${project.title}`}
+      on:click|stopPropagation={toggle}
+    >
       <svg 
+        aria-hidden="true"
         class="expand-icon" 
         class:rotated={isExpanded}
         xmlns="http://www.w3.org/2000/svg" 
@@ -335,7 +336,7 @@
       >
         <path d="M6 9l6 6 6-6"/>
       </svg>
-    </div>
+    </button>
   </div>
 </div>
 
@@ -764,6 +765,11 @@
   }
   
   .project-expand {
+    width: 100%;
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
     display: flex;
     justify-content: center;
     margin-top: auto;

@@ -33,7 +33,7 @@
       budget: 55,
       budgetLabel: 'Medium',
       note: 'Structurally incapable of producing unsourced substantive content.',
-      color: '#6366f1',
+      color: '#4f46e5',
       ink: '#ffffff',
     },
     {
@@ -55,7 +55,7 @@
       budget: 38,
       budgetLabel: 'Baseline',
       note: 'Expert edits are the primary eval signal — more reliable than user thumbs-up.',
-      color: '#8b5cf6',
+      color: '#7c3aed',
       ink: '#ffffff',
     },
   ];

@@ -1,17 +1,40 @@
 ---
-// Fonts and the pre-paint style switch for pages that offer the Liner notes style.
+// Fonts and the pre-paint look for pages that offer the Liner notes style.
 // Use inside a page's head slot: <LinerHead slot="head" />
+//
+// Style:  Liner notes (default) or Classic, saved as 'site-style'.
+// Mode:   a saved 'site-theme' (set by the sun/moon switch) wins; otherwise
+//         Liner notes follows the visitor's system (paper by day, dark at night),
+//         and Classic keeps its usual dark default.
 ---
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <script is:inline>
   (function () {
-    var style = 'liner';
-    try {
-      var saved = localStorage.getItem('site-style') || localStorage.getItem('consulting-style');
-      if (saved === 'classic') style = 'classic';
-    } catch (e) {}
-    if (style === 'liner') document.documentElement.classList.add('style-liner');
+    var html = document.documentElement;
+    var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    function read(key) {
+      try { return localStorage.getItem(key); } catch (e) { return null; }
+    }
+    function apply() {
+      var style = read('site-style') || read('consulting-style');
+      var liner = style !== 'classic';
+      var saved = read('site-theme');
+      var dark;
+      if (saved === 'light' || saved === 'dark') dark = saved === 'dark';
+      else if (liner) dark = !!(media && media.matches);
+      else dark = true;
+      html.classList.toggle('style-liner', liner);
+      html.classList.toggle('theme-warm', !dark);
+      window.__themeLocked = true;
+    }
+    window.__applySiteLook = apply;
+    apply();
+    if (media) {
+      var onChange = function () { if (!read('site-theme')) apply(); };
+      if (media.addEventListener) media.addEventListener('change', onChange);
+      else if (media.addListener) media.addListener(onChange);
+    }
   })();
 </script>

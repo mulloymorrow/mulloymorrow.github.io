@@ -26,6 +26,14 @@
     }
     applyTheme(theme);
     mounted = true;
+
+    // Keep the icon right when something else changes the mode
+    // (the visitor's system switching to dark at night, or the Style switch).
+    const observer = new MutationObserver(() => {
+      theme = document.documentElement.classList.contains('theme-warm') ? 'light' : 'dark';
+    });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    return () => observer.disconnect();
   });
 
   function toggle() {

@@ -64,7 +64,7 @@ const offerings = [
     help: 'I work with leaders on causal metrics and experimentation so AI and personalization investments can be judged by long-term business impact, not just short-term engagement.',
     proof: 'At Spotify I created the User-LTV metric, adopted company-wide as the north star for long-term causal impact (Investor Day 2022). The Home personalization work drove a $10M/month lift in user margins, a 26% boost in discovery, and a $4M/year cost cut.',
   },
-];
+] as const;
 ---
 
 <Layout title={title} description={description} canonicalUrl={canonicalUrl}>
@@ -122,8 +122,8 @@ const offerings = [
       <h2 id="talk-heading" class="consulting__section-title">Featured talks</h2>
       <div class="talk-card">
         <a class="talk-card__image" href="/work/decisioning-scales-with-energy/">
-          <img src="/images/decisioning/paths-fan.png" alt="" width="1600" height="900" loading="lazy" />
-          <span class="sleeve" aria-hidden="true">
+          <img src="/images/decisioning/paths-fan.png" alt="Decisioning Scales with Energy talk" width="1600" height="900" loading="lazy" />
+          <span class="sleeve">
             <span class="sleeve__disc sleeve__disc--orange" style="left:10%;top:14%;width:46%"></span>
             <span class="sleeve__disc sleeve__disc--teal" style="left:30%;top:14%;width:46%"></span>
             <span class="sleeve__disc sleeve__disc--orange" style="left:50%;top:14%;width:40%"></span>
@@ -144,8 +144,8 @@ const offerings = [
       </div>
       <div class="talk-card">
         <a class="talk-card__image" href="/work/five-layer-defense/">
-          <img src="/images/five-layer/layers-stack.png" alt="" width="1600" height="900" loading="lazy" />
-          <span class="sleeve" aria-hidden="true">
+          <img src="/images/five-layer/layers-stack.png" alt="Five Layers of Defense for AI Agents talk" width="1600" height="900" loading="lazy" />
+          <span class="sleeve">
             <span class="sleeve__bar" style="left:12%;right:12%;top:10%"></span>
             <span class="sleeve__bar" style="left:16%;right:16%;top:22%"></span>
             <span class="sleeve__bar sleeve__bar--hot" style="left:20%;right:20%;top:34%"></span>
@@ -168,8 +168,8 @@ const offerings = [
       </div>
       <div class="talk-card">
         <a class="talk-card__image" href="/work/spotify-presentation/">
-          <img src="/images/spotify/talk-card.png" alt="" width="1600" height="900" loading="lazy" />
-          <span class="sleeve" aria-hidden="true">
+          <img src="/images/spotify/talk-card.png" alt="Reinventing Spotify’s Discovery talk" width="1600" height="900" loading="lazy" />
+          <span class="sleeve">
             <span class="sleeve__disc sleeve__disc--teal" style="left:18%;top:8%;width:64%"></span>
             <span class="sleeve__ring" style="left:30%;top:20%;width:40%"></span>
             <span class="sleeve__dot" style="left:44%;top:34%;width:12%"></span>
@@ -308,14 +308,14 @@ const offerings = [
     display: inline-block;
     padding: 12px 26px;
     border-radius: 999px;
-    background: #F04A22;
+    background: #c9361a;
     color: #ffffff;
     font-weight: 600;
     text-decoration: none;
   }
 
   .consulting__chat:hover {
-    background: #d63d18;
+    background: #b03314;
   }
 
   .booking-dialog { position: fixed; inset: 0; margin: auto; width: min(1100px, calc(100vw - 32px)); height: min(820px, calc(100dvh - 32px)); max-width: none; max-height: none; padding: 0; border: 0; border-radius: 16px; background: #ffffff; color: #1f2937; color-scheme: light; overflow: hidden; box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45); }
@@ -569,7 +569,7 @@ const offerings = [
   .liner-credits { display: none; }
 
   /* ---------- Liner notes style (shared tokens live in src/styles/liner.css) ---------- */
-  :global(html.style-liner) .breadcrumb a { color: var(--color-text-primary); }
+  :global(html.style-liner) .breadcrumb a { color: var(--color-text-primary); text-decoration: underline; text-underline-offset: 3px; }
 
   /* Header: copy left, record sleeve right */
   :global(html.style-liner) .consulting__header {
@@ -589,7 +589,7 @@ const offerings = [
     position: relative;
     aspect-ratio: 1;
     background: #e9e1d1;
-    border: 1.5px solid #13302f;
+    border: 1.5px solid var(--ln-rule-strong);
     overflow: hidden;
   }
   .liner-art__disc { position: absolute; aspect-ratio: 1; border-radius: 50%; mix-blend-mode: multiply; }
@@ -608,22 +608,23 @@ const offerings = [
     letter-spacing: -0.01em;
     background: none;
     -webkit-text-fill-color: currentColor;
-    color: #13302f;
+    color: var(--ln-ink);
   }
   :global(html.style-liner) .consulting__hl {
     background: #ff6a2b;
+    color: #13302f;
     padding: 0 0.12em;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
   }
-  :global(html.style-liner) .consulting__lede { font-size: 1.25rem; color: #2c403f; max-width: 600px; }
+  :global(html.style-liner) .consulting__lede { font-size: 1.25rem; color: var(--ln-ink-soft); max-width: 600px; }
   :global(html.style-liner) .consulting__chat {
     display: inline-flex;
     align-items: center;
     min-height: 52px;
     padding: 0 30px;
-    background: #13302f;
-    color: #f2ece0;
+    background: var(--ln-ink);
+    color: var(--ln-paper);
     font-weight: 700;
     font-size: 1.05rem;
   }
@@ -643,8 +644,8 @@ const offerings = [
     width: 100%;
     margin: var(--space-12) 0;
     padding: var(--space-16) max(32px, calc((100% - 1136px) / 2));
-    background: #13302f;
-    color: #f2ece0;
+    background: var(--ln-band);
+    color: var(--ln-band-ink);
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: var(--space-8);
@@ -652,7 +653,7 @@ const offerings = [
   }
   :global(html.style-liner) .consulting__talk .consulting__section-title {
     grid-column: 1 / -1;
-    color: #f2ece0;
+    color: var(--ln-band-ink);
     margin: 0;
     display: flex;
     flex-wrap: wrap;
@@ -665,7 +666,7 @@ const offerings = [
     font-family: var(--font-mono);
     font-size: var(--text-sm);
     letter-spacing: 0.12em;
-    color: #ffb08c;
+    color: var(--ln-band-accent);
   }
   :global(html.style-liner) .talk-card {
     grid-template-columns: 1fr;
@@ -702,26 +703,26 @@ const offerings = [
     font-size: var(--text-xs);
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #ffb08c;
+    color: var(--ln-band-accent);
   }
-  :global(html.style-liner) .talk-card__title { font-family: var(--font-body); font-size: 1.375rem; color: #f2ece0; }
-  :global(html.style-liner) .talk-card__text { color: #d6d0c3; }
-  :global(html.style-liner) .talk-card__links { color: #d6d0c3; }
-  :global(html.style-liner) .talk-card__links a { color: #ffb08c; font-weight: 700; }
-  :global(html.style-liner) .talk-card__links a:hover { color: #f2ece0; }
+  :global(html.style-liner) .talk-card__title { font-family: var(--font-body); font-size: 1.375rem; color: var(--ln-band-ink); }
+  :global(html.style-liner) .talk-card__text { color: var(--ln-band-soft); }
+  :global(html.style-liner) .talk-card__links { color: var(--ln-band-soft); }
+  :global(html.style-liner) .talk-card__links a { color: var(--ln-band-accent); font-weight: 700; }
+  :global(html.style-liner) .talk-card__links a:hover { color: var(--ln-band-ink); }
 
   /* Problems I help with: a numbered tracklist */
   :global(html.style-liner) .offerings {
     gap: 0;
     counter-reset: track;
-    border-top: 1.5px solid #13302f;
+    border-top: 1.5px solid var(--ln-rule-strong);
   }
   :global(html.style-liner) .offering {
     counter-increment: track;
     padding: var(--space-8) 0;
     background: transparent;
     border: 0;
-    border-bottom: 1px solid #c9c0ad;
+    border-bottom: 1px solid var(--ln-rule);
     border-radius: 0;
   }
   :global(html.style-liner) .offering__meta { flex-direction: column; align-items: flex-start; }
@@ -742,31 +743,31 @@ const offerings = [
     -webkit-text-stroke: 1px #13302f;
   }
   :global(html.style-liner) .offering__format {
-    background: #13302f;
-    color: #f2ece0;
+    background: var(--ln-ink);
+    color: var(--ln-paper);
     padding: 4px 10px;
     letter-spacing: 0.1em;
   }
-  :global(html.style-liner) .offering__problem { color: #2c403f; }
-  :global(html.style-liner) .offering__help { color: #13302f; font-weight: 500; }
+  :global(html.style-liner) .offering__problem { color: var(--ln-ink-soft); }
+  :global(html.style-liner) .offering__help { color: var(--ln-ink); font-weight: 500; }
   :global(html.style-liner) .offering__proof {
     font-family: var(--font-mono);
     font-size: 0.8125rem;
-    color: #4f4a3f;
-    border-top: 1px dashed #c9c0ad;
+    color: var(--ln-proof);
+    border-top: 1px dashed var(--ln-rule);
     padding-top: var(--space-3);
   }
   :global(html.style-liner) .offering :global(.consulting-visual) {
-    border: 1.5px solid #13302f;
+    border: 1.5px solid var(--ln-rule-strong);
   }
 
   /* Credits strip */
   :global(html.style-liner) .liner-credits {
     display: block;
     margin: var(--space-12) 0;
-    background: #e9e1d1;
-    border-top: 1.5px solid #13302f;
-    border-bottom: 1.5px solid #13302f;
+    background: var(--ln-sleeve);
+    border-top: 1.5px solid var(--ln-rule-strong);
+    border-bottom: 1.5px solid var(--ln-rule-strong);
   }
   .liner-credits__inner {
     display: flex;
@@ -784,7 +785,7 @@ const offerings = [
     font-size: var(--text-sm);
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #006a70;
+    color: var(--ln-accent-text);
   }
   .liner-credits__names {
     margin: 0;
@@ -794,12 +795,12 @@ const offerings = [
     font-family: var(--font-heading);
     font-size: 1.75rem;
     text-transform: uppercase;
-    color: #13302f;
+    color: var(--ln-ink);
   }
 
   :global(html.style-liner) .consulting__offerings,
   :global(html.style-liner) .consulting__booking { max-width: 1200px; }
-  :global(html.style-liner) .consulting__calendar { border: 1.5px solid #13302f; box-shadow: none; }
+  :global(html.style-liner) .consulting__calendar { border: 1.5px solid var(--ln-rule-strong); box-shadow: none; }
 
   @media (max-width: 768px) {
     :global(html.style-liner) .consulting__header { grid-template-columns: 1fr; row-gap: var(--space-4); padding-left: var(--space-5); padding-right: var(--space-5); }

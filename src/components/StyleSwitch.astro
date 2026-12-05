@@ -25,11 +25,12 @@ const { class: className = '' } = Astro.props;
       b.dataset.bound = '1';
       b.addEventListener('click', function () {
         var style = b.getAttribute('data-style');
-        html.classList.toggle('style-liner', style === 'liner');
         try {
           localStorage.setItem('site-style', style);
           localStorage.removeItem('consulting-style');
         } catch (e) {}
+        if (window.__applySiteLook) window.__applySiteLook();
+        else html.classList.toggle('style-liner', style === 'liner');
         sync();
       });
     });
