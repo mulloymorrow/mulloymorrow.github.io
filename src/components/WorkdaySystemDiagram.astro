@@ -10,7 +10,8 @@ type Node = { name: string; detail: string; count?: string; gap?: boolean };
 
 const seats: Node[] = [
   { name: 'Claude Ultra', count: '×4', detail: 'Four Anthropic accounts at $200/mo each. Parallel Claude Code sessions, each with its own persona and context.' },
-  { name: 'Grok Bot', detail: "xAI's Grok working alongside the Claude seats, a different model family for a different take." },
+  { name: 'Grok Bot', detail: 'Orchestrator. Spins up Cursor agents to build features, run code reviews and fix bugs.' },
+  { name: 'Cursor IDE', detail: 'Where the agents Grok Bot launches do the work: builds, code reviews, bug fixes.' },
   { name: 'Google Antigravity', detail: "Google's agentic IDE, a second opinion and a second pair of hands." },
   { name: 'Local LLM', gap: true, detail: "Still missing. I haven't found a local model setup good enough to put in the loop." },
 ];
