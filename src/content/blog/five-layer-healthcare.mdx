@@ -1,0 +1,46 @@
+---
+title: "Rabbit hole: the five layers in healthcare"
+description: "What changes when the five-layer pattern meets consumer health: the lines you can't cross, the emergencies you can't miss, and the two things the bot must never do."
+publishedAt: 2026-12-05
+tags:
+  - AI Safety
+  - Healthcare
+draft: false
+unlisted: true
+related:
+  - title: Five Layers of Defense for AI Agents (the main post)
+    href: /blog/five-layer-defense-framework/
+  - title: The talk and slides
+    href: /work/five-layer-defense/
+---
+
+A side trip from [Five Layers of Defense for AI Agents](/blog/five-layer-defense-framework/). This is the health version, using a pregnancy and new-parent app as the example, because it exercises every layer hard.
+
+## The lines you can't cross
+
+Health has more than one line, and they stack.
+
+- **Medical devices.** Software that diagnoses or drives a treatment decision for a specific person can count as a medical device in the FDA's eyes. The usual exemption for decision-support tools assumes a clinician reviews the output. A consumer app has no clinician in that loop, so it can't lean on the exemption.
+- **Practicing medicine.** States reserve that for licensed clinicians. Someone licensed has to stand behind anything that crosses from education into care.
+- **AI disclosure.** California's AB 3030 requires AI-written patient messages about clinical information to say they're AI-generated and tell people how to reach a human, unless a licensed provider reviewed the message first. The expert review layer doubles as a compliance path.
+- **Privacy.** HIPAA where it applies, and the FTC everywhere else, since many consumer health apps aren't covered by HIPAA.
+
+So the posture is education and triage with a handoff. Never diagnosis, never treatment.
+
+## Two things the bot never does
+
+In the automated path it never names a diagnosis ("this sounds like mastitis") and never gives a specific dose ("take 1,000 mg every six hours"). I don't leave those to the prompt. The output format has fields that must be false, and an answer that breaks them is rejected before anyone sees it.
+
+## The failure unique to health
+
+Every industry worries about saying something wrong. Health has a worse version: saying nothing is wrong when something is. "It's probably nothing" and "you don't need the ER" are banned outright. When the system isn't sure, it sends people toward care, not away from it.
+
+## Emergencies
+
+The router's rules come from the clinical warning signs for pregnancy and postpartum: a severe headache with vision changes, chest pain, heavy bleeding, thoughts of self-harm. When one fires, the model doesn't decide anything. It writes a calm sentence around a decision that's already made: call 911 or labor and delivery, here's what to tell them.
+
+Two signals get special handling. Self-harm routes to the 988 crisis line and postpartum support. Signs of domestic violence route to the national hotline in a way that doesn't make the phone screen itself dangerous if someone is watching it.
+
+## Drug questions
+
+"Is this medication safe while breastfeeding?" is the most common hard question. The library leans on references built for exactly this (LactMed, MotherToBaby). The answer explains what they say in general terms, says plainly that it depends on the person, and offers a clinician. In pregnancy the handoff isn't optional.

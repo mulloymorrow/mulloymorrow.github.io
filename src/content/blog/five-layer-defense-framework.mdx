@@ -11,6 +11,8 @@ draft: false
 related:
   - title: Five Layers of Defense for AI Agents (talk)
     href: /work/five-layer-defense/
+  - title: The slides
+    href: https://claude.ai/artifact/GStUKh6n8uPxDTwgA8y8Uw
   - title: A Field Guide to Wrangling AI
     href: /blog/how-i-work/
 ---
@@ -20,7 +22,7 @@ import IndustryFlowDiagram from '../../components/IndustryFlowDiagram.svelte';
 
 > **The short version.** An AI agent you can defend in a regulated industry isn't a chatbot with a safety filter bolted on. It's five layers, each one assuming the others will sometimes fail. The most important layer is the dullest: a rules-based router that decides what kind of question just came in, before any model writes a word. The same five layers work for health questions, and they carry over to legal and financial advice with only the content swapped out.
 
-I spend a lot of time on AI products where a wrong answer can hurt someone. This is the pattern I keep coming back to. There's also a [talk version with slides](/work/five-layer-defense/).
+I spend a lot of time on AI products where a wrong answer can hurt someone. This is the pattern I keep coming back to. It's also a [talk](/work/five-layer-defense/), and you can [flip through the slides](https://claude.ai/artifact/GStUKh6n8uPxDTwgA8y8Uw).
 
 ## Three questions that look alike
 
@@ -64,6 +66,8 @@ That's also where I spend most of the reliability budget: the router and the esc
 
 <IndustryFlowDiagram industry="healthcare" client:load />
 
+*Rabbit hole:* [the five layers in healthcare](/blog/five-layer-healthcare/), including the two things the bot never does and the failure that only health has.
+
 ## Same layers, different industries
 
 The structure stays the same across industries. What changes is the content: what counts as an emergency, what counts as a trustworthy source, who's licensed to take the handoff, and which regulator cares.
@@ -77,6 +81,8 @@ The structure stays the same across industries. What changes is the content: wha
 
 In every case the commitment is the same. The system stays on the education side of the line by itself, sends anything else to a licensed human, and never lets the model be the one who decides which side a question falls on.
 
+*Rabbit holes:* [the five layers in legal advice](/blog/five-layer-legal/) and [in financial advice](/blog/five-layer-financial/).
+
 ## Trade-offs I make on purpose
 
 - **Speed vs. grounding.** Streaming a raw model answer feels fast, but the safety check happens after someone has already read it. I classify first (well under a second), then either stream a casual reply or show a typing indicator while retrieval runs. Substantive content never streams ungrounded.
@@ -89,4 +95,6 @@ It doesn't make the product legal by itself. You still need the licensed people,
 
 That last part is the loop I care about most. Every hard case a licensed reviewer handles should leave a rule, a test or a better source behind, so the next person with the same question gets a fast, safe answer without waiting on a human.
 
-If you're building in one of these spaces and want to talk it through, the [talk page](/work/five-layer-defense/) has the slides and a way to book time with me.
+*Rabbit hole:* [what the agent is built from](/blog/agent-primitives/), the 18 building blocks underneath the five layers.
+
+If you're building in one of these spaces and want to talk it through, here are [the slides](https://claude.ai/artifact/GStUKh6n8uPxDTwgA8y8Uw), and the [talk page](/work/five-layer-defense/) has a way to book time with me.

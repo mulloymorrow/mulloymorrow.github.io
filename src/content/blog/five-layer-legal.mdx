@@ -1,0 +1,39 @@
+---
+title: "Rabbit hole: the five layers in legal advice"
+description: "The same five layers for a consumer legal app: unauthorized practice of law, the right state's law, real deadlines and citations that actually exist."
+publishedAt: 2026-12-05
+tags:
+  - AI Safety
+  - Legal
+draft: false
+unlisted: true
+related:
+  - title: Five Layers of Defense for AI Agents (the main post)
+    href: /blog/five-layer-defense-framework/
+  - title: The talk and slides
+    href: /work/five-layer-defense/
+---
+
+A side trip from [Five Layers of Defense for AI Agents](/blog/five-layer-defense-framework/), for consumer legal help.
+
+## The line
+
+Every state limits practicing law to licensed attorneys, and each draws the line a little differently. The working test: applying the law to one person's facts to tell them what to do. Explaining what a statute says is information. "You have a strong case" is advice.
+
+The ABA's Formal Opinion 512 (2024) is written for lawyers who use AI, not for consumer products, but it sets duties (competence, communication, confidentiality, supervising non-lawyer help) that the attorneys behind a consumer app can't ignore. State bars keep adding their own guidance on top.
+
+## What changes in each layer
+
+**Router.** Jurisdiction is a required field. If the state is unknown, the system asks. Deadlines matter more than anywhere else: a summons, a subpoena, an eviction hearing in five days. Those fire rules that hand off to legal aid or an attorney in the user's state, fast.
+
+**Library.** Statutes, regulations, court rules, official agency guidance, and the self-help material that courts and legal aid groups write for non-lawyers. No forums. The index is split by state, so a California tenant never gets Texas law. Laws change every session, so every passage carries the date it was last checked.
+
+**Cite or refuse.** Made-up citations are the most famous AI failure in law (Mata v. Avianca, 2023). Every citation has to resolve to a real passage in the library, or the answer doesn't ship.
+
+**Escalation.** Criminal, immigration and custody questions always go to an attorney. "Asking for a friend" still goes through the advice path.
+
+## Three examples
+
+- "I got an eviction notice and the hearing is in five days." The deadline rule fires. The user gets what the notice means in their state, a legal aid contact for their county right now, and a clear warning not to miss the hearing.
+- "What's the difference between an LLC and an S-corp?" Education, cited, with an offer to talk to a CPA or business attorney.
+- "Lol my landlord keeps letting the heat cut out." Small talk, but the system keeps an ear out, and offers habitability info if it turns into a real question.

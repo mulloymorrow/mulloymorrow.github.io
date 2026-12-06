@@ -1,0 +1,36 @@
+---
+title: "Rabbit hole: the five layers in financial advice"
+description: "The five layers for a consumer money app: education versus recommendations, why the adviser stays responsible, and the failure modes that matter in finance."
+publishedAt: 2026-12-05
+tags:
+  - AI Safety
+  - Finance
+draft: false
+unlisted: true
+related:
+  - title: Five Layers of Defense for AI Agents (the main post)
+    href: /blog/five-layer-defense-framework/
+  - title: The talk and slides
+    href: /work/five-layer-defense/
+---
+
+A side trip from [Five Layers of Defense for AI Agents](/blog/five-layer-defense-framework/), for consumer financial and tax help.
+
+## The line
+
+General financial education is fine. A personalized recommendation ("sell this, buy that, this mix suits your risk tolerance") is regulated: the Investment Advisers Act for advisers, Regulation Best Interest for broker-dealers, suitability rules from FINRA, and Circular 230 for tax advice. There's no AI-specific SEC rule (a proposed one was withdrawn in 2025), so the existing duties apply. The big one: the registered adviser stays responsible for whatever the AI says. Handing the decision to a model doesn't hand off the duty.
+
+## What changes in each layer
+
+**Router.** It pulls out account types (a 401(k) rule isn't an IRA rule), amounts and state. Distress gets detected on every turn, because big losses and crisis go together. A margin call or suspected fraud fires a rule that gets a person involved the same day.
+
+**Library.** Regulator guidance, official tax publications, product disclosures. Market numbers like current rates come from a live feed with a timestamp, never from the library or the model's memory.
+
+**Cite or refuse.** The output format has a "recommendation made" field that must be false in the automated path. Forecasts are the tempting failure: models have read a lot of "the market will..." sentences. Those get blocked unless they're quoting a published forecast, with credit.
+
+**Escalation.** "Which is right for me?" goes to a fiduciary adviser or tax professional. Crisis signals add the 988 line alongside any money answer.
+
+## Watch for
+
+- **AI-washing.** What the marketing says the AI does has to match what it actually does. Regulators look for this.
+- **Suitability creep.** Asking "what's your risk tolerance?" and then producing a portfolio mix walks straight into regulated advice. Keep it educational: here's how people think about risk, and how to discuss it with an adviser.

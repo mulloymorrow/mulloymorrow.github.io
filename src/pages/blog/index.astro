@@ -14,7 +14,7 @@ const canonicalUrl = new URL("/blog", Astro.site).toString();
 const philosophyPage = await getEntry('pages', 'philosophy');
 
 // Get all non-draft posts, sorted by date (newest first)
-const allPosts = await getCollection('blog', ({ data }) => !data.draft);
+const allPosts = await getCollection('blog', ({ data }) => !data.draft && !data.unlisted);
 const sortedPosts = allPosts.sort((a, b) => 
   b.data.publishedAt.getTime() - a.data.publishedAt.getTime()
 );

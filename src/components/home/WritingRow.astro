@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import { standaloneEssays } from '../../data/writing';
 
 // Newest three pieces across blog posts and standalone essays.
-const posts = (await getCollection('blog', ({ data }) => !data.draft)).map((p) => ({
+const posts = (await getCollection('blog', ({ data }) => !data.draft && !data.unlisted)).map((p) => ({
   title: p.data.title,
   description: p.data.description,
   slug: `/blog/${p.slug}/`,
