@@ -36,7 +36,7 @@ A Sunday evening, an empty week ahead, a **padel** court two taps away and no on
 
 When showing up is the easy thing, a **rhythm** forms. When the rhythm forms, the **community** grows, the courts fill, and the **loneliness number** starts moving the other way. The know-yourself layer and the activity layer finally talk to each other.
 
-I've spent **14 years** at **Spotify**, **Compass**, and **OfferUp** building **recommendation systems** on the activity side of that gap. I'm starting with the padel crew I play with in **Miami** because it's where I can feel the loop close every week. The **Surgeon General** equates loneliness to **15 cigarettes a day**; **racket sports** in community add nearly a **decade of life back**. I love building big ideas that do that math — **longer lives, vibrant communities**.
+I've spent **15+ years** at **Spotify**, **Compass**, and **OfferUp** building **recommendation systems** on the activity side of that gap. I'm starting with the padel crew I play with in **Miami** because it's where I can feel the loop close every week. The **Surgeon General** equates loneliness to **15 cigarettes a day**; **racket sports** in community add nearly a **decade of life back**. I love building big ideas that do that math — **longer lives, vibrant communities**.
 
 Inside the deck: the thesis, the product, what we've learned in beta, and the path forward. Request access below — I review every one personally and reply within 24 hours.`,
     summaryCollapsedParagraphs: 3,
