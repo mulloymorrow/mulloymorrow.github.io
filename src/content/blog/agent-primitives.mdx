@@ -1,0 +1,47 @@
+---
+title: "Rabbit hole: what the agent is built from"
+description: "The 18 building blocks underneath the five layers: twelve every production agent needs, and six that show up in regulated work."
+publishedAt: 2026-12-05
+tags:
+  - AI Agents
+  - Architecture
+draft: false
+unlisted: true
+related:
+  - title: Five Layers of Defense for AI Agents (the main post)
+    href: /blog/five-layer-defense-framework/
+  - title: The talk and slides
+    href: /work/five-layer-defense/
+---
+
+A side trip from [Five Layers of Defense for AI Agents](/blog/five-layer-defense-framework/). The five layers describe what the system does. This is what it's built from.
+
+## Twelve every production agent needs
+
+| | Building block | Why it matters |
+| --- | --- | --- |
+| 1 | A tool registry where every tool describes itself: inputs, outputs, side effects, permissions | The orchestrator can't make safe choices about tools it doesn't understand |
+| 2 | Permissions with trust tiers | Internal, partner and third-party tools shouldn't get the same access |
+| 3 | Workflow state and safe retries | A retry shouldn't send the same message or write the same record twice |
+| 4 | Session memory across turns | Multi-turn conversations need the orchestrator to own the state |
+| 5 | Token budgets | Cost per session is a product decision, not a surprise |
+| 6 | A typed event stream to the app | The UI can show thinking, tool calls and errors honestly |
+| 7 | Logging of every call | The audit trail regulators and incident reviews need |
+| 8 | Tests that ship with each tool | Invariants get checked tool by tool, not only end to end |
+| 9 | A per-session tool pool | A consumer agent shouldn't even see the admin tools |
+| 10 | Provenance on everything in the prompt | Citations only work if sources travel with the text |
+| 11 | Agent types | A patient-facing agent and a billing agent get different tools and rules |
+| 12 | Long-term memory with provenance and consent | Remembering things is only safe if you know where they came from |
+
+## Six that show up in regulated work
+
+| | Building block | What it means |
+| --- | --- | --- |
+| 13 | Read-only records, write by proposal | The agent can read the system of record, but anything it writes is a draft until a person signs off |
+| 14 | Capability tags with combination rules | Some tools are fine alone and dangerous together, like reading private data plus reading untrusted content plus sending data out |
+| 15 | A published "what this does and doesn't do" | A machine-checkable list that ties the guardrails to what marketing and filings claim |
+| 16 | Bounded changes | Model, prompt and library updates inside agreed limits ship. Anything outside them gets reviewed again |
+| 17 | Reconciling two sources of truth | When what the user said and what the record says disagree, show the gap instead of quietly picking one |
+| 18 | Rule-based overrides running alongside the model | Expert-written rules that replace the model's answer when they fire, like emergency warning signs |
+
+None of this is the content. A list of warning signs is something you load into number 18, not a building block of its own.

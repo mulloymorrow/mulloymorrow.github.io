@@ -4,7 +4,7 @@ import type { APIContext } from 'astro';
 import { standaloneEssays } from '../../data/writing';
 
 export async function GET(context: APIContext) {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  const posts = await getCollection('blog', ({ data }) => !data.draft && !data.unlisted);
 
   const items = [
     ...posts.map((post) => ({
