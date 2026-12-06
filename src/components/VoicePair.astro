@@ -1,0 +1,23 @@
+---
+// "The rigor" / "The human" lines for a project or role.
+interface Props { rigor?: string; human?: string }
+const { rigor, human } = Astro.props;
+---
+{(rigor || human) && (
+  <div class="voice-pair">
+    {rigor && (
+      <div class="voice-pair__row voice-pair__row--rigor">
+        <span class="voice-mark voice-mark--rigor" aria-hidden="true"></span>
+        <p class="voice-pair__label">The rigor</p>
+        <p class="voice-pair__text">{rigor}</p>
+      </div>
+    )}
+    {human && (
+      <div class="voice-pair__row voice-pair__row--human">
+        <span class="voice-mark voice-mark--human" aria-hidden="true"></span>
+        <p class="voice-pair__label">The human</p>
+        <p class="voice-pair__text">{human}</p>
+      </div>
+    )}
+  </div>
+)}

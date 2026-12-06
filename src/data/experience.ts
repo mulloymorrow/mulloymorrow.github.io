@@ -3,6 +3,8 @@
 export const experiences: any[] = [
   {
     company: "Trellis Health",
+    rigor: "A HIPAA-compliant agentic health assistant, a five-layer generative AI safety stack and Thompson Sampling personalization.",
+    human: "It books appointments, sets reminders and builds care cards for the whole family, and keeps their data in-house.",
     companyUrl: "https://www.jointrellishealth.com/",
     role: "Founding CTO",
     period: "August 2026 - Present",
@@ -22,6 +24,8 @@ export const experiences: any[] = [
   },
   {
     company: "Nalya.ai",
+    rigor: "A dual-signal compatibility model, plus Lumi, an agent that turns a text into a booked game.",
+    human: "It helps people find their people and actually show up together.",
     companyUrl: "https://nalya.ai",
     role: "Founder & AI Architect",
     period: "April 2025 - August 2026",
@@ -97,6 +101,8 @@ Inside the deck: the thesis, the product, what we've learned in beta, and the pa
   },
   {
     company: "Legal-Tech Joint Venture",
+    rigor: "Production agentic LLM/RAG systems over legal, environmental and medical records, built to HIPAA/HITECH.",
+    human: "It accelerated $24M in settlements for veterans in 6 months.",
     role: "Technical Co-founder & AI/Systems Lead",
     period: "2024",
     location: "Remote",
@@ -111,6 +117,8 @@ Inside the deck: the thesis, the product, what we've learned in beta, and the pa
   },
   {
     company: "Spotify",
+    rigor: "Two-tower, wide-and-deep and transformer recommenders for the feed where 95% of listening begins, across 600M+ users.",
+    human: "It helped listeners find music, podcasts and audiobooks they love: a 26% boost in discovery.",
     companyUrl: "https://spotify.com",
     role: "Group Manager / ML Personalization Lead",
     period: "February 2020 - February 2024",
@@ -182,6 +190,8 @@ Inside the deck: the thesis, the product, what we've learned in beta, and the pa
   },
   {
     company: "Compass Real Estate",
+    rigor: "Founded the New York and Seattle AI teams, built the early ML platform, and shipped search ranking gains.",
+    human: "It helped people searching for a home find the right listings faster.",
     companyUrl: "https://compass.com",
     role: "Staff ML Engineer / Founding MLE",
     period: "January 2019 - January 2020",
@@ -198,6 +208,8 @@ Inside the deck: the thesis, the product, what we've learned in beta, and the pa
   },
   {
     company: "OfferUp",
+    rigor: "Founded the data and ML teams and shipped 100+ ML products across ranking, NLP, vision and fraud detection.",
+    human: "It made buying and selling with neighbors safer and easier as GMV grew to $64B.",
     companyUrl: "https://offerup.com",
     role: "Founding ML Engineer / ML Lead",
     period: "July 2015 - August 2018",
@@ -214,6 +226,8 @@ Inside the deck: the thesis, the product, what we've learned in beta, and the pa
   },
   {
     company: "Porch Group",
+    rigor: "Unsupervised models of how service professionals work, used to optimize matching.",
+    human: "It connected homeowners with local electricians, plumbers and contractors who actually serve their area.",
     companyUrl: "https://porch.com",
     role: "Senior Data Scientist / ML Engineer",
     period: "September 2013 - August 2015",
@@ -231,6 +245,8 @@ Inside the deck: the thesis, the product, what we've learned in beta, and the pa
   },
   {
     company: "Opera Solutions",
+    rigor: "Production ML for healthcare fraud detection, built before modern frameworks existed.",
+    human: "It protected public healthcare dollars so they reach patients.",
     role: "Senior Machine Learning Specialist",
     period: "January 2012 - September 2013",
     summary: "Earlier experience as a Senior Machine Learning Specialist, before Porch, OfferUp, and later consumer and health work.",

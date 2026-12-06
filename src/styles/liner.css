@@ -664,3 +664,50 @@ html.style-liner.style-liner:root .section-title.glyph-head { justify-content: f
   html.style-liner.style-liner:root .talk-acts li:has(.glyph) { grid-template-columns: 3rem 2.5rem minmax(0, 1fr); column-gap: var(--space-3); }
   html.style-liner.style-liner:root .talk-acts li .glyph { width: 2.25rem; height: 2.25rem; }
 }
+
+/* ─────────────────────────────────────────────────────────────
+   Built to scale. Built to care: the rigor / human pair
+   Teal square = the rigor. Orange disc = the human.
+   ───────────────────────────────────────────────────────────── */
+:root.style-liner { --voice-rigor: #00838a; --voice-rigor-text: #5fc4c8; --voice-human: #ff6a2b; --voice-human-text: #ffb08c; }
+:root.style-liner.theme-warm { --voice-rigor: #00838a; --voice-rigor-text: #006a70; --voice-human: #ff6a2b; --voice-human-text: #a63c0e; }
+:root.style-liner:not(.theme-warm) { --voice-rigor: #5fc4c8; }
+
+.voice-mark { display: inline-block; flex: none; width: 0.75em; height: 0.75em; }
+.voice-mark--rigor { background: var(--voice-rigor, #00838a); }
+.voice-mark--human { background: var(--voice-human, #ff6a2b); border-radius: 50%; }
+
+.voice-pair { margin: 0 0 var(--space-4); padding: 0; display: grid; gap: 0; }
+.voice-pair__row {
+  display: grid;
+  grid-template-columns: 1.1rem minmax(0, 1fr);
+  column-gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--ln-rule, #c9c0ad);
+}
+.voice-pair__row .voice-mark { grid-row: 1 / span 2; margin-top: 0.3em; font-size: 0.95rem; }
+.voice-pair__label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.voice-pair__row--rigor .voice-pair__label { color: var(--voice-rigor-text, #006a70); }
+.voice-pair__row--human .voice-pair__label { color: var(--voice-human-text, #a63c0e); }
+.voice-pair__text { margin: 2px 0 0; font-size: var(--text-sm); line-height: 1.55; color: var(--ln-ink-soft, #2c403f); }
+
+.voice-legend {
+  margin: 0;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.voice-legend span { display: inline-flex; align-items: center; gap: 0.55em; }
+.voice-legend__rigor { color: var(--voice-rigor-text, #006a70); }
+.voice-legend__human { color: var(--voice-human-text, #a63c0e); }
