@@ -20,8 +20,17 @@ import CursorReveal from './CursorReveal.svelte';
       Mulloy<br />Morro<button class="hero__secret-w" id="maze-trigger" aria-label="Trigger maze animation">w</button>
     </h1>
 
-    <p class="hero__pitch animate-on-scroll delay-2">
-      I build AI systems people come back to: <span class="hero__pitch-hl">Spotify, OfferUp, Compass</span>, now CTO at Trellis Health.
+    <p class="hero__tagline animate-on-scroll delay-2">
+      Built to scale. <span class="hero__pitch-hl">Built to care.</span>
+    </p>
+
+    <p class="hero__voice animate-on-scroll delay-2">
+      <span class="hero__voice-item"><span class="voice-mark voice-mark--rigor" aria-hidden="true"></span>Learns from millions.</span>
+      <span class="hero__voice-item"><span class="voice-mark voice-mark--human" aria-hidden="true"></span>Listens to one voice.</span>
+    </p>
+
+    <p class="hero__pitch animate-on-scroll delay-3">
+      For 14 years I've built ML that learns from hundreds of millions of people at Spotify, OfferUp and Compass. Now I build systems that hear one person and respond with care, starting with families at Trellis Health.
     </p>
 
     <div class="hero__actions animate-on-scroll delay-3">
@@ -172,13 +181,33 @@ import CursorReveal from './CursorReveal.svelte';
     color: var(--color-accent);
   }
 
+  .hero__tagline {
+    margin: var(--space-6) 0 0;
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 4.2vw, 2.875rem);
+    line-height: 1.05;
+    text-transform: uppercase;
+    color: var(--color-text-primary);
+  }
+
+  .hero__voice {
+    margin: var(--space-4) 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    font-family: var(--font-mono);
+    font-size: clamp(0.95rem, 1.6vw, 1.0625rem);
+    color: var(--color-text-primary);
+  }
+  .hero__voice-item { display: inline-flex; align-items: center; gap: 0.6em; }
+
   .hero__pitch {
     margin: var(--space-6) 0 0;
-    max-width: 680px;
-    font-size: clamp(1.25rem, 2.6vw, 1.625rem);
-    line-height: 1.4;
-    font-weight: 500;
-    color: var(--color-text-primary);
+    max-width: 660px;
+    font-size: clamp(1.0625rem, 2vw, 1.25rem);
+    line-height: 1.5;
+    font-weight: 400;
+    color: var(--color-text-secondary);
   }
 
   .hero__pitch-hl {

@@ -1,9 +1,12 @@
 ---
+import VoiceLegend from './VoiceLegend.astro';
 import ProjectCard from './ProjectCard.svelte';
 
 const projects = [
   {
     title: "Trellis Longitudinal Home",
+    rigor: "A longitudinal home feed and journey view built on each family's accumulated record, behind a five-layer generative AI safety stack.",
+    human: "It follows each family's journey, hears what they share, and brings the right support when it matters.",
     description: "A live design handoff for Trellis Health: a longitudinal home feed and journey view for a maternal and family health platform, built around accumulated patient record, a five-layer generative AI safety stack, and first-party personalization.",
     longDescription: "At Trellis Health I lead product and engineering for a maternal and family health platform spanning the consumer app, a health system platform, and a lab ordering system. This case study turns that product thesis into working surfaces: a ranked home feed, a co-equal journey view, and operational dashboards that treat safety and reliability as first-class requirements. The work sits alongside a HIPAA-compliant agentic health assistant, a five-layer generative AI safety stack, and a Bayesian Thompson Sampling personalization policy — plus first-party marketing, analytics, and personalization platforms that keep user data in-house.",
     technologies: ["Multi-Agent LLMs", "HIPAA", "Generative AI Safety", "Thompson Sampling", "Personalization"],
@@ -15,6 +18,8 @@ const projects = [
   },
   {
     title: "Spotify's New Home Feed",
+    rigor: "Rebuilt the main-feed recommender for 600M+ users: $10M a month in margins and $4M a year lower operating costs.",
+    human: "It learns each listener's taste and answers with music they didn't know they were looking for: 26% more discovery.",
     description: "Led the redesign and modernization of Spotify's main-feed recommendation system serving 600M+ users. Delivered $10M/month increase in user margins, 26% boost in discovery, and $4M/year reduction in operating costs.",
     longDescription: "Led the Home Feed personalization initiative through a period of high ambiguity, aligning product, design, and multiple ML and engineering teams around a unified vision for the feed. The work included re-architecting the recommendation pipeline, modernizing ranking and candidate generation systems, and replacing heuristic-driven decisioning with data-driven models optimized for long-term engagement and user satisfaction. Leveraged two-tower models, wide-and-deep, and transformer architectures to personalize emerging formats (video, podcasts, audiobooks). We balanced competing objectives across content producers and consumers, introduced clearer success metrics, and built infrastructure that supported rapid experimentation and iteration. The result was a more coherent, scalable Home Feed that improved personalization quality while enabling the organization to move faster and make better long-term tradeoffs. Featured at Stream On 2023 by CEO Daniel Ek and CPO Gustav Söderström.",
     technologies: ["Python", "TensorFlow", "GCP", "Scala", "Transformers", "Two-Tower Models", "Wide-and-Deep", "Apache Beam", "BigQuery", "Kubernetes"],
@@ -28,6 +33,8 @@ const projects = [
   },
   {
     title: "Agentic-AI for PFAS-Free Drinking Water",
+    rigor: "Agentic AI over medical records, on a HIPAA/HITECH-compliant pipeline that keeps protected health information safe.",
+    human: "$24M+ in settlements reached people harmed by contaminated water within 6 months, pushing toward cleaner water for their communities.",
     description: "Leveraging agentic-AI to accelerate environmental remediation and deliver cleaner drinking water to affected communities. Designed and implemented a HIPAA/HITECH compliant system for secure medical records processing, ensuring proper handling of protected health information (PHI) while analyzing medical documentation related to environmental exposure claims.",
     longDescription: "Applied ML and agentic-AI to environmental damage claims related to PFAS ('forever chemicals') in drinking water. Designed data-driven workflows for claims processing in a highly regulated environment, and built document AI and NLP systems. Implemented HIPAA/HITECH compliant infrastructure for secure processing of medical records and protected health information (PHI) related to environmental exposure claims.",
     technologies: ["Python", "LLMs", "NLP", "Document AI", "HIPAA/HITECH Compliance", "Healthcare Data Security", "Data Pipelines", "PostgreSQL", "Cloud Infrastructure"],
@@ -37,6 +44,8 @@ const projects = [
   },
   {
     title: "Squad Recommendations Engine",
+    rigor: "Embedding-based compatibility, chemistry signals, skill calibration and availability overlap, ranked into a squad and booked.",
+    human: "It finds people you'll actually enjoy playing with, so the hardest part of meeting up disappears.",
     description: "AI-powered padel squad formation engine that blends embedding-based compatibility, chemistry signals, skill calibration, and availability overlap to auto-book courts and eliminate coordination friction.",
     longDescription: "Built the end-to-end recommendation system powering Nalya.ai's social sports feature. The engine combines four signals to score candidate squads for a 4-player padel match: (1) Chemistry — vibe ratings and wouldPlayAgain ratios from Playtomic match history weighted at 30%; (2) Level fit — group average level vs. user goal (level up vs. social vibe) at 25%; (3) Pairwise AI compatibility — cc-recsys /score-pairs endpoint using 512-dim social embeddings from Vertex AI Vector Search at 20%; (4) Recency variety bonus and Google Calendar availability overlap at 15%+10pts. The ranking service runs on Cloud Run backed by Firestore, with a Pub/Sub consumer updating padel feedback in real time. Users set their squad goal once and the system proposes and auto-books courts.",
     technologies: ["Python", "GCP", "Vertex AI Vector Search", "TypeScript", "Firestore", "Cloud Run", "Pub/Sub", "Agentic AI", "Embeddings"],
@@ -51,6 +60,8 @@ const projects = [
   },
   {
     title: "Lumi — AI Activity Agent",
+    rigor: "An agent that turns one text into a squad, a court booking and a calendar invite.",
+    human: "Say what you want to do, then just show up. No app, no group-chat wrangling.",
     description: "AI agent that books real-world activities via text. Tell Lumi what you want, it assembles your squad, finds a court, and sends the calendar invite. No app required.",
     longDescription: "Lumi is the conversational layer of Nalya.ai — an AI agent reachable over SMS that handles the full coordination loop for social sports and IRL activities. You describe what you want in plain language: a casual padel game, a competitive match, a Thursday morning run. Lumi finds available courts, assembles a compatible squad from your network using the recommendations engine, and confirms the booking — all through your regular messages thread. The behavioral design is grounded in habit-formation research: by collapsing the activation energy required to initiate social activities, Lumi moves the default state from 'need to organize' to 'already happening'. No group chats, no scheduling back-and-forth, no app to open. The coordination just finds you.",
     technologies: ["LLMs", "Agentic AI", "SMS / Twilio", "TypeScript", "Cloud Run", "Firestore", "Pub/Sub", "Python"],
@@ -66,6 +77,8 @@ const projects = [
   },
   {
     title: "Nalya.ai",
+    rigor: "Privacy-aware, human-in-the-loop ML systems behind an agentic consumer platform.",
+    human: "Built for fewer, deeper connections: it helps people understand themselves, find the right people, and keeps what it learns private.",
     description: "A human-centered agentic-AI consumer platform focused on augmenting real-world human connection through privacy-aware, human-in-the-loop ML systems.",
     longDescription: "The vision is to build a human-centered, agentic-AI platform that helps people form deeper, more intentional connections in the real world. Instead of optimizing for endless swiping or shallow engagement, the system is designed to support reflection, alignment, and momentum—using AI agents to help users understand themselves, evaluate compatibility, and navigate social decisions with greater clarity. At its core is an agentic-AI–supported social network that prioritizes depth over volume: fewer matches, richer context, and guided interaction rather than passive consumption. The platform augments human judgment rather than replacing it, combining privacy-aware design with human-in-the-loop intelligence to help people \"vibe\" with the right people, in the right moments, for the right reasons.",
     technologies: ["Python", "LLMs", "RAG", "Vector Databases", "Agentic AI", "Privacy-Preserving ML", "Cloud Infrastructure"],
@@ -78,6 +91,8 @@ const projects = [
   },
   {
     title: "Marketplace ML Platform",
+    rigor: "Built OfferUp's ML organization from zero: recommendations plus automated detection of bad actors and prohibited items.",
+    human: "Made buying and selling with neighbors safer, and took manual review load off the Trust & Safety team.",
     description: "Built ML infrastructure and recommendation systems at OfferUp, one of the largest mobile marketplaces in the US. Scaled moderation team efficiency through automated bad actor and prohibited item detection.",
     longDescription: "Established ML practice from the ground up as founding engineer. Built search ranking, recommendation, identity recognition, and fraud detection systems that scaled with the platform's growth. Developed automated content moderation systems that dramatically improved the efficiency of the Trust & Safety team—including bad actor behavior detection models that identified fraudulent sellers, scammers, and policy violators through behavioral signals, and computer vision-based prohibited item detection that automatically flagged contraband, counterfeit goods, and policy-violating listings before they reached users. These ML systems enabled the moderation team to scale coverage without linear headcount growth, reducing manual review burden while improving marketplace safety.",
     technologies: ["Python", "TensorFlow", "AWS", "Spark", "Elasticsearch", "PostgreSQL", "Computer Vision", "Behavioral Modeling", "Content Moderation", "Anomaly Detection"],
@@ -86,6 +101,8 @@ const projects = [
   },
   {
     title: "Pro Service Area Modeling",
+    rigor: "Unsupervised models that infer service areas from sparse job locations, CBSAs and colleague behavior.",
+    human: "Matches homeowners with pros who actually serve their area, across millions of searches.",
     description: "Unsupervised learning system to model service areas of home service professionals on Porch.com, inferring coverage zones from sparse job location data, CBSAs, and collaborative filtering of colleague behavior.",
     longDescription: "Built an unsupervised learning system to solve the critical problem of understanding where service professionals (electricians, plumbers, contractors) are willing to work—a key input for search ranking and lead matching in a home services marketplace. The challenge: professionals rarely explicitly define their service areas, and the data is sparse. The solution combined multiple signals: (1) CBSA (Core Based Statistical Areas) boundaries as geographic priors, (2) historical job locations to infer actual coverage patterns, (3) collaborative filtering using colleague behavior—professionals working for the same company or in similar specialties often share service area patterns. Used clustering algorithms (k-means, custom density-based clustering) to discover natural service area boundaries, and matrix factorization to propagate service area knowledge from data-rich professionals to cold-start ones. The resulting service area scores powered search ranking and lead routing, improving match quality between homeowners and nearby, relevant professionals.",
     technologies: ["Python", "Scikit-learn", "Density-Based Clustering", "K-Means Clustering", "Matrix Factorization", "Collaborative Filtering", "Geospatial ML", "CBSA/Census Data", "PostgreSQL"],
@@ -98,6 +115,8 @@ const projects = [
   },
   {
     title: "User Lifetime Value Prediction",
+    rigor: "Spotify's north-star User-LTV metric: cumulative causal impact and financial scenarios for long-term retention.",
+    human: "Pointed the company at what keeps listeners around for years, not just today's clicks.",
     description: "Developed and scaled Spotify's north star metric: User-LTV (lifetime value), adopted company-wide to quantify cumulative causal impact and perform financial scenario analysis on long-term retention. Featured at Investor Day 2022 by Head of ML Tony Jebara.",
     longDescription: "Led the development of an end-to-end user Lifetime Value (LTV) modeling system to predict long-term user contribution under uncertainty and sparse early-life signals. The project involved defining a rigorous LTV framework, engineering behavioral and temporal features across the user lifecycle, and training scalable ML models that balanced predictive accuracy, interpretability, and operational stability. The outputs were integrated into downstream decision systems—informing personalization strategies, experimentation prioritization, and resource allocation—while accounting for delayed outcomes and changing user behavior over time. This work shifted decision-making from short-term engagement metrics to long-horizon value, aligning product and business strategy around sustainable growth. Featured at Investor Day 2022 by Head of ML Tony Jebara.",
     technologies: ["Python", "ML/Statistical Modeling", "Feature Engineering", "BigQuery", "Experimentation", "Data Pipelines"],
@@ -110,6 +129,8 @@ const projects = [
   },
   {
     title: "Crowd Understanding",
+    rigor: "Computer vision on dynamic textures for real-time monitoring across multi-camera networks.",
+    human: "Gives operators a live read of crowded places, so they can keep the people in them safe.",
     description: "Computer vision platform for automated monitoring and surveillance of crowded scenes using dynamic textures.",
     longDescription: "Built a distributed system for real-time crowd analysis on a dynamic, open video database. The platform segments crowds by motion, extracts holistic features, and estimates crowd counts using Gaussian processes—all in a privacy-preserving manner without people models or tracking. Developed anomaly detection using mixture of dynamic textures. Published: 'Analysis of Crowded Scenes using Holistic Properties' (IEEE PETS 2009).",
     technologies: ["MATLAB", "C++", "Computer Vision", "Gaussian Processes", "Dynamic Textures", "Video Analytics", "Distributed Systems"],
@@ -127,6 +148,8 @@ const projects = [
   },
   {
     title: "Healthcare Fraud Detection Platform",
+    rigor: "Custom ML libraries, written before modern frameworks existed, detecting fraud across a national federal healthcare exchange.",
+    human: "Protected public healthcare dollars so they reach patients, not fraudulent billing.",
     description: "One of the first projects in my career: designed and built a production ML platform using Java and Python for healthcare fraud detection that secured a major contract to build the fraud detection component of a national Federal Healthcare Information Exchange.",
     longDescription: "Built custom ML libraries from scratch in the pre-TensorFlow/PyTorch era when even Scikit-learn was in early stages. The platform analyzed claims data, provider patterns, and beneficiary behavior to identify fraudulent billing and improper payments across the federal healthcare network. Designed and implemented custom ML algorithms and libraries before modern frameworks existed, built scalable data pipelines to process millions of healthcare claims, developed anomaly detection models for provider billing patterns, and created interpretable models to support fraud investigation workflows.",
     technologies: ["Java", "Python", "Custom ML Libraries", "Healthcare Fraud Detection", "Claims Analysis", "Federal Healthcare Exchange", "Feature Engineering"],
@@ -135,6 +158,8 @@ const projects = [
   },
   {
     title: "Drone Video Analysis",
+    rigor: "Clusters drone footage with flight telemetry to find and auto-edit the salient moments.",
+    human: "Turns hours of raw flight footage into a story worth sharing.",
     description: "Cluster video segments into story-telling salient clusters with auto-editing using telemetry data.",
     longDescription: "Built a system that analyzes drone footage using cleanflight blackbox telemetry to automatically identify and edit compelling video segments.",
     technologies: ["Python", "Video Processing", "Telemetry Analysis", "Clustering", "Signal Processing"],
@@ -158,9 +183,12 @@ const shown = only
   <div class="container">
     <div class="projects__header animate-on-scroll home-head">
       <h2 class="projects__title home-head__title">{title}</h2>
-      {only
-        ? <p class="home-head__aside"><a href="/work/">See all work ({projects.length})</a></p>
-        : <p class="projects__subtitle">Building AI systems that deliver measurable impact</p>}
+      <div class="projects__aside">
+        <VoiceLegend />
+        {only
+          ? <p class="home-head__aside"><a href="/work/">See all work ({projects.length})</a></p>
+          : <p class="projects__subtitle">Built to scale. Built to care.</p>}
+      </div>
     </div>
     
     <div class:list={["projects__grid", { "projects__grid--selected": only }]}>
@@ -174,6 +202,8 @@ const shown = only
 </section>
 
 <style>
+  .projects__aside { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6); }
+  .projects__aside .projects__subtitle { margin: 0; }
   .projects {
     padding: var(--space-24) 0;
     background: linear-gradient(180deg, var(--color-bg-primary) 0%, var(--color-bg-secondary) 100%);

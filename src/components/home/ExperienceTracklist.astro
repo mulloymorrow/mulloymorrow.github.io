@@ -1,6 +1,8 @@
 ---
 // Work history as a numbered tracklist. Each track opens to show what I did there.
 import { experiences } from '../../data/experience';
+import VoicePair from '../VoicePair.astro';
+import VoiceLegend from '../VoiceLegend.astro';
 
 const isEducation = (e: any) => /^(M\.S\.|B\.S\.)/.test(e.role ?? '');
 const roles = experiences.filter((e) => !isEducation(e));
@@ -18,7 +20,7 @@ const lead = (s: string) => (s ?? '').split(/\n\s*\n/)[0].replace(/\*\*/g, '');
   <div class="container">
     <div class="home-head">
       <h2 id="experience-heading" class="home-head__title">Experience</h2>
-      <p class="home-head__aside">Tracklist · open a track for more</p>
+      <div class="tracks__aside"><VoiceLegend /><p class="home-head__aside">Tracklist · open a track for more</p></div>
     </div>
     <ol class="tracks__list">
       {roles.map((r, i) => (
@@ -38,6 +40,7 @@ const lead = (s: string) => (s ?? '').split(/\n\s*\n/)[0].replace(/\*\*/g, '');
             </summary>
             <div class="tracks__body">
               <p>{lead(r.summary)}</p>
+              <VoicePair rigor={r.rigor} human={r.human} />
               <p class="tracks__links">
                 {r.location && <span>{r.location}</span>}
                 {r.pinnedLink && (
@@ -54,6 +57,9 @@ const lead = (s: string) => (s ?? '').split(/\n\s*\n/)[0].replace(/\*\*/g, '');
 </section>
 
 <style>
+  .tracks__aside { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6); }
+  .tracks__body :global(.voice-pair) { max-width: 760px; }
+  .tracks__body :global(.voice-pair__text) { margin: 2px 0 0; font-size: var(--text-base); }
   .tracks__list { list-style: none; margin: 0; padding: 0; }
   .tracks__item { border-bottom: 1px solid var(--ln-rule); }
   .tracks__row {

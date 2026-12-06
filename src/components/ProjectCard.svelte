@@ -10,6 +10,8 @@
     longDescription?: string;
     technologies: string[];
     impact?: string;
+    rigor?: string;
+    human?: string;
     links?: {
       demo?: string;
       github?: string;
@@ -178,8 +180,27 @@
       <div class="project-inline-diagram" on:click|stopPropagation on:keydown|stopPropagation>
         <SquadFormationDiagram />
       </div>
-    {:else}
+    {:else if !(project.rigor || project.human)}
       <p class="project-description">{project.description}</p>
+    {/if}
+
+    {#if project.rigor || project.human}
+      <div class="voice-pair">
+        {#if project.rigor}
+          <div class="voice-pair__row voice-pair__row--rigor">
+            <span class="voice-mark voice-mark--rigor" aria-hidden="true"></span>
+            <p class="voice-pair__label">The rigor</p>
+            <p class="voice-pair__text">{project.rigor}</p>
+          </div>
+        {/if}
+        {#if project.human}
+          <div class="voice-pair__row voice-pair__row--human">
+            <span class="voice-mark voice-mark--human" aria-hidden="true"></span>
+            <p class="voice-pair__label">The human</p>
+            <p class="voice-pair__text">{project.human}</p>
+          </div>
+        {/if}
+      </div>
     {/if}
     
     {#if !project.showSquadDiagram && !project.showLumiDemo}
@@ -202,6 +223,9 @@
     
     {#if isExpanded}
       <div class="project-details">
+        {#if (project.rigor || project.human) && !project.showSquadDiagram && !project.showLumiDemo}
+          <p class="project-long-desc">{project.description}</p>
+        {/if}
         {#if project.longDescription}
           <p class="project-long-desc">{project.longDescription}</p>
         {/if}
