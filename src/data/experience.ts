@@ -92,8 +92,7 @@ Inside the deck: the thesis, the product, what we've learned in beta, and the pa
     links: [
       { label: "Vision", url: "https://nalya.ai/vision", icon: "vision" },
       { label: "Blog", url: "https://nalya.ai/blog", icon: "blog" },
-      { label: "Message Lumi", url: "https://nalya.ai/for/padel?lumi=from-mulloy-morrow", icon: "lumi" },
-      { label: "ai-Mulloy", url: "/ai-mulloy/", icon: "ai" }
+      { label: "Message Lumi", url: "https://nalya.ai/for/padel?lumi=from-mulloy-morrow", icon: "lumi" }
     ]
   },
   {
@@ -212,24 +211,6 @@ Inside the deck: the thesis, the product, what we've learned in beta, and the pa
     technologies: ["Python", "TensorFlow", "AWS", "Spark", "Elasticsearch", "PostgreSQL", "NLP", "Computer Vision"],
     isCurrent: false,
     logo: "/logos/offerup.svg"
-  },
-  {
-    company: "Surgical Robotics Company (Confidential)",
-    role: "ML Expert Consultant",
-    period: "2018",
-    location: "Remote",
-    summary: "Provided strategic ML consulting for a surgical robotics company while at OfferUp, advising on machine learning applications in surgical automation, computer vision for robotic guidance systems, and evaluating emerging technologies for real-time surgical assistance.",
-    highlights: [
-      "Advised on strategic directions for ML in surgical robotics applications",
-      "Evaluated computer vision and ML technologies for surgical guidance systems",
-      "Assessed feasibility of real-time ML inference for robotic surgical assistance",
-      "Reviewed approaches for surgical planning and instrument tracking using ML",
-      "Provided technical due diligence on emerging surgical AI technologies"
-    ],
-    technologies: ["Computer Vision", "Real-time ML", "Surgical Planning", "Medical Robotics", "Technical Due Diligence"],
-    isCurrent: false,
-    badgeText: "Side Quest",
-    logo: "/logos/surgical-robotics.svg"
   },
   {
     company: "Porch Group",
