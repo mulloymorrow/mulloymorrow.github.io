@@ -1,0 +1,84 @@
+---
+// The Trellis agent as a chat thread: the patient talks, the agent answers,
+// and the agent's answers carry the same feed cards the Home tab shows.
+import TrellisFeedCard from './TrellisFeedCard.astro';
+import type { TrellisPersona, TrellisChatTurn } from '../../data/trellis';
+
+interface Props { persona: TrellisPersona }
+const { persona } = Astro.props;
+const { turns, suggestions } = persona.chat;
+
+// Card keys must not collide with the Home tab's (personaId-index).
+let cardSeq = 100;
+const nextKey = () => cardSeq++;
+const initials = persona.first.split(' ').map((p) => p[0]).join('').slice(0, 2);
+---
+<div class="tchat">
+  <header class="tchat__head">
+    <span class="tchat__agent-avatar" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4-3-8-6.5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 4.5-4 8-8 11z"/></svg>
+    </span>
+    <span class="tchat__head-text">
+      <span class="tchat__head-name">Trellis</span>
+      <span class="tchat__head-sub">Your care team reviews what matters</span>
+    </span>
+  </header>
+
+  <div class="tchat__log" role="log" aria-live="polite" aria-label={`Conversation with Trellis, as ${persona.first}`} data-chat-log>
+    {turns.map((t: TrellisChatTurn) => (
+      <div class:list={['tchat__turn', `tchat__turn--${t.from}`]}>
+        {t.time && <p class="tchat__time">{t.time}</p>}
+        <div class="tchat__row">
+          {t.from === 'agent' && <span class="tchat__dot" aria-hidden="true"></span>}
+          <p class="tchat__bubble"><span class="visually-hidden">{t.from === 'agent' ? 'Trellis: ' : `${persona.first}: `}</span>{t.text}</p>
+          {t.from === 'user' && <span class="tchat__me" aria-hidden="true">{initials}</span>}
+        </div>
+        {typeof t.card === 'number' && persona.feed[t.card] && (
+          <div class="tchat__attach">
+            <TrellisFeedCard card={persona.feed[t.card]} personaId={persona.id} cardIndex={nextKey()} />
+          </div>
+        )}
+      </div>
+    ))}
+
+    {suggestions.map((s, i) => (
+      <div class="tchat__reply" data-chat-reply={i} hidden>
+        <div class="tchat__turn tchat__turn--user">
+          <div class="tchat__row">
+            <p class="tchat__bubble"><span class="visually-hidden">{persona.first}: </span>{s.label}</p>
+            <span class="tchat__me" aria-hidden="true">{initials}</span>
+          </div>
+        </div>
+        {s.reply.map((t) => (
+          <div class="tchat__turn tchat__turn--agent" data-chat-answer>
+            <div class="tchat__row">
+              <span class="tchat__dot" aria-hidden="true"></span>
+              <p class="tchat__bubble"><span class="visually-hidden">Trellis: </span>{t.text}</p>
+            </div>
+            {typeof t.card === 'number' && persona.feed[t.card] && (
+              <div class="tchat__attach">
+                <TrellisFeedCard card={persona.feed[t.card]} personaId={persona.id} cardIndex={nextKey()} />
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    ))}
+
+    <div class="tchat__typing" data-chat-typing hidden aria-hidden="true"><span></span><span></span><span></span></div>
+  </div>
+
+  <div class="tchat__dock">
+    <div class="tchat__chips" role="group" aria-label="Suggested replies">
+      {suggestions.map((s, i) => (
+        <button type="button" class="tchat__chip" data-chat-chip={i}>{s.label}</button>
+      ))}
+    </div>
+    <div class="tchat__composer" aria-hidden="true">
+      <span class="tchat__composer-text">Message Trellis…</span>
+      <span class="tchat__send">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      </span>
+    </div>
+  </div>
+</div>

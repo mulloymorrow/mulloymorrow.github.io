@@ -15,6 +15,7 @@ export const pages = [
   { name: 'ai-mulloy', path: '/ai-mulloy/' },
   { name: 'beyond', path: '/beyond/' },
   { name: 'work', path: '/work/' },
+  { name: 'trellis', path: '/work/trellis-longitudinal-home/' },
 ];
 
 export type Mode = 'light' | 'dark';
