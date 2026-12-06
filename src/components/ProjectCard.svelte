@@ -1,7 +1,6 @@
 <script lang="ts">
   import { onMount, onDestroy } from 'svelte';
   import { getTechWikiUrl } from '../utils/techLinks';
-  import PingPongVideo from './PingPongVideo.svelte';
   import SquadFormationDiagram from './SquadFormationDiagram.svelte';
   import LumiMessagingDemo from './LumiMessagingDemo.svelte';
   
@@ -17,7 +16,6 @@
       article?: string;
       caseStudy?: string;
       vision?: string;
-      aiMulloy?: string;
       blog?: string;
       messageLumi?: string;
     };
@@ -282,14 +280,6 @@
                   <line x1="12" y1="17" x2="12" y2="21"/>
                 </svg>
                 Case Study
-              </a>
-            {/if}
-            {#if project.links.aiMulloy}
-              <a href={project.links.aiMulloy} class="project-link project-link--ai-mulloy" on:click|stopPropagation>
-                <span class="project-link__video">
-                  <PingPongVideo src="/video/portrait_drawing.mp4" className="ai-mulloy-video" />
-                </span>
-                ai-Mulloy
               </a>
             {/if}
             {#if project.links.blog}

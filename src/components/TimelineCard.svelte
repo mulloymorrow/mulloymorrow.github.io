@@ -1,6 +1,5 @@
 <script lang="ts">
   import { getTechWikiUrl } from '../utils/techLinks';
-  import PingPongVideo from './PingPongVideo.svelte';
   import SquadFormationDiagram from './SquadFormationDiagram.svelte';
   import LumiDemoTabs from './LumiDemoTabs.svelte';
 
@@ -422,12 +421,8 @@
         {#if experience.links && experience.links.length > 0}
           <div class="timeline-links">
             {#each experience.links as link}
-              <a href={link.url} target={link.url.startsWith('/') ? "_self" : "_blank"} rel={link.url.startsWith('/') ? "" : "noopener noreferrer"} class="timeline-link-btn {link.icon === 'ai' ? 'timeline-link-btn--ai' : ''} {link.icon === 'vision' ? 'timeline-link-btn--vision' : ''} {link.icon === 'lumi' ? 'timeline-link-btn--lumi' : ''}" on:click|stopPropagation>
-                {#if link.icon === 'ai'}
-                  <span class="timeline-link-btn__video">
-                    <PingPongVideo src="/video/portrait_drawing.mp4" className="ai-mulloy-video" />
-                  </span>
-                {:else if link.icon === 'vision'}
+              <a href={link.url} target={link.url.startsWith('/') ? "_self" : "_blank"} rel={link.url.startsWith('/') ? "" : "noopener noreferrer"} class="timeline-link-btn {link.icon === 'vision' ? 'timeline-link-btn--vision' : ''} {link.icon === 'lumi' ? 'timeline-link-btn--lumi' : ''}" on:click|stopPropagation>
+                {#if link.icon === 'vision'}
                   <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
                     <circle cx="12" cy="12" r="3"/>

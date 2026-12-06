@@ -77,8 +77,6 @@ const techToWiki: Record<string, string> = {
   "K-Means Clustering": "K-means_clustering",
   "Density-Based Clustering": "DBSCAN",
   "Real-time ML": "Real-time_computing",
-  "Surgical Planning": "Surgical_planning",
-  "Medical Robotics": "Medical_robot",
   "Technical Due Diligence": "Due_diligence",
   
   // Education
