@@ -1,6 +1,7 @@
 ---
 import TrellisFeedCard from './TrellisFeedCard.astro';
 import TrellisJourney from './TrellisJourney.astro';
+import TrellisChat from './TrellisChat.astro';
 import { trellisPersonaOrder, trellisPersonas, trellisCommerceCard } from '../../data/trellis';
 
 const personas = trellisPersonaOrder.map((id) => trellisPersonas[id]);
@@ -22,7 +23,7 @@ const personas = trellisPersonaOrder.map((id) => trellisPersonas[id]);
       <!-- Title -->
       <div class="trellis-controls__header">
         <div class="trellis-controls__eyebrow">Trellis Health · Design Handoff</div>
-        <h2 class="trellis-controls__title">Feed + Journey</h2>
+        <h2 class="trellis-controls__title">Chat, Feed + Journey</h2>
       </div>
 
       <!-- Icon button row: tier badges, device frame, fullscreen -->
@@ -76,6 +77,7 @@ const personas = trellisPersonaOrder.map((id) => trellisPersonas[id]);
           {personas.map((persona, index) => (
             <button
               type="button"
+              role="tab"
               class="trellis-persona-chip"
               data-persona-button={persona.id}
               aria-selected={index === 0 ? 'true' : 'false'}
@@ -117,7 +119,7 @@ const personas = trellisPersonaOrder.map((id) => trellisPersonas[id]);
   <!-- ── Single persona phone (one visible at a time) ─────────── -->
   <div class="trellis-phone-shell">
     {personas.map((persona, index) => (
-      <section class="trellis-phone" data-persona-panel={persona.id} hidden={index !== 0}>
+      <section class="trellis-phone trellis-phone--chat" data-persona-panel={persona.id} hidden={index !== 0}>
         <!-- iOS chrome (visible when device-frame toggle is on) -->
         <div class="trellis-ios-island" aria-hidden="true"></div>
         <div class="trellis-ios-statusbar" aria-hidden="true">
@@ -144,7 +146,7 @@ const personas = trellisPersonaOrder.map((id) => trellisPersonas[id]);
         <!-- Plain spacer when device-frame is off -->
         <div class="trellis-phone__spacer"></div>
 
-        <div class="trellis-phone__scroll" data-phone-scroll>
+        <div class="trellis-phone__scroll" data-phone-scroll tabindex="0" aria-label={`${persona.first}'s Trellis app`}>
           <div class="trellis-phone__content">
             <header class="trellis-phone__header">
               <div>
@@ -160,7 +162,11 @@ const personas = trellisPersonaOrder.map((id) => trellisPersonas[id]);
               </div>
             </header>
 
-            <div class="trellis-panel" data-tab-panel="feed">
+            <div class="trellis-panel" data-tab-panel="chat">
+              <TrellisChat persona={persona} />
+            </div>
+
+            <div class="trellis-panel" data-tab-panel="feed" hidden>
               <!-- Regular feed (hidden when quiet-day is on) -->
               <div class="trellis-feed-normal">
                 {persona.feed.map((card, cardIndex) => (
@@ -202,7 +208,13 @@ const personas = trellisPersonaOrder.map((id) => trellisPersonas[id]);
         </div>
 
         <nav class="trellis-tabs" aria-label="Prototype tabs">
-          <button type="button" class="trellis-tab trellis-tab--active" data-tab-button="feed">
+          <button type="button" class="trellis-tab trellis-tab--active" data-tab-button="chat">
+            <svg class="trellis-tab__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/>
+            </svg>
+            <span>Chat</span>
+          </button>
+          <button type="button" class="trellis-tab" data-tab-button="feed">
             <svg class="trellis-tab__icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
             </svg>
@@ -241,7 +253,7 @@ const personas = trellisPersonaOrder.map((id) => trellisPersonas[id]);
         const selected = panel.getAttribute('data-persona-panel') === personaId;
         panel.hidden = !selected;
         if (selected) {
-          setTab(panel, 'feed');
+          setTab(panel, 'chat');
           resetJourneyFocus(panel);
         }
       });
@@ -255,6 +267,7 @@ const personas = trellisPersonaOrder.map((id) => trellisPersonas[id]);
       panel.querySelectorAll('[data-tab-panel]').forEach((tabPanel) => {
         tabPanel.hidden = tabPanel.getAttribute('data-tab-panel') !== tab;
       });
+      panel.classList.toggle('trellis-phone--chat', tab === 'chat');
       const eyebrow = panel.querySelector('[data-header-eyebrow]');
       const title = panel.querySelector('[data-header-title]');
       if (tab === 'journey') {
@@ -285,6 +298,34 @@ const personas = trellisPersonaOrder.map((id) => trellisPersonas[id]);
         }
       }
     };
+
+    // ── Chat: suggested replies ──────────────────────────────────
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    personaPanels.forEach((panel) => {
+      const log = panel.querySelector('[data-chat-log]');
+      const typing = panel.querySelector('[data-chat-typing]');
+      const scroll = panel.querySelector('[data-phone-scroll]');
+      const toBottom = () => { if (scroll) scroll.scrollTo({ top: scroll.scrollHeight, behavior: reduceMotion ? 'auto' : 'smooth' }); };
+      panel.querySelectorAll('[data-chat-chip]').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const i = chip.getAttribute('data-chat-chip');
+          const reply = panel.querySelector(`[data-chat-reply="${i}"]`);
+          if (!reply || !log) return;
+          chip.remove();
+          // Move the reply to the end of the log so replies stack in the order tapped.
+          log.insertBefore(reply, typing);
+          const answers = Array.from(reply.querySelectorAll('[data-chat-answer]'));
+          answers.forEach((a) => { a.hidden = true; });
+          reply.hidden = false;
+          toBottom();
+          const show = () => { if (typing) typing.hidden = true; answers.forEach((a) => { a.hidden = false; }); toBottom(); };
+          if (reduceMotion) { show(); return; }
+          if (typing) typing.hidden = false;
+          toBottom();
+          setTimeout(show, 900);
+        });
+      });
+    });
 
     // ── Fullscreen ───────────────────────────────────────────────
     const fullscreenBtn = root.querySelector('[data-fullscreen]');

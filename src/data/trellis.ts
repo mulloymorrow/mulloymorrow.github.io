@@ -18,6 +18,14 @@ export type TrellisJourneyItem = {
   source?: string;
 };
 
+/** One chat bubble. `card` embeds that persona's feed card (by index) under the text. */
+export type TrellisChatTurn = { from: 'agent' | 'user'; text: string; card?: number; time?: string };
+export type TrellisChat = {
+  turns: TrellisChatTurn[];
+  /** Quick replies: tapping one sends `label` and reveals `reply`. */
+  suggestions: Array<{ label: string; reply: TrellisChatTurn[] }>;
+};
+
 export type TrellisPersona = {
   id: string;
   name: string;
@@ -27,6 +35,7 @@ export type TrellisPersona = {
   greeting: string;
   eyebrow: string;
   moatNote: string;
+  chat: TrellisChat;
   feed: TrellisCard[];
   journey: {
     behind: TrellisJourneyItem[];
@@ -52,6 +61,19 @@ export const trellisPersonas: Record<string, TrellisPersona> = {
     greeting: 'Good morning, Nina',
     eyebrow: 'Tuesday · Week 32',
     moatNote: '9 visits · 23 questions · 41 data points accumulated',
+    chat: {
+      turns: [
+        { from: 'agent', time: '8:02 AM', text: 'Good morning, Nina. Two weeks ago you mentioned round ligament pain. How is it feeling now?' },
+        { from: 'user', time: '8:05 AM', text: 'Better, mostly. But I got breathless on the stairs last night.' },
+        { from: 'agent', text: 'Thanks for telling me. I passed that to your care team overnight, and Renata reviewed it this morning:', card: 6 },
+        { from: 'agent', text: 'Your 32-week visit with Dr. Bollag is Thursday at 10:30. I drafted questions from your record:', card: 2 },
+      ],
+      suggestions: [
+        { label: 'How’s my blood pressure?', reply: [{ from: 'agent', text: 'Steady. It’s stayed in a healthy range across your last 5 visits:', card: 1 }] },
+        { label: 'Is my migraine med OK now?', reply: [{ from: 'agent', text: 'Here’s what MotherToBaby says about sumatriptan in the third trimester. I never suggest doses, so let’s add it to Thursday’s questions:', card: 4 }] },
+        { label: 'What’s Tdap?', reply: [{ from: 'agent', text: 'A vaccine recommended between weeks 27 and 36. You’re at 32 and it isn’t on your record yet:', card: 3 }] },
+      ],
+    },
     feed: [
       { type: 'followup', tier: 't1', tag: '1.2 Follow-up', data: { eyebrow: 'We remembered', headline: 'Two weeks ago you mentioned round ligament pain.', sub: 'How is it feeling now?', why: 'From your conversation, May 27', responses: ['Better', 'Same', 'Worse'], escalation: 'Thanks for telling us. We’ve routed this to your care team — a nurse will follow up today.', ack: 'Noted in your symptom history. We’ll keep an eye on it together.' } },
       { type: 'trend', tier: 't1', tag: '1.1 Trend', data: { eyebrow: 'Your story in data', headline: 'Your blood pressure has stayed in a healthy range across your last 5 visits.', series: [112, 114, 110, 116, 113], labels: ['WK 16', 'WK 20', 'WK 24', 'WK 28', 'WK 31'], unit: 'systolic · mmHg', freshness: 'As of your May 28 visit', why: 'Your EHR · 5 visit vitals' } },
@@ -98,6 +120,18 @@ export const trellisPersonas: Record<string, TrellisPersona> = {
     greeting: 'Welcome, Sasha',
     eyebrow: 'Tuesday · 6 weeks, 3 days',
     moatNote: 'Day 1 — 2 imported lab draws. The record starts here.',
+    chat: {
+      turns: [
+        { from: 'agent', time: '7:40 PM', text: 'Welcome, Sasha. I’m here whenever you want to talk. The more you share, the more useful I get:', card: 0 },
+        { from: 'user', time: '7:44 PM', text: 'Is it normal to feel this nauseous already?' },
+        { from: 'agent', text: 'Very common at 6 weeks, and it often peaks around week 9. Here’s what’s typical and what’s worth a call:', card: 2 },
+        { from: 'agent', text: 'Your two hCG draws are already on your timeline:', card: 1 },
+      ],
+      suggestions: [
+        { label: 'When is my first visit?', reply: [{ from: 'agent', text: 'Your dating ultrasound is June 24 at Cedar Women’s Clinic, and your first prenatal visit is July 1. I’ll help you prep the week before.' }] },
+        { label: 'OB or midwife?', reply: [{ from: 'agent', text: 'A good one to settle by week 10. I can walk you through how they differ and save questions for your first visit.' }] },
+      ],
+    },
     feed: [
       { type: 'coldstart', tier: 't4', tag: '4.x Cold start', data: { eyebrow: 'Getting started', headline: 'The more we learn, the more useful this gets.', slots: [{ label: 'Due date', filled: true }, { label: 'Lab history', filled: true }, { label: 'Health record', filled: false }, { label: 'Conversations', filled: false }] } },
       { type: 'journeylink', tier: 't4', tag: 'Onboarding', data: { eyebrow: 'Your map is ready', title: 'See where you are — and what the next 8 weeks hold', sub: 'Your two hCG draws are already plotted on your timeline.', cta: 'Open your journey' } },
@@ -136,6 +170,18 @@ export const trellisPersonas: Record<string, TrellisPersona> = {
     greeting: 'Good morning, Maya',
     eyebrow: 'Thursday · 6 weeks postpartum',
     moatNote: '40 weeks of pregnancy record, carried into postpartum',
+    chat: {
+      turns: [
+        { from: 'agent', time: '6:30 AM', text: 'Good morning, Maya. Last week you said sleep was the hardest part. How has this week felt?' },
+        { from: 'user', time: '6:41 AM', text: 'A little better. Asher was cluster feeding at 2 AM again though.' },
+        { from: 'agent', text: 'Logged. Renata reviewed your 2 AM question:', card: 4 },
+        { from: 'agent', text: 'At your 36-week visit you said you wanted to breastfeed. Leah is on your care team if you want help:', card: 0 },
+      ],
+      suggestions: [
+        { label: 'What changed at my visit?', reply: [{ from: 'agent', text: 'Here’s yesterday’s visit in plain language:', card: 1 }] },
+        { label: 'How far have we come?', reply: [{ from: 'agent', text: 'Six weeks in. Here’s your fourth trimester so far:', card: 3 }] },
+      ],
+    },
     feed: [
       { type: 'continuity', tier: 't1', tag: '1.6 Continuity', data: { eyebrow: 'Carried forward', headline: 'At your 36-week visit you said you wanted to breastfeed.', person: { name: 'Leah Whitfield, IBCLC', role: 'Lactation consultant · your care team', cta: 'Message' }, why: 'Your 36-week visit notes' } },
       { type: 'debrief', tier: 't1', tag: '1.3 Debrief', data: { eyebrow: 'Visit debrief', title: 'Your 6-week visit, in plain language', sub: 'Healing is on track. Your EPDS screen was reviewed with Dr. Okafor; one care-plan item changed:', change: 'Pelvic-floor PT referral added — recommended window opens now.', reviewed: 'Clinician-reviewed summary', why: 'Yesterday’s visit notes' } },
