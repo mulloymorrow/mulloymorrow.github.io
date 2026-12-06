@@ -2553,3 +2553,8 @@
 .journey-chip--gap { color: #8a5a12; border-color: #b07a22; }
 .trellis-card--warm .trellis-eyebrow,
 .trellis-card--warm .trellis-stats__label { color: #685b46; }
+.trellis-persona-chip__story { color: var(--taupe-600); }
+.trellis-persona-chip[aria-selected="true"] .trellis-persona-chip__story { color: var(--blue-200); }
+.trellis-tier-badge--t2 { color: #156b76; border-color: #156b76; }
+.trellis-tier-badge--t3, .trellis-card-tier--t3 { color: #685b46; border-color: #685b46; }
+.trellis-tier-badge--t4 { color: var(--grey-600); border-color: var(--grey-600); }
