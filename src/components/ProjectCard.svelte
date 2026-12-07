@@ -23,6 +23,7 @@
     };
     featured?: boolean;
     logo?: string;
+    logoLight?: string;
     logoRounded?: boolean;
     gallery?: { src: string; caption: string }[];
     showSquadDiagram?: boolean;
@@ -133,11 +134,16 @@
             on:keydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); openGallery(e as unknown as MouseEvent); } }}
             title="Click to view gallery"
           >
-            <img 
-              src={project.logo} 
-              alt="{project.title} logo" 
-              class="project-logo project-logo--clickable"
-            />
+            {#if project.logoLight}
+              <img src={project.logoLight} alt="{project.title} logo" class="project-logo project-logo--clickable themed-logo--light-bg" />
+              <img src={project.logo} alt="{project.title} logo" class="project-logo project-logo--clickable themed-logo--dark-bg" />
+            {:else}
+              <img 
+                src={project.logo} 
+                alt="{project.title} logo" 
+                class="project-logo project-logo--clickable"
+              />
+            {/if}
             <span class="gallery-indicator">
               <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
@@ -148,11 +154,16 @@
             </span>
           </span>
         {:else}
-          <img 
-            src={project.logo} 
-            alt="{project.title} logo" 
-            class="project-logo {project.logoRounded ? 'project-logo--rounded' : ''}"
-          />
+          {#if project.logoLight}
+            <img src={project.logoLight} alt="{project.title} logo" class="project-logo themed-logo--light-bg {project.logoRounded ? 'project-logo--rounded' : ''}" />
+            <img src={project.logo} alt="{project.title} logo" class="project-logo themed-logo--dark-bg {project.logoRounded ? 'project-logo--rounded' : ''}" />
+          {:else}
+            <img 
+              src={project.logo} 
+              alt="{project.title} logo" 
+              class="project-logo {project.logoRounded ? 'project-logo--rounded' : ''}"
+            />
+          {/if}
         {/if}
       {:else}
         <div class="project-icon">

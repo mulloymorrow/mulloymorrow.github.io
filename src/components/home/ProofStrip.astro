@@ -10,7 +10,7 @@ const logos = [
   { name: 'Spotify', src: '/logos/spotify.png', href: '/work/spotify-presentation/' },
   { name: 'Compass', src: '/logos/compass.png' },
   { name: 'OfferUp', src: '/logos/offerup.svg' },
-  { name: 'Trellis Health', src: '/logos/trellis.svg', href: '/work/trellis-longitudinal-home/', dark: true },
+  { name: 'Trellis Health', src: '/logos/trellis-dark.svg', href: '/work/trellis-longitudinal-home/' },
 ];
 ---
 <section class="proof" aria-labelledby="proof-heading">
@@ -30,8 +30,8 @@ const logos = [
         {logos.map((l) => {
           const inner = (
             <>
-              <span class:list={['proof__logo-tile', { 'proof__logo-tile--dark': l.dark }]}>
-                <img src={l.src} alt=""  width="36" height="36" />
+              <span class="proof__logo-tile">
+                <img src={l.src} alt="" width="36" height="36" />
               </span>
               <span class="proof__logo-name">{l.name}</span>
             </>

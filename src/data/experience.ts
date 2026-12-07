@@ -18,8 +18,7 @@ export const experiences: any[] = [
     ],
     technologies: ["Multi-Agent LLMs", "HIPAA", "Generative AI Safety", "Thompson Sampling", "Personalization"],
     isCurrent: true,
-    logo: "/logos/trellis.svg",
-    logoOnDark: true,
+    logo: "/logos/trellis-dark.svg",
     pinnedLink: { label: "Case Study", url: "/work/trellis-longitudinal-home/", icon: "document", external: false }
   },
   {
