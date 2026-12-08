@@ -318,12 +318,29 @@ const personas = trellisPersonaOrder.map((id) => trellisPersonas[id]);
           answers.forEach((a) => { a.hidden = true; });
           reply.hidden = false;
           toBottom();
-          const show = () => { if (typing) typing.hidden = true; answers.forEach((a) => { a.hidden = false; }); toBottom(); };
+          const show = () => {
+            if (typing) typing.hidden = true;
+            answers.forEach((a) => { a.hidden = false; });
+            // Follow-up replies that wait on this one (e.g. picking a time after "Book").
+            panel.querySelectorAll(`[data-chat-after="${i}"]`).forEach((c) => { c.hidden = false; });
+            toBottom();
+          };
           if (reduceMotion) { show(); return; }
           if (typing) typing.hidden = false;
           toBottom();
           setTimeout(show, 900);
         });
+      });
+    });
+
+    // ── Chat: "What I know so far" — Remove takes an item out
+    document.querySelectorAll('[data-chat-forget]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const li = btn.closest('li');
+        const list = btn.closest('[data-chat-memory]');
+        if (!li || !list) return;
+        const what = li.querySelector('.tchat__memory-what')?.textContent ?? 'Item';
+        li.replaceChildren(Object.assign(document.createElement('span'), { className: 'tchat__memory-gone', textContent: `${what} removed` }));
       });
     });
 

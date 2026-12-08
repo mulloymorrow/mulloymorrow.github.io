@@ -18,12 +18,27 @@ export type TrellisJourneyItem = {
   source?: string;
 };
 
-/** One chat bubble. `card` embeds that persona's feed card (by index) under the text. */
-export type TrellisChatTurn = { from: 'agent' | 'user'; text: string; card?: number; time?: string };
+/**
+ * One chat message. Agent messages can carry, under the text:
+ * `card` (a full feed card), `rich` (a compact card that opens to a feed card),
+ * `sources` (where the claim came from), `tick` (a review or safety line),
+ * or a `special` block drawn by TrellisChat. User messages can be a `voice` note.
+ */
+export type TrellisChatTurn = {
+  from: 'agent' | 'user';
+  text?: string;
+  time?: string;
+  card?: number;
+  rich?: { icon: 'cal' | 'chart' | 'book' | 'user' | 'map'; title: string; sub: string; card?: number };
+  sources?: string[];
+  tick?: string;
+  voice?: { length: string; transcript: string };
+  special?: 'escalation' | 'memory' | 'slots' | 'booked';
+};
 export type TrellisChat = {
   turns: TrellisChatTurn[];
-  /** Quick replies: tapping one sends `label` and reveals `reply`. */
-  suggestions: Array<{ label: string; reply: TrellisChatTurn[] }>;
+  /** Quick replies: tapping one sends `label` and reveals `reply`. `after` keeps it hidden until that reply has been sent. */
+  suggestions: Array<{ label: string; reply: TrellisChatTurn[]; after?: number }>;
 };
 
 export type TrellisPersona = {
@@ -65,13 +80,16 @@ export const trellisPersonas: Record<string, TrellisPersona> = {
       turns: [
         { from: 'agent', time: '8:02 AM', text: 'Good morning, Nina. Two weeks ago you mentioned round ligament pain. How is it feeling now?' },
         { from: 'user', time: '8:05 AM', text: 'Better, mostly. But I got breathless on the stairs last night.' },
-        { from: 'agent', text: 'Thanks for telling me. I passed that to your care team overnight, and Renata reviewed it this morning:', card: 6 },
-        { from: 'agent', text: 'Your 32-week visit with Dr. Bollag is Thursday at 10:30. I drafted questions from your record:', card: 2 },
+        { from: 'agent', text: 'Thanks for telling me. Renata reviewed it this morning:', card: 6, tick: 'Reviewed by your care team' },
+        { from: 'agent', text: 'Your 32-week visit is Thursday. I drafted 3 questions from your record:', rich: { icon: 'cal', title: '32-week visit prep', sub: 'Thu 10:30 · Dr. Bollag · 3 questions', card: 2 }, sources: ['Your May labs', 'Your notes, week 30', 'ACIP / ACOG guidance'] },
       ],
       suggestions: [
-        { label: 'How’s my blood pressure?', reply: [{ from: 'agent', text: 'Steady. It’s stayed in a healthy range across your last 5 visits:', card: 1 }] },
-        { label: 'Is my migraine med OK now?', reply: [{ from: 'agent', text: 'Here’s what MotherToBaby says about sumatriptan in the third trimester. I never suggest doses, so let’s add it to Thursday’s questions:', card: 4 }] },
-        { label: 'What’s Tdap?', reply: [{ from: 'agent', text: 'A vaccine recommended between weeks 27 and 36. You’re at 32 and it isn’t on your record yet:', card: 3 }] },
+        { label: 'How’s my blood pressure?', reply: [{ from: 'agent', text: 'Steady. It’s stayed in a healthy range across your last 5 visits.', rich: { icon: 'chart', title: 'Blood pressure, weeks 16–31', sub: 'In a healthy range · 5 readings', card: 1 }, sources: ['Your visit readings'] }] },
+        { label: 'Is my migraine med OK now?', reply: [{ from: 'agent', text: 'Here’s what MotherToBaby says about sumatriptan in the third trimester. I never suggest doses, so I added it to Thursday’s questions.', rich: { icon: 'book', title: 'Sumatriptan in the third trimester', sub: 'MotherToBaby · added to visit prep', card: 4 }, sources: ['MotherToBaby'] }] },
+        { label: 'I’m breathless even sitting down', reply: [
+          { from: 'agent', text: 'That’s not something to wait on, Nina. I want a person on this now.', special: 'escalation', tick: 'Renata, RN, has been notified' },
+          { from: 'agent', text: 'I’ve shared tonight’s messages and your recent readings with her, so you won’t have to repeat yourself.', sources: ['Tonight’s chat', 'Blood pressure, weeks 16–31'] },
+        ] },
       ],
     },
     feed: [
@@ -122,13 +140,13 @@ export const trellisPersonas: Record<string, TrellisPersona> = {
     moatNote: 'Day 1 — 2 imported lab draws. The record starts here.',
     chat: {
       turns: [
-        { from: 'agent', time: '7:40 PM', text: 'Welcome, Sasha. I’m here whenever you want to talk. The more you share, the more useful I get:', card: 0 },
+        { from: 'agent', time: '7:40 PM', text: 'Welcome, Sasha. Before we start: I only use what you tell me or choose to connect. You can see or remove any of it, anytime.', special: 'memory', tick: 'Never sold. Never used to train ads.' },
         { from: 'user', time: '7:44 PM', text: 'Is it normal to feel this nauseous already?' },
-        { from: 'agent', text: 'Very common at 6 weeks, and it often peaks around week 9. Here’s what’s typical and what’s worth a call:', card: 2 },
-        { from: 'agent', text: 'Your two hCG draws are already on your timeline:', card: 1 },
+        { from: 'agent', text: 'Very common at 6 weeks, and it often peaks around week 9.', rich: { icon: 'book', title: 'Week 6: what’s typical, what’s worth a call', sub: '5 min read', card: 2 }, sources: ['Reviewed by UW Medicine OB'] },
       ],
       suggestions: [
         { label: 'When is my first visit?', reply: [{ from: 'agent', text: 'Your dating ultrasound is June 24 at Cedar Women’s Clinic, and your first prenatal visit is July 1. I’ll help you prep the week before.' }] },
+        { label: 'Show my timeline', reply: [{ from: 'agent', text: 'Your two hCG draws are already on it.', rich: { icon: 'map', title: 'Your journey', sub: '2 hCG draws · next: dating ultrasound', card: 1 } }] },
         { label: 'OB or midwife?', reply: [{ from: 'agent', text: 'A good one to settle by week 10. I can walk you through how they differ and save questions for your first visit.' }] },
       ],
     },
@@ -173,12 +191,21 @@ export const trellisPersonas: Record<string, TrellisPersona> = {
     chat: {
       turns: [
         { from: 'agent', time: '6:30 AM', text: 'Good morning, Maya. Last week you said sleep was the hardest part. How has this week felt?' },
-        { from: 'user', time: '6:41 AM', text: 'A little better. Asher was cluster feeding at 2 AM again though.' },
-        { from: 'agent', text: 'Logged. Renata reviewed your 2 AM question:', card: 4 },
-        { from: 'agent', text: 'At your 36-week visit you said you wanted to breastfeed. Leah is on your care team if you want help:', card: 0 },
+        { from: 'user', time: '6:41 AM', voice: { length: '0:14', transcript: 'A little better. Asher was cluster feeding at 2 AM again though, and I’m running on empty.' } },
+        { from: 'agent', text: 'That sounds exhausting, Maya. Cluster feeding at 6 weeks is very common, often a growth spurt. Renata looked at your 2 AM note:', card: 4, tick: 'Reviewed by your care team' },
+        { from: 'agent', text: 'At your 36-week visit you said you wanted to breastfeed. Want me to set up time with Leah?', rich: { icon: 'user', title: 'Leah Whitfield, IBCLC', sub: 'Lactation consultant · your care team', card: 0 }, sources: ['36-week visit notes'] },
       ],
       suggestions: [
-        { label: 'What changed at my visit?', reply: [{ from: 'agent', text: 'Here’s yesterday’s visit in plain language:', card: 1 }] },
+        { label: 'Book time with Leah', reply: [
+          { from: 'agent', text: 'Leah has three openings this week. Video or in person?', special: 'slots', sources: ['Leah’s calendar', 'Your plan benefits'] },
+          { from: 'agent', text: 'I skipped early mornings, since you said nights are the hardest right now.' },
+        ] },
+        { label: 'Wed 2:30 PM, video', after: 0, reply: [
+          { from: 'agent', text: 'Booked. You’re all set:', special: 'booked', tick: 'Confirmed with Leah’s schedule' },
+          { from: 'agent', text: 'Want me to share this week’s feeding log with Leah before the visit? Only she will see it.' },
+        ] },
+        { label: 'Yes, share it', after: 1, reply: [{ from: 'agent', text: 'Shared with Leah. You can stop sharing anytime from What I know.' }] },
+        { label: 'What changed at my visit?', reply: [{ from: 'agent', text: 'Healing is on track, and one thing changed in your care plan:', rich: { icon: 'cal', title: 'Your 6-week visit, in plain language', sub: 'Clinician-reviewed · 1 care-plan change', card: 1 } }] },
         { label: 'How far have we come?', reply: [{ from: 'agent', text: 'Six weeks in. Here’s your fourth trimester so far:', card: 3 }] },
       ],
     },

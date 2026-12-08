@@ -2489,7 +2489,8 @@
 
 .tchat__log { display: flex; flex-direction: column; gap: 12px; }
 .tchat__turn { display: flex; flex-direction: column; gap: 8px; }
-.tchat__turn[hidden], .tchat__reply[hidden], .tchat__typing[hidden] { display: none; }
+.tchat__turn[hidden], .tchat__reply[hidden], .tchat__typing[hidden], .tchat__chip[hidden] { display: none; }
+.tchat__group { display: flex; flex-direction: column; gap: 12px; }
 .tchat__reply { display: flex; flex-direction: column; gap: 12px; }
 .tchat__time { margin: 4px 0 0; text-align: center; font-size: 0.68rem; letter-spacing: 0.04em; color: var(--taupe-600); }
 .tchat__row { display: flex; align-items: flex-end; gap: 8px; }
@@ -2558,3 +2559,82 @@
 .trellis-tier-badge--t2 { color: #156b76; border-color: #156b76; }
 .trellis-tier-badge--t3, .trellis-card-tier--t3 { color: #685b46; border-color: #685b46; }
 .trellis-tier-badge--t4 { color: var(--grey-600); border-color: var(--grey-600); }
+
+/* ── Chat v2: presence, compact cards, sources, ticks, voice, specials ── */
+.tchat__presence { display: inline-flex; align-items: center; gap: 6px; font-size: 0.7rem; color: var(--blue-700, #245a72); white-space: nowrap; }
+.tchat__presence-dot { width: 8px; height: 8px; border-radius: 50%; background: #2f9e6f; }
+
+/* No internal tier codes in the chat */
+.tchat .trellis-card-tier { display: none; }
+
+.tchat__rich { border-radius: 16px; }
+.tchat__rich-row {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--white, #fff); border: 1px solid var(--sand-300); border-radius: 16px;
+  padding: 11px 14px; list-style: none; cursor: default;
+}
+details.tchat__rich > summary { cursor: pointer; }
+details.tchat__rich > summary::-webkit-details-marker { display: none; }
+details.tchat__rich > summary:focus-visible { outline: 2px solid var(--blue-900); outline-offset: 2px; }
+details.tchat__rich[open] > summary { border-bottom-left-radius: 6px; border-bottom-right-radius: 6px; }
+details.tchat__rich[open] .tchat__rich-chev { transform: rotate(90deg); }
+.tchat__rich-body { margin-top: 8px; }
+.tchat__rich-icon { width: 36px; height: 36px; border-radius: 10px; flex: none; display: grid; place-items: center; background: var(--aqua-100); color: #156b76; }
+.tchat__rich-text { display: flex; flex-direction: column; min-width: 0; }
+.tchat__rich-title { font-size: 0.88rem; font-weight: 600; line-height: 1.3; color: var(--blue-900); }
+.tchat__rich-sub { font-size: 0.78rem; line-height: 1.35; color: var(--blue-700, #245a72); }
+.tchat__rich-chev { margin-left: auto; flex: none; color: var(--taupe-600); transition: transform 0.15s ease; }
+
+.tchat__sources { margin: 0 0 0 30px; display: flex; flex-wrap: wrap; gap: 6px; }
+.tchat__source { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.66rem; letter-spacing: 0.03em; padding: 3px 8px; border-radius: 999px; background: #efe9dd; color: #4f4536; }
+.tchat__tick { margin: 0 0 0 30px; display: flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 600; color: #156b76; }
+
+.tchat__voice { max-width: 84%; display: flex; flex-direction: column; gap: 8px; padding: 10px 13px; border-radius: 18px; border-bottom-right-radius: 6px; background: var(--blue-900); color: var(--bone-50); }
+.tchat__voice-top { display: flex; align-items: center; gap: 10px; }
+.tchat__play { width: 30px; height: 30px; border-radius: 50%; flex: none; display: grid; place-items: center; background: var(--aqua-400); color: var(--blue-900); }
+.tchat__wave { display: flex; align-items: center; gap: 2px; height: 24px; }
+.tchat__wave b { display: block; width: 3px; border-radius: 2px; background: #93bdcc; }
+.tchat__voice-len { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.7rem; color: #c4dbe4; }
+.tchat__voice-text { margin: 0; font-size: 0.82rem; line-height: 1.4; font-style: italic; color: #d6e6ec; }
+
+.tchat__card { background: var(--white, #fff); border: 1px solid var(--sand-300); border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.tchat__card--ok { border: 1.5px solid #1a7d8a; }
+.tchat__eyebrow { display: block; margin: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: #685b46; }
+.tchat__eyebrow--alert { color: #a8401c; }
+.tchat__eyebrow--ok { color: #156b76; }
+.tchat__card-title { display: block; margin: 0; font-family: 'Newsreader', Georgia, serif; font-size: 1.12rem; line-height: 1.25; color: var(--blue-900); }
+
+.tchat__memory { margin: 0; padding: 0; list-style: none; }
+.tchat__memory li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px solid #efe9dd; }
+.tchat__memory li:first-child { border-top: 0; }
+.tchat__memory-what { display: block; font-size: 0.86rem; color: var(--blue-900); }
+.tchat__memory-from { display: block; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.64rem; letter-spacing: 0.04em; text-transform: uppercase; color: #685b46; margin-top: 2px; }
+.tchat__memory-gone { font-size: 0.8rem; font-style: italic; color: #685b46; }
+.tchat__link-btn { min-height: 32px; padding: 0 6px; border: 0; background: none; font: 600 0.78rem/1 'Hanken Grotesk', system-ui, sans-serif; color: #156b76; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.tchat__link-btn:focus-visible { outline: 2px solid var(--blue-900); outline-offset: 2px; border-radius: 4px; }
+.tchat__btn { align-self: flex-start; display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; background: var(--blue-900); color: var(--bone-50); font-size: 0.8rem; font-weight: 600; }
+
+.tchat__esc { background: #fff4ef; border: 1.5px solid #d9643a; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.tchat__esc-call { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; border: 0; border-radius: 999px; background: #b8441f; color: #fff; font: 700 0.92rem/1 'Hanken Grotesk', system-ui, sans-serif; cursor: pointer; }
+.tchat__esc-call:focus-visible { outline: 2px solid var(--blue-900); outline-offset: 2px; }
+.tchat__esc-911 { margin: 0; text-align: center; font-size: 0.8rem; font-weight: 600; color: var(--blue-900); }
+
+.tchat__person { display: flex; gap: 10px; align-items: flex-start; }
+.tchat__person-av { width: 34px; height: 34px; border-radius: 50%; flex: none; display: grid; place-items: center; background: var(--blue-900); color: var(--bone-50); font-size: 0.72rem; font-weight: 700; border: 2px solid var(--aqua-400); box-sizing: border-box; }
+.tchat__seg { margin: 0; align-self: flex-start; display: flex; padding: 3px; border-radius: 999px; background: #efe9dd; }
+.tchat__seg span { padding: 6px 14px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; color: #4f4536; }
+.tchat__seg .tchat__seg-on { background: var(--blue-900); color: var(--bone-50); }
+.tchat__slots { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tchat__slots li { display: flex; flex-direction: column; gap: 2px; padding: 9px 11px; border: 1.5px solid var(--sand-300); border-radius: 12px; }
+.tchat__slots b { font-size: 0.82rem; color: var(--blue-900); }
+.tchat__slots small { font-size: 0.7rem; color: #685b46; }
+.tchat__ok-icon { width: 36px; height: 36px; border-radius: 50%; flex: none; display: grid; place-items: center; background: #1a7d8a; color: #fff; }
+.tchat__done { margin: 0; padding: 10px 0 0; list-style: none; display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #efe9dd; }
+.tchat__done li { position: relative; padding-left: 20px; font-size: 0.8rem; line-height: 1.4; color: var(--blue-900); }
+.tchat__done li::before { content: ''; position: absolute; left: 2px; top: 4px; width: 9px; height: 5px; border-left: 2.4px solid #156b76; border-bottom: 2.4px solid #156b76; transform: rotate(-45deg); }
+.tchat__acts { margin: 0; display: flex; gap: 8px; }
+.tchat__ghost { display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--blue-900); font-size: 0.78rem; font-weight: 600; color: var(--blue-900); }
+
+.tchat__composer { gap: 8px; }
+.tchat__composer-text { flex: 1; }
+.tchat__mic { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--aqua-100); color: var(--blue-900); flex: none; }
