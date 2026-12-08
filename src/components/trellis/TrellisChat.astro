@@ -1,6 +1,7 @@
 ---
-// The Trellis agent as a chat thread: the patient talks, the agent answers,
-// and the agent's answers carry the same feed cards the Home tab shows.
+// The Trellis agent as a chat thread: the patient talks (or sends a voice
+// note), and the agent answers with compact cards that open to the same
+// feed cards the Home tab shows, plus where each claim came from.
 import TrellisFeedCard from './TrellisFeedCard.astro';
 import type { TrellisPersona, TrellisChatTurn } from '../../data/trellis';
 
@@ -12,6 +13,31 @@ const { turns, suggestions } = persona.chat;
 let cardSeq = 100;
 const nextKey = () => cardSeq++;
 const initials = persona.first.split(' ').map((p) => p[0]).join('').slice(0, 2);
+
+const ICONS: Record<string, string> = {
+  cal: 'M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 011 1v13a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1z',
+  chart: 'M4 19h16M6 15l4-5 4 3 5-7',
+  book: 'M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 5v16',
+  map: 'M9 4l6 2 6-2v14l-6 2-6-2-6 2V6zM9 4v14M15 6v14',
+  user: 'M12 4a4 4 0 110 8 4 4 0 010-8zM4 21a8 8 0 0116 0',
+};
+const WAVE = [6, 10, 16, 22, 14, 8, 18, 24, 12, 6, 10, 20, 16, 8, 14, 22, 18, 10, 6, 12, 20, 24, 14, 8, 16, 10, 6, 12];
+const SLOTS = [
+  { when: 'Tue 10:00 AM', how: 'Video' },
+  { when: 'Wed 2:30 PM', how: 'Video' },
+  { when: 'Thu 9:00 AM', how: 'Video' },
+  { when: 'More times', how: 'Next week' },
+];
+const MEMORY = [
+  { what: 'Due date', from: 'From you · today' },
+  { what: 'Two hCG results', from: 'From Cedar Women’s Clinic' },
+  { what: 'Feeling nauseous', from: 'From this chat' },
+];
+const who = (t: TrellisChatTurn) => (t.from === 'agent' ? 'Trellis: ' : `${persona.first}: `);
+const groups = [
+  { turns, reply: -1 },
+  ...suggestions.map((s, i) => ({ turns: [{ from: 'user', text: s.label } as TrellisChatTurn, ...s.reply], reply: i })),
+];
 ---
 <div class="tchat">
   <header class="tchat__head">
@@ -20,45 +46,125 @@ const initials = persona.first.split(' ').map((p) => p[0]).join('').slice(0, 2);
     </span>
     <span class="tchat__head-text">
       <span class="tchat__head-name">Trellis</span>
-      <span class="tchat__head-sub">Your care team reviews what matters</span>
+      <span class="tchat__presence"><span class="tchat__presence-dot" aria-hidden="true"></span>Your care team is on · Renata, RN</span>
     </span>
   </header>
 
   <div class="tchat__log" role="log" aria-live="polite" aria-label={`Conversation with Trellis, as ${persona.first}`} data-chat-log>
-    {turns.map((t: TrellisChatTurn) => (
-      <div class:list={['tchat__turn', `tchat__turn--${t.from}`]}>
-        {t.time && <p class="tchat__time">{t.time}</p>}
-        <div class="tchat__row">
-          {t.from === 'agent' && <span class="tchat__dot" aria-hidden="true"></span>}
-          <p class="tchat__bubble"><span class="visually-hidden">{t.from === 'agent' ? 'Trellis: ' : `${persona.first}: `}</span>{t.text}</p>
-          {t.from === 'user' && <span class="tchat__me" aria-hidden="true">{initials}</span>}
-        </div>
-        {typeof t.card === 'number' && persona.feed[t.card] && (
-          <div class="tchat__attach">
-            <TrellisFeedCard card={persona.feed[t.card]} personaId={persona.id} cardIndex={nextKey()} />
-          </div>
-        )}
-      </div>
-    ))}
-
-    {suggestions.map((s, i) => (
-      <div class="tchat__reply" data-chat-reply={i} hidden>
-        <div class="tchat__turn tchat__turn--user">
-          <div class="tchat__row">
-            <p class="tchat__bubble"><span class="visually-hidden">{persona.first}: </span>{s.label}</p>
-            <span class="tchat__me" aria-hidden="true">{initials}</span>
-          </div>
-        </div>
-        {s.reply.map((t) => (
-          <div class="tchat__turn tchat__turn--agent" data-chat-answer>
+    {groups.map((group) => (
+      <div class:list={['tchat__group', { tchat__reply: group.reply >= 0 }]} data-chat-reply={group.reply >= 0 ? group.reply : undefined} hidden={group.reply >= 0}>
+        {group.turns.map((t, ti) => (
+          <div class:list={['tchat__turn', `tchat__turn--${t.from}`]} data-chat-answer={group.reply >= 0 && ti > 0 ? '' : undefined}>
+            {t.time && <p class="tchat__time">{t.time}</p>}
             <div class="tchat__row">
-              <span class="tchat__dot" aria-hidden="true"></span>
-              <p class="tchat__bubble"><span class="visually-hidden">Trellis: </span>{t.text}</p>
+              {t.from === 'agent' && <span class="tchat__dot" aria-hidden="true"></span>}
+              {t.voice ? (
+                <div class="tchat__voice">
+                  <div class="tchat__voice-top" aria-hidden="true">
+                    <span class="tchat__play"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></span>
+                    <span class="tchat__wave">{WAVE.map((h) => <b style={`height:${h}px`}></b>)}</span>
+                    <span class="tchat__voice-len">{t.voice.length}</span>
+                  </div>
+                  <p class="tchat__voice-text"><span class="visually-hidden">{who(t)}Voice note, {t.voice.length}: </span>“{t.voice.transcript}”</p>
+                </div>
+              ) : t.text && (
+                <p class="tchat__bubble"><span class="visually-hidden">{who(t)}</span>{t.text}</p>
+              )}
+              {t.from === 'user' && <span class="tchat__me" aria-hidden="true">{initials}</span>}
             </div>
+
             {typeof t.card === 'number' && persona.feed[t.card] && (
+              <div class="tchat__attach"><TrellisFeedCard card={persona.feed[t.card]} personaId={persona.id} cardIndex={nextKey()} /></div>
+            )}
+
+            {t.rich && (
               <div class="tchat__attach">
-                <TrellisFeedCard card={persona.feed[t.card]} personaId={persona.id} cardIndex={nextKey()} />
+                {typeof t.rich.card === 'number' && persona.feed[t.rich.card] ? (
+                  <details class="tchat__rich">
+                    <summary class="tchat__rich-row">
+                      <span class="tchat__rich-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={ICONS[t.rich.icon]} /></svg></span>
+                      <span class="tchat__rich-text"><span class="tchat__rich-title">{t.rich.title}</span><span class="tchat__rich-sub">{t.rich.sub}</span></span>
+                      <svg class="tchat__rich-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                    </summary>
+                    <div class="tchat__rich-body"><TrellisFeedCard card={persona.feed[t.rich.card]} personaId={persona.id} cardIndex={nextKey()} /></div>
+                  </details>
+                ) : (
+                  <div class="tchat__rich-row">
+                    <span class="tchat__rich-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={ICONS[t.rich.icon]} /></svg></span>
+                    <span class="tchat__rich-text"><span class="tchat__rich-title">{t.rich.title}</span><span class="tchat__rich-sub">{t.rich.sub}</span></span>
+                  </div>
+                )}
               </div>
+            )}
+
+            {t.special === 'escalation' && (
+              <div class="tchat__attach">
+                <div class="tchat__esc">
+                  <p class="tchat__eyebrow tchat__eyebrow--alert">Get care now</p>
+                  <p class="tchat__card-title">Call your care line. Someone answers 24/7.</p>
+                  <button type="button" class="tchat__esc-call">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.5c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg>
+                    Call care line
+                  </button>
+                  <p class="tchat__esc-911">If it gets worse, call 911.</p>
+                </div>
+              </div>
+            )}
+
+            {t.special === 'memory' && (
+              <div class="tchat__attach">
+                <div class="tchat__card">
+                  <p class="tchat__eyebrow">What I know so far</p>
+                  <ul class="tchat__memory" data-chat-memory>
+                    {MEMORY.map((m) => (
+                      <li>
+                        <span><span class="tchat__memory-what">{m.what}</span><span class="tchat__memory-from">{m.from}</span></span>
+                        <button type="button" class="tchat__link-btn" data-chat-forget aria-label={`Remove ${m.what}`}>Remove</button>
+                      </li>
+                    ))}
+                  </ul>
+                  <span class="tchat__btn">Connect your health record</span>
+                </div>
+              </div>
+            )}
+
+            {t.special === 'slots' && (
+              <div class="tchat__attach">
+                <div class="tchat__card">
+                  <div class="tchat__person">
+                    <span class="tchat__person-av" aria-hidden="true">LW</span>
+                    <span><span class="tchat__memory-what">Leah Whitfield, IBCLC</span><span class="tchat__memory-from">30-min lactation visit · covered by your plan</span></span>
+                  </div>
+                  <p class="tchat__seg" aria-label="Visit type: video"><span class="tchat__seg-on">Video</span><span>In person</span></p>
+                  <ul class="tchat__slots" aria-label="Open times">
+                    {SLOTS.map((s) => <li><b>{s.when}</b><small>{s.how}</small></li>)}
+                  </ul>
+                </div>
+              </div>
+            )}
+
+            {t.special === 'booked' && (
+              <div class="tchat__attach">
+                <div class="tchat__card tchat__card--ok">
+                  <div class="tchat__person">
+                    <span class="tchat__ok-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>
+                    <span><span class="tchat__eyebrow tchat__eyebrow--ok">Confirmed</span><span class="tchat__card-title">Lactation visit with Leah</span><span class="tchat__memory-from">Wed · 2:30–3:00 PM · Video</span></span>
+                  </div>
+                  <ul class="tchat__done">
+                    <li>Added to your calendar</li>
+                    <li>Reminder 1 hour before, with the video link</li>
+                    <li>Asher’s feeding log from this week is ready to share</li>
+                  </ul>
+                  <p class="tchat__acts"><span class="tchat__ghost">Reschedule</span><span class="tchat__ghost">Cancel</span></p>
+                </div>
+              </div>
+            )}
+
+            {t.sources && (
+              <p class="tchat__sources"><span class="visually-hidden">Sources: </span>{t.sources.map((src) => <span class="tchat__source">{src}</span>)}</p>
+            )}
+            {t.tick && (
+              <p class="tchat__tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>{t.tick}</p>
             )}
           </div>
         ))}
@@ -71,14 +177,13 @@ const initials = persona.first.split(' ').map((p) => p[0]).join('').slice(0, 2);
   <div class="tchat__dock">
     <div class="tchat__chips" role="group" aria-label="Suggested replies">
       {suggestions.map((s, i) => (
-        <button type="button" class="tchat__chip" data-chat-chip={i}>{s.label}</button>
+        <button type="button" class="tchat__chip" data-chat-chip={i} data-chat-after={s.after} hidden={typeof s.after === 'number'}>{s.label}</button>
       ))}
     </div>
     <div class="tchat__composer" aria-hidden="true">
-      <span class="tchat__composer-text">Message Trellis…</span>
-      <span class="tchat__send">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-      </span>
+      <span class="tchat__composer-text">Type, or hold to talk</span>
+      <span class="tchat__mic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></span>
+      <span class="tchat__send"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span>
     </div>
   </div>
 </div>
