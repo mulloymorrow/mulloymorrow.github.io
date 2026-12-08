@@ -711,3 +711,7 @@ html.style-liner.style-liner:root .section-title.glyph-head { justify-content: f
 .voice-legend span { display: inline-flex; align-items: center; gap: 0.55em; }
 .voice-legend__rigor { color: var(--voice-rigor-text, #006a70); }
 .voice-legend__human { color: var(--voice-human-text, #a63c0e); }
+
+/* Logos with a light-background version: dark ink on Paper, the original on Band */
+html.style-liner.theme-warm .themed-logo--dark-bg { display: none !important; }
+html.style-liner:not(.theme-warm) .themed-logo--light-bg { display: none !important; }

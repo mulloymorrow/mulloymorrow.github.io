@@ -29,7 +29,7 @@ const lead = (s: string) => (s ?? '').split(/\n\s*\n/)[0].replace(/\*\*/g, '');
             <summary class="tracks__row">
               <span class="tracks__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               <span class:list={['tracks__logo', { 'tracks__logo--dark': r.logoOnDark }]}>
-                {r.logo && <img src={r.logo} alt=""  width="28" height="28" />}
+                {r.logo && <img src={r.logo} alt="" width="28" height="28" />}
               </span>
               <span class="tracks__main">
                 <span class="tracks__company">{r.company}{r.badgeText && <span class="tracks__badge">{r.badgeText}</span>}</span>
