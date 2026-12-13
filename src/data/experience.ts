@@ -8,7 +8,6 @@ export const experiences: any[] = [
     companyUrl: "https://www.jointrellishealth.com/",
     role: "Founding CTO",
     period: "August 2026 - Present",
-    location: "Seattle, WA",
     summary: "Lead all product and engineering for a maternal and family health platform: consumer app, health system platform, and lab ordering system.",
     highlights: [
       "Built a multi-agent development system in which persona agents with distinct contexts move work through shared engineering, legal, and visual QA registries, from design to production.",
@@ -189,15 +188,15 @@ Inside the deck: the thesis, the product, what we've learned in beta, and the pa
   },
   {
     company: "Compass Real Estate",
-    rigor: "Founded the New York and Seattle AI teams, built the early ML platform, and shipped search ranking gains.",
+    rigor: "Founded two of the company's AI teams, built the early ML platform, and shipped search ranking gains.",
     human: "It helped people searching for a home find the right listings faster.",
     companyUrl: "https://compass.com",
     role: "Staff ML Engineer / Founding MLE",
     period: "January 2019 - January 2020",
     location: "New York, NY",
-    summary: "Founded the New York and Seattle AI teams, built the early ML platform, and shipped search ranking gains in MRR and CTR.",
+    summary: "Founded two of the company's AI teams, built the early ML platform, and shipped search ranking gains in MRR and CTR.",
     highlights: [
-      "Founded the New York and Seattle AI teams",
+      "Founded two of the company's AI teams",
       "Built the early ML platform",
       "Shipped search ranking gains in MRR and CTR"
     ],

@@ -42,7 +42,6 @@ const lead = (s: string) => (s ?? '').split(/\n\s*\n/)[0].replace(/\*\*/g, '');
               <p>{lead(r.summary)}</p>
               <VoicePair rigor={r.rigor} human={r.human} />
               <p class="tracks__links">
-                {r.location && <span>{r.location}</span>}
                 {r.pinnedLink && (
                   <a href={r.pinnedLink.url} {...(r.pinnedLink.external === false ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>{r.pinnedLink.label} →</a>
                 )}
