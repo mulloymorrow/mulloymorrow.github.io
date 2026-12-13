@@ -3,6 +3,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Footer from '../../components/Footer.astro';
 import { standaloneEssays } from '../../data/writing';
+import FeatureArt from '../../components/feature/FeatureArt.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -17,7 +18,21 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const { Content } = await post.render();
+const { Content, headings } = await post.render();
+
+// Feature layout (opt-in per post): poster header, side contents list, "Written by" band.
+const feature = post.data.feature;
+const toc = feature ? headings.filter((h) => h.depth === 2) : [];
+const words = (post.body ?? '')
+  .replace(/^import .*$/gm, '')
+  .replace(/<[^>]+>/g, ' ')
+  .split(/\s+/)
+  .filter(Boolean).length;
+const readMinutes = Math.max(1, Math.round(words / 230));
+const shortDate = post.data.publishedAt.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+const descParts = feature?.highlight && post.data.description.includes(feature.highlight)
+  ? post.data.description.split(feature.highlight)
+  : null;
 
 const title = `${post.data.title} | Mulloy Morrow`;
 const description = post.data.description;
@@ -26,7 +41,8 @@ const canonicalUrl = new URL(`/blog/${post.slug}/`, Astro.site).toString();
 const formattedDate = post.data.publishedAt.toLocaleDateString('en-US', {
   year: 'numeric',
   month: 'long',
-  day: 'numeric'
+  day: 'numeric',
+  timeZone: 'UTC'
 });
 
 const formattedUpdatedDate = post.data.updatedAt?.toLocaleDateString('en-US', {
@@ -70,7 +86,7 @@ const articleSchema = {
 <Layout title={title} description={description} canonicalUrl={canonicalUrl} ogType="article">
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} slot="head" />
   
-  <article class="blog-post">
+  <article class={feature ? "blog-post blog-post--feature" : "blog-post"}>
     <!-- Breadcrumb -->
     <nav class="breadcrumb container" aria-label="Breadcrumb">
       <a href="/">Home</a>
@@ -80,6 +96,21 @@ const articleSchema = {
       <span class="breadcrumb__current">{post.data.title}</span>
     </nav>
 
+    {feature ? (
+    <header class="feature-head container">
+      <div class="feature-head__text">
+        <p class="feature-head__meta"><time datetime={post.data.publishedAt.toISOString()}>{shortDate}</time> · {readMinutes} min read</p>
+        <h1 class="feature-head__title">{post.data.title}</h1>
+        <p class="feature-head__dek">
+          {descParts ? <>{descParts[0]}<mark>{feature.highlight}</mark>{descParts.slice(1).join(feature.highlight)}</> : post.data.description}
+        </p>
+        {post.data.tags && post.data.tags.length > 0 && (
+          <div class="feature-head__tags">{post.data.tags.map((tag) => <span>{tag}</span>)}</div>
+        )}
+      </div>
+      {feature.art && <div class="feature-head__art"><FeatureArt name={feature.art} /></div>}
+    </header>
+    ) : (
     <header class="blog-post__header container">
       <div class="blog-post__meta animate-on-scroll">
         <time datetime={post.data.publishedAt.toISOString()}>
@@ -101,10 +132,27 @@ const articleSchema = {
         </div>
       )}
     </header>
+    )}
 
+    {feature ? (
+    <div class="feature-body container">
+      {toc.length > 0 && (
+        <nav class="feature-toc" aria-label="In this post">
+          <div class="feature-toc__in">
+            <p class="feature-toc__k">In this post</p>
+            <ol>{toc.map((h, i) => <li><span>{String(i + 1).padStart(2, '0')}</span><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+          </div>
+        </nav>
+      )}
+      <div class="blog-post__content">
+        <Content />
+      </div>
+    </div>
+    ) : (
     <div class="blog-post__content container">
       <Content />
     </div>
+    )}
     <script is:inline>
       // Wide tables scroll sideways on phones; make them reachable by keyboard.
       document.querySelectorAll('.blog-post__content table').forEach(function (t) {
@@ -112,21 +160,41 @@ const articleSchema = {
       });
     </script>
 
-    <footer class="blog-post__footer container">
+    {feature && (
+      <section class="feature-by" aria-label="About the author">
+        <div class="feature-by__in container">
+          <div>
+            <p class="feature-by__k">Written by</p>
+            <p class="feature-by__name">Mulloy Morrow</p>
+            <p class="feature-by__bio">Built to scale. Built to care. Founding CTO at Trellis Health; previously Spotify, OfferUp and Compass.</p>
+          </div>
+          <div>
+            <p class="feature-by__k">Also read</p>
+            <ul>
+              {(post.data.related ?? standaloneEssays.map((e) => ({ title: e.title, href: e.slug }))).map((link) => <li><a href={link.href}>{link.title}</a></li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+    )}
+
+    <footer class={feature ? "blog-post__footer blog-post__footer--feature container" : "blog-post__footer container"}>
+{!feature && (
       <div class="blog-post__author">
         <div class="author__info">
           <span class="author__name">Mulloy Morrow</span>
           <span class="author__title">Founder. Tech Leader. Builder.</span>
         </div>
       </div>
-      <div class="blog-post__related">
+      )}
+      {!feature && <div class="blog-post__related">
         <h2>Also read</h2>
         <ul>
           {post.data.related
             ? post.data.related.map((link) => <li><a href={link.href}>{link.title}</a></li>)
             : standaloneEssays.map((essay) => <li><a href={essay.slug}>{essay.title}</a></li>)}
         </ul>
-      </div>
+      </div>}
       <div class="blog-post__nav">
         <a href="/blog" class="blog-post__back">
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -148,7 +216,7 @@ const articleSchema = {
   }
 
   .breadcrumb {
-    padding: var(--space-4) 0;
+    padding-block: var(--space-4);
     font-size: var(--text-sm);
     color: var(--color-text-muted);
   }
@@ -539,5 +607,62 @@ const articleSchema = {
     .blog-post__content :global(li) {
       font-size: var(--text-base);
     }
+  }
+
+  /* ── Feature layout ─────────────────────────────────── */
+  .feature-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 56px;
+    align-items: center;
+    padding-block: var(--space-10) var(--space-12);
+    border-bottom: 1.5px solid var(--ln-rule-strong);
+  }
+  .feature-head__meta { margin: 0; font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ln-accent-text); }
+  .feature-head__title { margin: 16px 0 0; font-family: var(--font-heading); font-weight: 400; font-size: clamp(38px, 5.4vw, 72px); line-height: 0.95; text-transform: uppercase; color: var(--ln-ink); }
+  .feature-head__dek { margin: 24px 0 0; max-width: 640px; font-size: clamp(18px, 1.8vw, 22px); line-height: 1.45; color: var(--ln-ink-soft); }
+  .feature-head__dek mark { background: #ff6a2b; color: #13302f; padding: 0 4px; font-weight: 500; }
+  .feature-head__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .feature-head__tags span { font-family: var(--font-mono); font-size: 12px; padding: 5px 10px; border: 1px solid var(--ln-rule-strong); color: var(--ln-ink); }
+
+  .feature-body {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 720px);
+    gap: 64px;
+    justify-content: center;
+    padding-block: var(--space-12) var(--space-8);
+  }
+  .feature-body .blog-post__content { max-width: 720px; padding-bottom: 0; }
+  .feature-toc__in { position: sticky; top: 96px; border-top: 1.5px solid var(--ln-rule-strong); padding-top: 14px; }
+  .feature-toc__k { margin: 0 0 10px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ln-muted); }
+  .feature-toc ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.35; }
+  .feature-toc li { display: flex; gap: 10px; }
+  .feature-toc li span { font-family: var(--font-mono); font-size: 11px; color: var(--ln-accent-text); padding-top: 2px; }
+  .feature-toc a { color: var(--ln-ink); text-decoration: none; }
+  .feature-toc a:hover { color: var(--ln-accent-text); text-decoration: underline; }
+
+  /* Pull quote and closing line */
+  .blog-post--feature .blog-post__content :global(blockquote) { margin: 28px 0 32px; padding: 28px 28px 24px 84px; position: relative; background: var(--ln-sleeve); border: 0; border-top: 1.5px solid var(--ln-rule-strong); }
+  .blog-post--feature .blog-post__content :global(blockquote p:first-child) { font-family: var(--font-heading); font-size: clamp(19px, 2vw, 24px); line-height: 1.25; text-transform: uppercase; color: var(--ln-ink); margin: 0; }
+  .blog-post--feature .blog-post__content :global(blockquote p:last-child:not(:first-child)) { margin: 14px 0 0; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ln-muted); }
+  .blog-post--feature .blog-post__content :global(.feature-close) { margin: 12px 0 0; padding-top: 24px; border-top: 1.5px solid var(--ln-rule-strong); font-family: var(--font-heading); font-size: clamp(19px, 2vw, 24px); line-height: 1.3; text-transform: uppercase; color: var(--ln-ink); }
+
+  /* Written by */
+  .feature-by { margin-top: var(--space-12); background: var(--ln-band); color: var(--ln-band-ink); }
+  .feature-by__in { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; padding-block: 48px; }
+  .feature-by__k { margin: 0 0 10px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ln-band-accent); }
+  .feature-by__name { margin: 0 0 6px; font-family: var(--font-heading); font-size: 22px; text-transform: uppercase; color: var(--ln-band-ink); }
+  .feature-by__bio { margin: 0; color: var(--ln-band-soft); line-height: 1.5; }
+  .feature-by ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .feature-by a { color: var(--ln-band-accent); }
+  .blog-post--feature .blog-post__content :global(h2.glyph-head) { margin-top: 56px; font-family: var(--font-heading); font-weight: 400; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.05; text-transform: uppercase; color: var(--ln-ink); }
+  .blog-post__footer--feature { border-top: 0; padding-top: var(--space-6); }
+
+  @media (max-width: 900px) {
+    .feature-head { grid-template-columns: 1fr; gap: 32px; }
+    .feature-head__art { max-width: 360px; }
+    .feature-body { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .feature-toc { display: none; }
+    .feature-by__in { grid-template-columns: 1fr; }
   }
 </style>

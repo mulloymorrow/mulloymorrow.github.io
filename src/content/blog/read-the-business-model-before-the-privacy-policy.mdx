@@ -9,6 +9,9 @@ tags:
   - Healthcare AI
   - Incentives
 draft: false
+feature:
+  art: business-model
+  highlight: The second one usually wins.
 related:
   - title: A Field Guide to Wrangling AI
     href: /blog/how-i-work/
@@ -20,6 +23,7 @@ related:
 
 import BizModelFigure from '../../components/BizModelFigure.astro';
 import NextPostSignup from '../../components/NextPostSignup.astro';
+import LinerNotes from '../../components/feature/LinerNotes.astro';
 
 I recently watched [Meredith Whittaker](https://en.wikipedia.org/wiki/Meredith_Whittaker), president of [Signal](https://signal.org), talk with [Jon Stewart](https://en.wikipedia.org/wiki/Jon_Stewart) on [*The Daily Show*](https://youtu.be/YUJCuBx9g94). One exchange explained more about privacy than any policy page I've read.
 
@@ -95,7 +99,7 @@ You don't need the policy to start. Ask:
 
 <BizModelFigure name="questions" />
 
-**Read the policy, but start with the revenue line. It tells you what the company needs from you, and that tells you what the policy is really protecting.**
+<p class="feature-close">Read the policy, but start with the revenue line. It tells you what the company needs from you, and that tells you what the policy is really protecting.</p>
 
 <NextPostSignup
   title="How the revenue line shaped Trellis's AI chat"
@@ -103,21 +107,19 @@ You don't need the policy to start. Ask:
   source="read-the-business-model-before-the-privacy-policy"
 />
 
----
-
-## Sources
-
-1. [The Daily Show: "Meredith Whittaker on Privacy & Challenging the Inevitability of AI"](https://youtu.be/YUJCuBx9g94) (YouTube)
-2. [Signal: "Privacy is Priceless, but Signal is Expensive" (Nov 16, 2023)](https://signal.org/blog/signal-is-expensive/)
-3. [Signal: Government Requests (2016 and 2026 subpoena entries)](https://signal.org/bigbrother/)
-4. [The New York Times: Jessica Burgess sentencing (Sept 22, 2023)](https://www.nytimes.com/2023/09/22/us/jessica-burgess-abortion-pill-nebraska.html)
-5. [KETV: Burgess sentencing coverage](https://www.ketv.com/article/nebraska-woman-helped-illegally-terminate-pregnancy-sentenced-prison/45265652)
-6. [Search warrant affidavit, Madison County, Nebraska](https://s3.documentcloud.org/documents/22129545/burgess-search-warrant-cr-22-150.pdf)
-7. [TechCrunch: "Teen and mom plead guilty to abortion charges based on Facebook data" (July 11, 2023)](https://techcrunch.com/2023/07/11/teen-and-mom-plead-guilty-to-abortion-charges-based-on-facebook-data/)
-8. [FTC: General Motors LLC Final Decision and Order](https://search.ftc.gov/system/files/ftc_gov/pdf/2423052c4828gmlexisfinalorder.pdf)
-9. [TechCrunch: "The FTC's data-sharing order against GM is finally settled" (Jan 14, 2026)](https://techcrunch.com/2026/01/14/the-ftcs-data-sharing-order-against-gm-is-finally-settled/)
-10. [BleepingComputer: "FTC bans GM from selling drivers' location data for five years"](https://www.bleepingcomputer.com/news/security/ftc-bans-general-motors-from-selling-drivers-location-data-for-five-years/)
-11. [Political.org: "Lindsay Clancy Case Explained" (updated Dec 12, 2026)](https://political.org/explained/lindsay-clancy-case/)
-12. [Jonie Johnston, PsyD: "Twelve Jurors Couldn't Agree About Lindsay Clancy" (Sept 7, 2026)](https://joniejohnstonpsyd.substack.com/p/twelve-jurors-couldnt-agree-about)
-13. [Boston.com: "Lindsay Clancy: A timeline of the Duxbury mother's mental health treatment" (Feb 21, 2023)](https://www.boston.com/news/crime/2023/02/21/lindsay-clancy-timeline-duxbury-mother-mental-health-treatment/)
-14. [Boston 25 News: Clancy defense seeks records (Dec 12, 2026)](https://www.boston25news.com/news/local/lindsay-clancys-defense-seeks-ex-husbands-cellphone-records-additional-surveillance-footage/EFR22OL6MNEAXLVFJLKPOR7I2A/)
+<LinerNotes items={[
+  { title: 'The Daily Show: “Meredith Whittaker on Privacy & Challenging the Inevitability of AI” (YouTube)', href: 'https://youtu.be/YUJCuBx9g94' },
+  { title: 'Signal: “Privacy is Priceless, but Signal is Expensive” (Nov 16, 2023)', href: 'https://signal.org/blog/signal-is-expensive/' },
+  { title: 'Signal: Government Requests (2016 and 2026 subpoena entries)', href: 'https://signal.org/bigbrother/' },
+  { title: 'The New York Times: Jessica Burgess sentencing (Sept 22, 2023)', href: 'https://www.nytimes.com/2023/09/22/us/jessica-burgess-abortion-pill-nebraska.html' },
+  { title: 'KETV: Burgess sentencing coverage', href: 'https://www.ketv.com/article/nebraska-woman-helped-illegally-terminate-pregnancy-sentenced-prison/45265652' },
+  { title: 'Search warrant affidavit, Madison County, Nebraska', href: 'https://s3.documentcloud.org/documents/22129545/burgess-search-warrant-cr-22-150.pdf' },
+  { title: 'TechCrunch: “Teen and mom plead guilty to abortion charges based on Facebook data” (July 11, 2023)', href: 'https://techcrunch.com/2023/07/11/teen-and-mom-plead-guilty-to-abortion-charges-based-on-facebook-data/' },
+  { title: 'FTC: General Motors LLC Final Decision and Order', href: 'https://search.ftc.gov/system/files/ftc_gov/pdf/2423052c4828gmlexisfinalorder.pdf' },
+  { title: 'TechCrunch: “The FTC’s data-sharing order against GM is finally settled” (Jan 14, 2026)', href: 'https://techcrunch.com/2026/01/14/the-ftcs-data-sharing-order-against-gm-is-finally-settled/' },
+  { title: 'BleepingComputer: “FTC bans GM from selling drivers’ location data for five years”', href: 'https://www.bleepingcomputer.com/news/security/ftc-bans-general-motors-from-selling-drivers-location-data-for-five-years/' },
+  { title: 'Political.org: “Lindsay Clancy Case Explained” (updated Dec 12, 2026)', href: 'https://political.org/explained/lindsay-clancy-case/' },
+  { title: 'Jonie Johnston, PsyD: “Twelve Jurors Couldn’t Agree About Lindsay Clancy” (Sept 7, 2026)', href: 'https://joniejohnstonpsyd.substack.com/p/twelve-jurors-couldnt-agree-about' },
+  { title: 'Boston.com: “Lindsay Clancy: A timeline of the Duxbury mother’s mental health treatment” (Feb 21, 2023)', href: 'https://www.boston.com/news/crime/2023/02/21/lindsay-clancy-timeline-duxbury-mother-mental-health-treatment/' },
+  { title: 'Boston 25 News: Clancy defense seeks records (Dec 12, 2026)', href: 'https://www.boston25news.com/news/local/lindsay-clancys-defense-seeks-ex-husbands-cellphone-records-additional-surveillance-footage/EFR22OL6MNEAXLVFJLKPOR7I2A/' },
+]} />
