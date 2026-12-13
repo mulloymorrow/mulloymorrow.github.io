@@ -41,6 +41,15 @@ const descParts = feature?.highlight && post.data.description.includes(feature.h
 const title = `${post.data.title} | Mulloy Morrow`;
 const description = post.data.description;
 const canonicalUrl = new URL(`/blog/${post.slug}/`, Astro.site).toString();
+// A post's own share image (frontmatter `image`, 2400x1260), else the site default.
+const share = post.data.image
+  ? {
+      ogImage: new URL(post.data.image, Astro.site).toString(),
+      ogImageWidth: 2400,
+      ogImageHeight: 1260,
+      ogImageAlt: post.data.imageAlt ?? post.data.title,
+    }
+  : {};
 
 const formattedDate = post.data.publishedAt.toLocaleDateString('en-US', {
   year: 'numeric',
@@ -82,12 +91,12 @@ const articleSchema = {
     "@type": "WebPage",
     "@id": canonicalUrl
   },
-  ...(post.data.image && { "image": post.data.image }),
+  ...(post.data.image && { "image": new URL(post.data.image, Astro.site).toString() }),
   ...(post.data.tags && { "keywords": post.data.tags.join(", ") })
 };
 ---
 
-<Layout title={title} description={description} canonicalUrl={canonicalUrl} ogType="article">
+<Layout title={title} description={description} canonicalUrl={canonicalUrl} ogType="article" {...share}>
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} slot="head" />
   
   <article class={feature ? "blog-post blog-post--feature" : "blog-post"}>

@@ -7,23 +7,23 @@ const { name } = Astro.props;
 {name === 'business-model' && (
   <div class="fa fa--scale" aria-hidden="true">
     <div class="fa-doc"><i></i><i></i><i style="width:70%"></i><i></i><i style="width:55%"></i></div>
-    <span class="fa-label" style="left:12%;top:32%">Privacy policy</span>
+    <span class="fa-label" style="left:14%;top:5%">Privacy policy</span>
     <div class="fa-beam"></div><div class="fa-post"></div><div class="fa-base"></div>
     <div class="fa-coin2"></div><div class="fa-coin">$</div>
-    <span class="fa-label" style="right:11%;top:60%">Revenue line</span>
+    <span class="fa-label" style="right:11%;top:52%">Revenue line</span>
     <span class="fa-cat">The heavier<br />document</span><span class="fa-catn">MM-B07</span>
   </div>
 )}
 
 <style>
   .fa { position: relative; aspect-ratio: 1; width: 100%; background: var(--ln-sleeve); border: 1.5px solid var(--ln-rule-strong); overflow: hidden; color: var(--ln-ink); }
-  .fa-doc { position: absolute; left: 12%; top: 8%; width: 24%; height: 22%; background: var(--ln-card); border: 1.5px solid var(--ln-rule-strong); padding: 8% 3% 0; box-sizing: border-box; }
+  .fa-doc { position: absolute; left: 14%; top: 12.5%; width: 24%; height: 22%; background: var(--ln-card); border: 1.5px solid var(--ln-rule-strong); padding: 8% 3% 0; box-sizing: border-box; }
   .fa-doc i { display: block; height: 3px; background: var(--ln-rule); margin: 0 0 7px; }
-  .fa-beam { position: absolute; left: 10%; right: 10%; top: 34%; height: 4px; background: var(--ln-ink); transform: rotate(-9deg); }
-  .fa-post { position: absolute; left: 49%; top: 34%; width: 4px; height: 44%; background: var(--ln-ink); }
-  .fa-base { position: absolute; left: 34%; right: 34%; bottom: 16%; height: 4px; background: var(--ln-ink); }
-  .fa-coin { position: absolute; right: 11%; top: 30%; width: 26%; aspect-ratio: 1; border-radius: 50%; background: #ff6a2b; mix-blend-mode: multiply; display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-size: clamp(28px, 3.4vw, 44px); color: #13302f; }
-  .fa-coin2 { position: absolute; right: 20%; top: 38%; width: 20%; aspect-ratio: 1; border-radius: 50%; background: #00838a; mix-blend-mode: multiply; }
+  .fa-beam { position: absolute; left: 10%; right: 10%; top: 41%; height: 4px; background: var(--ln-ink); transform: rotate(9deg); }
+  .fa-post { position: absolute; left: 49%; top: 42%; width: 4px; height: 34%; background: var(--ln-ink); }
+  .fa-base { position: absolute; left: 34%; right: 34%; bottom: 24%; height: 4px; background: var(--ln-ink); }
+  .fa-coin { position: absolute; right: 12%; top: 16%; width: 26%; aspect-ratio: 1; border-radius: 50%; background: #ff6a2b; mix-blend-mode: multiply; display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-size: clamp(28px, 3.4vw, 44px); color: #13302f; }
+  .fa-coin2 { position: absolute; right: 24%; top: 22%; width: 20%; aspect-ratio: 1; border-radius: 50%; background: #00838a; mix-blend-mode: multiply; }
   :global(html.style-liner:not(.theme-warm)) .fa-coin, :global(html.style-liner:not(.theme-warm)) .fa-coin2 { mix-blend-mode: screen; }
   .fa-label { position: absolute; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
   .fa-cat { position: absolute; left: 6%; bottom: 5%; font-family: var(--font-heading); font-size: clamp(15px, 1.6vw, 20px); line-height: 1; text-transform: uppercase; }
