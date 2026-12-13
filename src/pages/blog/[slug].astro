@@ -4,6 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 import Footer from '../../components/Footer.astro';
 import { standaloneEssays } from '../../data/writing';
 import FeatureArt from '../../components/feature/FeatureArt.astro';
+import EmailSignup from '../../components/EmailSignup.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -19,6 +20,9 @@ interface Props {
 
 const { post } = Astro.props;
 const { Content, headings } = await post.render();
+
+// End-of-post sign-up; posts with their own teaser (signup: false) and rabbit holes skip it.
+const showSignup = post.data.signup && !post.data.unlisted;
 
 // Feature layout (opt-in per post): poster header, side contents list, "Written by" band.
 const feature = post.data.feature;
@@ -146,11 +150,13 @@ const articleSchema = {
       )}
       <div class="blog-post__content">
         <Content />
+        {showSignup && <EmailSignup variant="block" id="signup-post" source={`post:${post.slug}`} />}
       </div>
     </div>
     ) : (
     <div class="blog-post__content container">
       <Content />
+      {showSignup && <EmailSignup variant="block" id="signup-post" source={`post:${post.slug}`} />}
     </div>
     )}
     <script is:inline>
@@ -206,7 +212,7 @@ const articleSchema = {
       </div>
     </footer>
   </article>
-  <Footer />
+  <Footer signup={post.data.unlisted} />
 </Layout>
 
 <style>

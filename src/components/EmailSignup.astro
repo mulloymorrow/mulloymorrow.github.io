@@ -1,0 +1,118 @@
+---
+/**
+ * Email sign-up for new posts. One form, three looks:
+ *  - block:   dark band at the end of a post
+ *  - strip:   bordered strip on the blog page and homepage
+ *  - compact: one line in the site footer
+ * Renders nothing until NEWSLETTER_SIGNUP is on in src/data/features.ts.
+ * `source` is saved with the subscriber, to see which spot works.
+ */
+import { NEWSLETTER_ENDPOINT, NEWSLETTER_SIGNUP } from '../data/features';
+
+interface Props {
+  source: string;
+  variant?: 'block' | 'strip' | 'compact';
+  /** Unique per page when a page shows more than one form. */
+  id?: string;
+  heading?: string;
+  blurb?: string;
+}
+
+const {
+  source,
+  variant = 'strip',
+  id = `signup-${variant}`,
+  heading = 'Get new posts by email',
+  blurb = 'One email when something new goes up. Never sold, never shared. Unsubscribe anytime.',
+} = Astro.props;
+const enabled = NEWSLETTER_SIGNUP && NEWSLETTER_ENDPOINT !== '';
+---
+
+{enabled && (
+  <section class={`es es--${variant}`} aria-labelledby={`${id}-h`}>
+    <div class="es-text">
+      {variant === 'block' && <p class="es-k">Stay in the loop</p>}
+      <h2 id={`${id}-h`} class="es-h">{heading}</h2>
+      {variant !== 'compact' && <p class="es-p" data-signup-status role="status">{blurb}</p>}
+    </div>
+    <form class="es-f" action={NEWSLETTER_ENDPOINT} method="post" data-signup>
+      <div class="es-row" data-signup-row>
+        <label for={`${id}-email`} class="es-sr">Email address</label>
+        <input id={`${id}-email`} name="email" type="email" required placeholder="Your email" autocomplete="email" />
+        <input type="hidden" name="source" value={source} />
+        <div class="es-hp" aria-hidden="true">
+          <label for={`${id}-website`}>Leave this empty</label>
+          <input id={`${id}-website`} name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <button type="submit">Notify me</button>
+      </div>
+      {variant === 'compact' && <p class="es-fine" data-signup-status role="status">Never sold, never shared. Unsubscribe anytime.</p>}
+    </form>
+  </section>
+)}
+
+{enabled && (
+  <script>
+    document.querySelectorAll<HTMLFormElement>('form[data-signup]').forEach((form) => {
+      if (form.dataset.signupReady) return;
+      form.dataset.signupReady = '1';
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const scope = form.closest('section') ?? form;
+        const status = scope.querySelector<HTMLElement>('[data-signup-status]');
+        const button = form.querySelector<HTMLButtonElement>('button');
+        if (button) button.disabled = true;
+        try {
+          // Apps Script web apps redirect, which blocks reading the reply cross-origin; send and trust it.
+          await fetch(form.action, { method: 'POST', mode: 'no-cors', body: new FormData(form) });
+          form.querySelector('[data-signup-row]')?.setAttribute('hidden', '');
+          if (status) status.textContent = 'Almost there: check your inbox for a confirmation link.';
+        } catch {
+          if (status) status.textContent = 'That didn’t go through. Please try again in a moment.';
+          if (button) button.disabled = false;
+        }
+      });
+    });
+  </script>
+)}
+
+<style>
+  .es { color: var(--ln-ink); }
+  .es-sr, .es-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .es-text, .es-f { min-width: 0; }
+  .es-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .es-row[hidden] { display: none; }
+  .es-row input[type='email'] { flex: 1 1 160px; min-width: 0; min-height: 48px; padding: 0 18px; border: 1.5px solid var(--ln-rule-strong); border-radius: 999px; background: var(--ln-card); color: var(--ln-ink); font: 400 16px var(--font-body); }
+  .es-row input::placeholder { color: var(--ln-muted); }
+  .es-row button { min-height: 48px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--ln-ink); color: var(--ln-paper); font: 700 16px var(--font-body); cursor: pointer; }
+  .es-row button:disabled { opacity: 0.6; cursor: default; }
+  .es .es-h { margin: 0; font-family: var(--font-heading); font-weight: 400; text-transform: uppercase; line-height: 1.08; color: var(--ln-ink); }
+  .es .es-p { margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: var(--ln-ink-soft); }
+
+  /* End of a post: dark band */
+  .es--block { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 28px; align-items: center; margin: 48px 0 8px; padding: 28px; background: var(--ln-band); }
+  .es--block .es-k { margin: 0 0 8px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ln-band-accent); }
+  .es--block .es-h { font-size: 26px; color: var(--ln-band-ink); }
+  .es--block .es-p { color: var(--ln-band-soft); }
+  .es--block .es-row input[type='email'] { background: #0e2524; border-color: #f2ece0; color: #f2ece0; }
+  .es--block .es-row input::placeholder { color: #b7b0a2; }
+  .es--block .es-row button { background: #ff6a2b; color: #13302f; }
+
+  /* Blog page and homepage: bordered strip */
+  .es--strip { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px; align-items: center; padding: 22px 24px; background: var(--ln-card); border: 1.5px solid var(--ln-rule-strong); border-left: 6px solid #ff6a2b; }
+  .es--strip .es-h { font-size: 20px; }
+  .es--strip .es-p { font-size: 14px; }
+  .es--strip .es-row button { background: #ff6a2b; color: #13302f; }
+
+  /* Footer: one line */
+  .es--compact { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  .es--compact .es-h { font-family: var(--font-body); font-weight: 700; font-size: 15px; text-transform: none; }
+  .es--compact .es-f { flex: 1 1 320px; max-width: 460px; }
+  .es--compact .es-row input[type='email'] { min-height: 40px; font-size: 15px; }
+  .es--compact .es-row button { min-height: 40px; padding: 0 18px; font-size: 15px; }
+  .es--compact .es-fine { margin: 6px 0 0 4px; font-size: 12.5px; color: var(--ln-muted); }
+
+  @media (max-width: 720px) {
+    .es--block, .es--strip { grid-template-columns: 1fr; gap: 16px; }
+  }
+</style>
