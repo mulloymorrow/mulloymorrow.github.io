@@ -16,6 +16,7 @@ export const pages = [
   { name: 'beyond', path: '/beyond/' },
   { name: 'work', path: '/work/' },
   { name: 'trellis', path: '/work/trellis-longitudinal-home/' },
+  { name: 'blog-business-model', path: '/blog/read-the-business-model-before-the-privacy-policy/' },
 ];
 
 export type Mode = 'light' | 'dark';

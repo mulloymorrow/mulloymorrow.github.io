@@ -59,6 +59,13 @@ export const GLYPHS = {
 
 // Ordered: first match wins. Matching is on the heading's plain text.
 const RULES = [
+  // "Read the Business Model Before You Read the Privacy Policy"
+  [/policy can/i, 'frame'],
+  [/from the inside/i, 'blocks'],
+  [/handed over/i, 'boundary'],
+  [/costs money/i, 'meter'],
+  [/especially in health/i, 'people'],
+  [/read a company/i, 'check'],
   [/tl;?dr|summary/i, 'needle'],
   [/anti-pattern/i, 'cross'],
   [/pattern/i, 'check'],
