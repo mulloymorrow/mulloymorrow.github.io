@@ -3,6 +3,7 @@ import { getCollection, getEntry } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Footer from '../../components/Footer.astro';
 import BlogPostCard from '../../components/BlogPostCard.astro';
+import EmailSignup from '../../components/EmailSignup.astro';
 import ScrollVideo from '../../components/ScrollVideo.svelte';
 import { standaloneEssays } from '../../data/writing';
 
@@ -167,6 +168,10 @@ const blogSchema = {
       </a>
     </header>
 
+    <div class="blog__signup container">
+      <EmailSignup variant="strip" id="signup-blog" source="blog-page" />
+    </div>
+
     <!-- Scroll-controlled video -->
     <section class="blog__video container animate-on-scroll delay-3">
       <ScrollVideo client:load src="/video/pika-video.mp4" />
@@ -200,7 +205,7 @@ const blogSchema = {
       )}
     </main>
   </div>
-  <Footer />
+  <Footer signup={false} />
 </Layout>
 
 <style>
@@ -231,6 +236,11 @@ const blogSchema = {
 
   .breadcrumb__current {
     color: var(--color-text-primary);
+  }
+
+  .blog__signup {
+    max-width: 880px;
+    margin: 0 auto var(--space-12);
   }
 
   .blog__header {
