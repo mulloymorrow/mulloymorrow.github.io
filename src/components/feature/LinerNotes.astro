@@ -1,11 +1,11 @@
 ---
-/** "Liner notes": a post's sources as a numbered two-column list. */
+/** A post's sources as a numbered two-column list. */
 interface Props { items: { title: string; href: string }[] }
 const { items } = Astro.props;
 ---
 
 <section class="ln-notes" aria-labelledby="ln-notes-h">
-  <div class="ln-head"><h2 id="ln-notes-h">Liner notes</h2><p>Sources</p></div>
+  <div class="ln-head"><h2 id="ln-notes-h">Sources</h2></div>
   <ol>
     {items.map((s) => <li><a href={s.href}>{s.title}</a></li>)}
   </ol>
