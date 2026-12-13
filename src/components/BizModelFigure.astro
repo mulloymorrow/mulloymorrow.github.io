@@ -1,0 +1,222 @@
+---
+/**
+ * Figures for "Read the Business Model Before You Read the Privacy Policy".
+ * One component, picked by `name`, so the MDX stays readable.
+ */
+interface Props {
+  name: 'who-pays' | 'gm' | 'metric' | 'handover' | 'stat' | 'lanes' | 'questions';
+  n?: number;
+  label?: string;
+}
+const { name, n, label } = Astro.props;
+
+const ticks = Array.from({ length: 9 }, (_, i) => {
+  const a = ((-30 + i * 30) * Math.PI) / 180;
+  const f = (v: number) => v.toFixed(1);
+  return { x1: f(80 + 60 * Math.cos(a)), y1: f(80 - 60 * Math.sin(a)), x2: f(80 + 70 * Math.cos(a)), y2: f(80 - 70 * Math.sin(a)) };
+});
+
+const questions = [
+  ['Who pays?', 'If you don’t, who does, and what are they buying?'],
+  ['Does it earn more if it knows more about me?', 'If yes, expect the amount it collects to grow.'],
+  ['Does the product get better when I use it less?', 'If the business needs your time, the incentives point at your attention, not your goals.'],
+  ['What happens if it’s sold, sued, or subpoenaed?', 'If the answer is “we have it,” someone else can ask for it.'],
+  ['Can they hand over what they never collected?', 'Data minimization beats promises.'],
+  ['What is the metric?', 'Ask what the product team is trying to move. If you can’t find out, that’s information too.'],
+];
+---
+
+{name === 'stat' ? (
+  <div class="bm-stat">
+    <p class="bm-statn">$50M</p>
+    <p class="bm-statl">a year: what Signal estimated it would cost to run by 2025, paid for by donations, not data.</p>
+  </div>
+) : name === 'questions' ? (
+  <ol class="bm-qs">
+    {questions.map(([q, a], i) => (
+      <li>
+        <span class="bm-qn" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+        <p class="bm-qt">{q}</p>
+        <p class="bm-qa">{a}</p>
+      </li>
+    ))}
+  </ol>
+) : (
+  <figure class="bm-fig">
+    <figcaption class="bm-lab">{n && <span class="bm-n">Fig. {n}</span>}{label}</figcaption>
+
+    {name === 'who-pays' && (
+      <div class="bm-pay3">
+        <div class="bm-pay">
+          <div class="bm-art" aria-hidden="true"><span class="bm-d" style="left:12%;top:18%;width:42%;background:#ff6a2b"></span><span class="bm-d" style="left:44%;top:30%;width:34%;background:#00838a"></span><span class="bm-eye"></span></div>
+          <p class="bm-k">Advertisers pay</p><p class="bm-v">You are <b>measured</b>, and access to you is sold.</p>
+        </div>
+        <div class="bm-pay">
+          <div class="bm-art" aria-hidden="true"><span class="bm-bar" style="left:14%;top:22%;width:60%"></span><span class="bm-bar" style="left:14%;top:40%;width:72%"></span><span class="bm-bar" style="left:14%;top:58%;width:48%"></span><span class="bm-d" style="right:10%;top:16%;width:24%;background:#ff6a2b"></span></div>
+          <p class="bm-k">Data buyers pay</p><p class="bm-v">You are <b>inventory</b>.</p>
+        </div>
+        <div class="bm-pay bm-pay--you">
+          <div class="bm-art" aria-hidden="true"><span class="bm-d" style="left:26%;top:20%;width:48%;background:#00838a"></span><span class="bm-ring" style="left:36%;top:30%;width:28%"></span></div>
+          <p class="bm-k">You (or donors) pay</p><p class="bm-v">You are the <b>customer</b>, with a reason to be left alone.</p>
+        </div>
+      </div>
+    )}
+
+    {name === 'gm' && (
+      <ol class="bm-flow">
+        <li class="bm-node"><span class="bm-nk">01</span><b>Your car</b><small>OnStar, Smart Driver</small></li>
+        <li class="bm-node"><span class="bm-nk">02</span><b>GM</b><small>location + driving behavior</small></li>
+        <li class="bm-node"><span class="bm-nk">03</span><b>Data brokers</b><small>LexisNexis, Verisk</small></li>
+        <li class="bm-node bm-node--hot"><span class="bm-nk">04</span><b>Insurers</b><small>higher rates, denied coverage</small></li>
+      </ol>
+    )}
+
+    {name === 'metric' && (
+      <div class="bm-dial">
+        <div>
+          <p class="bm-k">What you write in the spec</p>
+          <ul class="bm-mlist"><li>Time spent</li><li>Clicks</li><li>Conversions</li><li>Retention</li></ul>
+        </div>
+        <div class="bm-dialmid" aria-hidden="true">
+          <svg viewBox="0 0 160 160" width="150" height="150">
+            <circle cx="80" cy="80" r="66" fill="none" class="bm-ink-s" stroke-width="3"></circle>
+            <circle cx="80" cy="80" r="44" fill="#00838a"></circle>
+            <circle cx="80" cy="80" r="14" fill="#ff6a2b"></circle>
+            <path d="M80 80 L128 40" class="bm-ink-s" stroke-width="4" stroke-linecap="round"></path>
+            <g class="bm-ink-s" stroke-width="2">{ticks.map((t) => <line {...t}></line>)}</g>
+          </svg>
+          <p class="bm-k">The system</p>
+        </div>
+        <div>
+          <p class="bm-k">What it finds</p><p class="bm-dv">Whatever moves the number.</p>
+          <div class="bm-gap"><p class="bm-k">What we asked at Spotify</p><p class="bm-dv">What is this person trying to do <i>right now</i>?</p></div>
+        </div>
+      </div>
+    )}
+
+    {name === 'handover' && (
+      <div class="bm-rcpts">
+        <div class="bm-rcpt">
+          <p class="bm-rk">Meta · June 2022 warrant</p><p class="bm-rt">What it could hand over</p>
+          <ul><li>Messenger conversations, readable</li><li>Between a mother and her daughter</li><li>Used in a prosecution</li></ul>
+          <p class="bm-rfoot">Because it had them.</p>
+        </div>
+        <div class="bm-rcpt bm-rcpt--min">
+          <p class="bm-rk">Signal · 2016 and 2026 subpoenas</p><p class="bm-rt">What it could hand over</p>
+          <ul><li>When the account was created</li><li>When it last connected</li></ul>
+          <p class="bm-rfoot">That’s the whole list.</p>
+        </div>
+      </div>
+    )}
+
+    {name === 'lanes' && (
+      <div class="bm-lanes">
+        <div class="bm-lane">
+          <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" class="bm-ink-s" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10"></rect><path d="M8 11V7a4 4 0 018 0v4"></path></svg>
+          <p class="bm-lk">Private reflection</p>
+          <p class="bm-lv">Journals, searches, late-night questions. Locked down. Never sold, never used to target.</p>
+        </div>
+        <div class="bm-lanemid"><span>with consent</span></div>
+        <div class="bm-lane bm-lane--care">
+          <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" class="bm-ink-s" stroke-width="2" stroke-linecap="round"><path d="M12 21c-4-3-8-6.5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 4.5-4 8-8 11z"></path></svg>
+          <p class="bm-lk">Structured clinical signals</p>
+          <p class="bm-lv">Screens, symptoms, red flags. Shared with your care team so the dots can connect.</p>
+        </div>
+      </div>
+    )}
+
+    <div class="bm-cap"><slot /></div>
+  </figure>
+)}
+
+<style>
+  /* Doubled classes beat the post's prose rules for p, ul, ol and li. */
+  .bm-fig.bm-fig { margin: 2rem 0 2.25rem; padding: 22px 22px 18px; background: var(--ln-card); border: 1.5px solid var(--ln-rule-strong); }
+  .bm-fig p, .bm-fig li, .bm-qs li, .bm-qs p, .bm-stat p { margin: 0; }
+  .bm-lab { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; margin: 0 0 18px; font-family: var(--font-heading); font-size: 17px; line-height: 1.2; text-transform: uppercase; color: var(--ln-ink); }
+  .bm-n { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; color: var(--ln-accent-text); }
+  .bm-cap:empty { display: none; }
+  .bm-cap { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--ln-rule); }
+  .bm-cap :global(p) { margin: 0 !important; font-size: 14px !important; line-height: 1.5 !important; color: var(--ln-proof) !important; }
+  .bm-ink-s { stroke: var(--ln-ink); }
+  .bm-k.bm-k { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ln-accent-text); line-height: 1.4; margin: 0 0 8px; }
+  .bm-gap { margin-top: 18px; }
+
+  /* Who pays */
+  .bm-pay3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .bm-pay { display: flex; flex-direction: column; gap: 6px; }
+  .bm-pay .bm-k.bm-k { margin: 0; }
+  .bm-art { position: relative; aspect-ratio: 4 / 3; background: var(--ln-sleeve); border: 1.5px solid var(--ln-rule-strong); overflow: hidden; margin-bottom: 6px; }
+  .bm-pay--you .bm-art { background: #13302f; }
+  .bm-d { position: absolute; aspect-ratio: 1; border-radius: 50%; mix-blend-mode: multiply; }
+  :global(html.style-liner:not(.theme-warm)) .bm-d { mix-blend-mode: screen; }
+  .bm-pay--you .bm-d { mix-blend-mode: normal !important; }
+  .bm-ring { position: absolute; aspect-ratio: 1; border-radius: 50%; border: 3px solid #f2ece0; box-sizing: border-box; }
+  .bm-eye { position: absolute; right: 12%; top: 14%; width: 18%; aspect-ratio: 1; border: 3px solid var(--ln-ink); border-radius: 50% 0; transform: rotate(45deg); }
+  .bm-bar { position: absolute; height: 10%; background: var(--ln-ink); }
+  .bm-v.bm-v { font-size: 15px; line-height: 1.45; color: var(--ln-ink); }
+  .bm-v b { background: #ff6a2b; color: #13302f; padding: 0 3px; font-weight: 700; }
+
+  /* GM flow */
+  .bm-flow.bm-flow { display: flex; align-items: stretch; gap: 28px; margin: 0; padding: 0; list-style: none; }
+  .bm-node.bm-node { position: relative; flex: 1; display: flex; flex-direction: column; gap: 4px; padding: 14px 12px; border: 1.5px solid var(--ln-rule-strong); background: var(--ln-paper); font-size: 15px; line-height: 1.3; color: var(--ln-ink); }
+  .bm-node + .bm-node::before { content: ''; position: absolute; left: -29px; top: 50%; width: 22px; height: 2px; background: var(--ln-ink); }
+  .bm-node + .bm-node::after { content: ''; position: absolute; left: -10px; top: calc(50% - 5px); border-left: 9px solid var(--ln-ink); border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+  .bm-node small { font-size: 12.5px; line-height: 1.35; color: var(--ln-proof); }
+  .bm-nk { font-family: var(--font-mono); font-size: 11px; color: var(--ln-accent-text); }
+  .bm-node--hot.bm-node--hot { background: #ff6a2b; border-color: #13302f; color: #13302f; }
+  .bm-node--hot small, .bm-node--hot .bm-nk { color: #13302f; }
+
+  /* Metric dial */
+  .bm-dial { display: grid; grid-template-columns: 1fr 160px 1fr; gap: 18px; align-items: center; }
+  .bm-dialmid { text-align: center; }
+  .bm-dialmid svg { display: block; margin: 0 auto 6px; }
+  .bm-dv.bm-dv { font-size: 16px; line-height: 1.4; color: var(--ln-ink); font-weight: 500; }
+  .bm-mlist.bm-mlist { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .bm-mlist li { padding: 6px 10px; border: 1.5px solid var(--ln-rule-strong); background: var(--ln-paper); font-size: 14px; line-height: 1.4; font-weight: 500; color: var(--ln-ink); }
+
+  /* Hand-over receipts */
+  .bm-rcpts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .bm-rcpt { background: var(--ln-paper); border: 1.5px solid var(--ln-rule-strong); padding: 18px 18px 12px; }
+  .bm-rcpt--min { border-color: #00838a; }
+  .bm-rk.bm-rk { margin: 0 0 6px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ln-muted); }
+  .bm-rt.bm-rt { margin: 0 0 10px; font-family: var(--font-heading); font-size: 16px; text-transform: uppercase; color: var(--ln-ink); }
+  .bm-rcpt ul { margin: 0; padding: 0; list-style: none; border-top: 1.5px dashed var(--ln-rule-strong); }
+  .bm-rcpt li { padding: 9px 0; border-bottom: 1px dashed var(--ln-rule); font-family: var(--font-mono); font-size: 13px; line-height: 1.4; color: var(--ln-ink); }
+  .bm-rfoot.bm-rfoot { margin: 10px 0 4px; font-weight: 700; font-size: 15px; color: var(--ln-ink); }
+  .bm-rcpt--min .bm-rfoot.bm-rfoot { color: var(--ln-accent-text); }
+
+  /* Signal's cost */
+  .bm-stat { display: flex; align-items: center; gap: 28px; margin: 2rem 0 2.25rem; padding: 24px 28px; background: var(--ln-band); }
+  .bm-statn.bm-statn { font-family: var(--font-heading); font-size: 64px; line-height: 1; color: #ffb08c; }
+  .bm-statl.bm-statl { font-size: 17px; line-height: 1.5; color: #d6d0c3; }
+
+  /* Two lanes */
+  .bm-lanes { display: grid; grid-template-columns: 1fr 90px 1fr; gap: 10px; align-items: stretch; }
+  .bm-lane { padding: 16px; border: 1.5px solid var(--ln-rule-strong); background: var(--ln-paper); display: flex; flex-direction: column; gap: 6px; }
+  .bm-lane--care { background: color-mix(in srgb, #00838a 14%, var(--ln-paper)); }
+  .bm-lk.bm-lk { font-family: var(--font-heading); font-size: 15px; text-transform: uppercase; color: var(--ln-ink); }
+  .bm-lv.bm-lv { font-size: 14.5px; line-height: 1.45; color: var(--ln-ink-soft); }
+  .bm-lanemid { display: flex; align-items: center; justify-content: center; position: relative; }
+  .bm-lanemid::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dashed var(--ln-ink); }
+  .bm-lanemid span { position: relative; background: var(--ln-card); padding: 4px 6px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ln-accent-text); text-align: center; }
+
+  /* Questions */
+  .bm-qs.bm-qs { margin: 0.5rem 0 1.75rem; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .bm-qs li { position: relative; padding: 18px 18px 16px 66px; background: var(--ln-card); border: 1.5px solid var(--ln-rule-strong); border-left: 6px solid var(--ln-ink); }
+  .bm-qs li:nth-child(3n + 1) { border-left-color: #ff6a2b; }
+  .bm-qs li:nth-child(3n + 2) { border-left-color: #00838a; }
+  .bm-qn { position: absolute; left: 14px; top: 16px; font-family: var(--font-heading); font-size: 26px; line-height: 1; color: var(--ln-ink); }
+  .bm-qt.bm-qt { margin: 0 0 6px; font-weight: 700; font-size: 16px; line-height: 1.35; color: var(--ln-ink); }
+  .bm-qa.bm-qa { font-size: 14.5px; line-height: 1.5; color: var(--ln-ink-soft); }
+
+  @media (max-width: 720px) {
+    .bm-pay3, .bm-rcpts, .bm-qs.bm-qs, .bm-dial, .bm-lanes { grid-template-columns: 1fr; }
+    .bm-flow.bm-flow { flex-direction: column; gap: 26px; }
+    .bm-node + .bm-node::before { left: 50%; top: -24px; width: 2px; height: 18px; }
+    .bm-node + .bm-node::after { left: calc(50% - 5px); top: -9px; border-top: 9px solid var(--ln-ink); border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 0; }
+    .bm-lanemid { min-height: 40px; }
+    .bm-lanemid::before { left: 50%; right: auto; top: 0; bottom: 0; border-top: 0; border-left: 2px dashed var(--ln-ink); }
+    .bm-stat { flex-direction: column; align-items: flex-start; gap: 10px; }
+  }
+</style>

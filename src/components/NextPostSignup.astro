@@ -1,0 +1,103 @@
+---
+/**
+ * "Next in this series" teaser with an email sign-up.
+ * Renders nothing until NEWSLETTER_SIGNUP is turned on in src/data/features.ts.
+ */
+import { NEWSLETTER_ENDPOINT, NEWSLETTER_SIGNUP } from '../data/features';
+
+interface Props {
+  title: string;
+  blurb: string;
+  /** Where the sign-up came from, stored with the subscriber. */
+  source: string;
+}
+
+const { title, blurb, source } = Astro.props;
+const enabled = NEWSLETTER_SIGNUP && NEWSLETTER_ENDPOINT !== '';
+---
+
+{enabled && (
+  <section class="nps" aria-labelledby="nps-h">
+    <div class="nps-art" aria-hidden="true">
+      <span class="nps-dot nps-dot--teal"></span>
+      <span class="nps-dot nps-dot--orange"></span>
+      <svg class="nps-lock" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#f2ece0" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10"></rect><path d="M8 11V7a4 4 0 018 0v4"></path></svg>
+      <span class="nps-cat">Side B<br />coming soon</span>
+    </div>
+    <div class="nps-body">
+      <p class="nps-k">Next in this series</p>
+      <h2 id="nps-h" class="nps-h">{title}</h2>
+      <p class="nps-p">{blurb}</p>
+      <form class="nps-f" action={NEWSLETTER_ENDPOINT} method="post" data-nps>
+        <label for="nps-email" class="nps-l">Get an email when it’s published</label>
+        <div class="nps-row">
+          <input id="nps-email" name="email" type="email" required placeholder="you@example.com" autocomplete="email" />
+          <input type="hidden" name="source" value={source} />
+          <div class="nps-hp" aria-hidden="true">
+            <label for="nps-website">Leave this empty</label>
+            <input id="nps-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <button type="submit">Notify me</button>
+        </div>
+        <p class="nps-fine" data-nps-status role="status">One email when a new post goes up. Never sold, never shared. Unsubscribe anytime.</p>
+      </form>
+    </div>
+  </section>
+)}
+
+{enabled && (
+  <script>
+    document.querySelectorAll<HTMLFormElement>('form[data-nps]').forEach((form) => {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const status = form.querySelector<HTMLElement>('[data-nps-status]');
+        const button = form.querySelector<HTMLButtonElement>('button');
+        if (button) button.disabled = true;
+        try {
+          // Apps Script web apps redirect, which blocks reading the reply cross-origin; send and trust it.
+          await fetch(form.action, { method: 'POST', mode: 'no-cors', body: new FormData(form) });
+          form.querySelector('.nps-row')?.setAttribute('hidden', '');
+          if (status) status.textContent = 'Almost there: check your inbox for a confirmation link.';
+        } catch {
+          if (status) status.textContent = 'That didn’t go through. Please try again in a moment.';
+          if (button) button.disabled = false;
+        }
+      });
+    });
+  </script>
+)}
+
+<style>
+  .nps {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr);
+    gap: 28px;
+    align-items: center;
+    margin: 48px 0 16px;
+    padding: 28px;
+    background: var(--ln-band, #13302f);
+    color: var(--ln-band-ink, #f2ece0);
+  }
+  .nps-art { position: relative; aspect-ratio: 1; background: #0e2524; border: 1.5px solid #f2ece0; overflow: hidden; }
+  .nps-dot { position: absolute; aspect-ratio: 1; border-radius: 50%; mix-blend-mode: screen; }
+  .nps-dot--teal { left: 8%; top: 14%; width: 52%; background: #00838a; }
+  .nps-dot--orange { left: 38%; top: 30%; width: 46%; background: #ff6a2b; }
+  .nps-lock { position: absolute; right: 10%; top: 10%; }
+  .nps-cat { position: absolute; left: 8%; bottom: 7%; font-family: var(--font-heading); font-size: 14px; line-height: 1.05; text-transform: uppercase; color: #f2ece0; }
+  .nps .nps-k { margin: 0 0 8px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ln-band-accent, #ffb08c); }
+  .nps .nps-h { margin: 0 0 10px; font-family: var(--font-heading); font-weight: 400; font-size: 26px; line-height: 1.08; text-transform: uppercase; color: var(--ln-band-ink, #f2ece0); }
+  .nps .nps-p { margin: 0 0 18px; font-size: 16px; line-height: 1.55; color: var(--ln-band-soft, #d6d0c3); }
+  .nps-l { display: block; margin-bottom: 8px; font-weight: 700; font-size: 15px; color: var(--ln-band-ink, #f2ece0); }
+  .nps-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .nps-row[hidden] { display: none; }
+  .nps-row input[type='email'] { flex: 1 1 220px; min-height: 48px; padding: 0 18px; border: 1.5px solid #f2ece0; border-radius: 999px; background: #0e2524; color: #f2ece0; font: 400 16px var(--font-body); }
+  .nps-row input::placeholder { color: #b7b0a2; }
+  .nps-row button { min-height: 48px; padding: 0 26px; border: 0; border-radius: 999px; background: #ff6a2b; color: #13302f; font: 700 16px var(--font-body); cursor: pointer; }
+  .nps-row button:disabled { opacity: 0.6; cursor: default; }
+  .nps-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .nps .nps-fine { margin: 10px 0 0; font-size: 13px; line-height: 1.5; color: #b7b0a2; }
+  @media (max-width: 640px) {
+    .nps { grid-template-columns: 1fr; }
+    .nps-art { max-width: 140px; }
+  }
+</style>

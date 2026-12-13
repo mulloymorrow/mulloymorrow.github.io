@@ -1,0 +1,123 @@
+---
+title: "Read the Business Model Before You Read the Privacy Policy"
+description: "A privacy policy tells you what a company says it will do. How it makes money tells you what it needs to do. The second one usually wins."
+publishedAt: 2026-12-12
+tags:
+  - AI Safety
+  - Privacy
+  - Business Models
+  - Healthcare AI
+  - Incentives
+draft: false
+related:
+  - title: A Field Guide to Wrangling AI
+    href: /blog/how-i-work/
+  - title: Five Layers of Defense for AI Agents (talk)
+    href: /work/five-layer-defense/
+  - title: Stop Paying Twice for the Same Decision (talk)
+    href: /work/decisioning-scales-with-energy/
+---
+
+import BizModelFigure from '../../components/BizModelFigure.astro';
+import NextPostSignup from '../../components/NextPostSignup.astro';
+
+I recently watched [Meredith Whittaker](https://en.wikipedia.org/wiki/Meredith_Whittaker), president of [Signal](https://signal.org), talk with [Jon Stewart](https://en.wikipedia.org/wiki/Jon_Stewart) on [*The Daily Show*](https://youtu.be/YUJCuBx9g94). One exchange explained more about privacy than any policy page I've read.
+
+Stewart asked whether Signal is a nonprofit "because the money is in what they are mining and extracting from us." Whittaker answered, "Bingo," and named the model she's pushing against:
+
+> "The business model in tech, for commercial tech since the '90s, has been collect all the data. Use it to make profiles about people."
+>
+> Meredith Whittaker, president of Signal · [watch the interview](https://youtu.be/YUJCuBx9g94)
+
+If a company earns money by knowing things about you, it will find reasons to know more. The privacy policy is where that gets described politely.
+
+## What a policy can and can't tell you
+
+A privacy policy lists what a company may do, written to leave room for what it might want later. It can change, and often does. A business model is much harder to rewrite. It answers one question: who pays, and for what?
+
+<BizModelFigure name="who-pays" n={1} label="Who pays decides what you are">
+Three ways a product gets paid, and what each one makes you.
+</BizModelFigure>
+
+Take General Motors. The [FTC alleged](https://www.ftc.gov/news-events/news/press-releases/2026/01/ftc-finalizes-order-settling-allegations-gm-onstar-collected-sold-geolocation-data-without-consumers) that GM and OnStar collected drivers' location and driving behavior without proper consent. A *New York Times* investigation traced the data to the brokers LexisNexis and Verisk, and on to insurers.
+
+<BizModelFigure name="gm" n={2} label="Where your braking habits went">
+As alleged by the FTC. The order finalized on Jan 14, 2026 bars GM from sharing this data with consumer reporting agencies for five years and requires consent for most collection. A settled order, not a trial verdict.
+</BizModelFigure>
+
+GM sells cars. Nobody buys one hoping their braking habits get resold. But the data was worth something to someone, and that was enough.
+
+## What I've seen from the inside
+
+I'm the founding CTO of [Trellis Health](/work/trellis-longitudinal-home/), an AI health company. Before that I led the [Home group at Spotify](/work/spotify-presentation/), rebuilding the recommender behind most of what people listen to, and started the data and ML teams at OfferUp. As a solo founder, I built [Nalya.ai](https://nalya.ai), a privacy-first agent that helps people find their people and show up together. There I met the question from the other side: when it's your company, you decide what pays the bills, and that decides what you keep.
+
+Here's what people outside these teams miss. A recommender does exactly what you tell it to optimize. Nobody writes "exploit the user" in a spec. They write a metric, and the system finds whatever moves it. Choosing that metric is a product decision, and it's where the business model gets into the code.
+
+<BizModelFigure name="metric" n={3} label="The target is a choice">
+At Spotify we stopped treating Home as a list of playlists to rank and asked what a person is trying to do right now. Different question, different system.
+</BizModelFigure>
+
+That didn't make any company a saint. But the target is a choice, shaped by what the business needs to see go up. You can't see that choice from the outside. You can see how the company gets paid.
+
+## Data that exists can be handed over
+
+Whittaker's second point matters most. Stored data isn't just a business asset. Others can ask for it, and it can be used against you when the law changes.
+
+Take Jessica Burgess. In June 2022, Nebraska police investigating a stillbirth served a warrant on Meta and [got Messenger conversations](https://techcrunch.com/2023/07/11/teen-and-mom-plead-guilty-to-abortion-charges-based-on-facebook-data/) between Burgess and her teenage daughter about abortion pills. Burgess pleaded guilty to two felonies and a misdemeanor and was sentenced to two years in prison. Meta said the warrants didn't mention abortion. Either way, it could hand the messages over because it had them.
+
+<BizModelFigure name="handover" n={4} label="What can be handed over">
+Not collecting something is a stronger promise than any policy sentence, because it doesn't depend on anyone's good behavior later. See Signal's [published government requests](https://signal.org/bigbrother/).
+</BizModelFigure>
+
+## Privacy costs money, and someone has to pay
+
+Signal is candid about this. In a [2023 post](https://signal.org/blog/signal-is-expensive/), Whittaker and Joshua Lund wrote that as a nonprofit, Signal has no investors pushing it to "sacrifice a little privacy." It runs on donations, and it isn't cheap.
+
+<BizModelFigure name="stat" />
+
+A nonprofit isn't the only way to align incentives, and it doesn't guarantee a good product. But "free" with no visible revenue should make you ask who's paying. If the answer is advertisers or data partners, the data is the product.
+
+## Why this matters more with AI, especially in health
+
+Whittaker argues that today's AI grew out of the surveillance business model: deep learning only became useful once platforms had amassed enough data and compute. Whether or not you buy all of that history, the pull is real. When models improve with more data, the pressure to collect everything never lets up.
+
+Health raises the stakes. A health product holds some of the most sensitive data a person has. Whether it earns money from your care or from insight about you shapes what it stores, who sees it, and what it optimizes.
+
+Health also pulls the other way: sometimes the danger is that signals never connect. In the [Lindsay Clancy case](https://political.org/explained/lindsay-clancy-case/) in Massachusetts, where the defense argues postpartum psychosis, reporting describes several clinicians each seeing part of the picture. Her first trial ended in a mistrial in September 2026; a retrial is set for March 2027.
+
+<BizModelFigure name="lanes" n={5} label="Two lanes, one revenue line">
+A company paid for care has a reason to keep private reflection locked down and share clinical signals only with consent. A company paid by data or engagement has every reason to use "safety" as cover to keep everything. More on building this in a follow-up post.
+</BizModelFigure>
+
+## How to read a company's incentives
+
+You don't need the policy to start. Ask:
+
+<BizModelFigure name="questions" />
+
+**Read the policy, but start with the revenue line. It tells you what the company needs from you, and that tells you what the policy is really protecting.**
+
+<NextPostSignup
+  title="How the revenue line shaped Trellis's AI chat"
+  blurb="What we keep, what we never collect, and how a chat assistant for new parents can connect the right signals to a care team without turning into a data business. With real design decisions from Trellis."
+  source="read-the-business-model-before-the-privacy-policy"
+/>
+
+---
+
+## Sources
+
+1. [The Daily Show: "Meredith Whittaker on Privacy & Challenging the Inevitability of AI"](https://youtu.be/YUJCuBx9g94) (YouTube)
+2. [Signal: "Privacy is Priceless, but Signal is Expensive" (Nov 16, 2023)](https://signal.org/blog/signal-is-expensive/)
+3. [Signal: Government Requests (2016 and 2026 subpoena entries)](https://signal.org/bigbrother/)
+4. [The New York Times: Jessica Burgess sentencing (Sept 22, 2023)](https://www.nytimes.com/2023/09/22/us/jessica-burgess-abortion-pill-nebraska.html)
+5. [KETV: Burgess sentencing coverage](https://www.ketv.com/article/nebraska-woman-helped-illegally-terminate-pregnancy-sentenced-prison/45265652)
+6. [Search warrant affidavit, Madison County, Nebraska](https://s3.documentcloud.org/documents/22129545/burgess-search-warrant-cr-22-150.pdf)
+7. [TechCrunch: "Teen and mom plead guilty to abortion charges based on Facebook data" (July 11, 2023)](https://techcrunch.com/2023/07/11/teen-and-mom-plead-guilty-to-abortion-charges-based-on-facebook-data/)
+8. [FTC: General Motors LLC Final Decision and Order](https://search.ftc.gov/system/files/ftc_gov/pdf/2423052c4828gmlexisfinalorder.pdf)
+9. [TechCrunch: "The FTC's data-sharing order against GM is finally settled" (Jan 14, 2026)](https://techcrunch.com/2026/01/14/the-ftcs-data-sharing-order-against-gm-is-finally-settled/)
+10. [BleepingComputer: "FTC bans GM from selling drivers' location data for five years"](https://www.bleepingcomputer.com/news/security/ftc-bans-general-motors-from-selling-drivers-location-data-for-five-years/)
+11. [Political.org: "Lindsay Clancy Case Explained" (updated Dec 12, 2026)](https://political.org/explained/lindsay-clancy-case/)
+12. [Jonie Johnston, PsyD: "Twelve Jurors Couldn't Agree About Lindsay Clancy" (Sept 7, 2026)](https://joniejohnstonpsyd.substack.com/p/twelve-jurors-couldnt-agree-about)
+13. [Boston.com: "Lindsay Clancy: A timeline of the Duxbury mother's mental health treatment" (Feb 21, 2023)](https://www.boston.com/news/crime/2023/02/21/lindsay-clancy-timeline-duxbury-mother-mental-health-treatment/)
+14. [Boston 25 News: Clancy defense seeks records (Dec 12, 2026)](https://www.boston25news.com/news/local/lindsay-clancys-defense-seeks-ex-husbands-cellphone-records-additional-surveillance-footage/EFR22OL6MNEAXLVFJLKPOR7I2A/)
