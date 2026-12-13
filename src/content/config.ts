@@ -15,6 +15,13 @@ const blog = defineCollection({
     unlisted: z.boolean().default(false),
     /** Optional "Also read" links; when set, they replace the default essay list. */
     related: z.array(z.object({ title: z.string(), href: z.string() })).optional(),
+    /** Opt-in feature layout: poster header with art, side contents list, "Written by" band. */
+    feature: z.object({
+      /** Key of the header art in src/components/feature/FeatureArt.astro */
+      art: z.string().optional(),
+      /** Part of the description to highlight in orange */
+      highlight: z.string().optional(),
+    }).optional(),
   }),
 });
 

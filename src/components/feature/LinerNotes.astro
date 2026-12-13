@@ -1,0 +1,25 @@
+---
+/** "Liner notes": a post's sources as a numbered two-column list. */
+interface Props { items: { title: string; href: string }[] }
+const { items } = Astro.props;
+---
+
+<section class="ln-notes" aria-labelledby="ln-notes-h">
+  <div class="ln-head"><h2 id="ln-notes-h">Liner notes</h2><p>Sources</p></div>
+  <ol>
+    {items.map((s) => <li><a href={s.href}>{s.title}</a></li>)}
+  </ol>
+</section>
+
+<style>
+  .ln-notes { margin: 3rem 0 0; padding-top: 2rem; border-top: 1.5px solid var(--ln-rule-strong); }
+  .ln-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 14px; }
+  .ln-head h2.ln-head, .ln-notes h2 { margin: 0 !important; font-family: var(--font-heading); font-weight: 400; font-size: 28px !important; line-height: 1.1; text-transform: uppercase; color: var(--ln-ink); }
+  .ln-head p { margin: 0 !important; font-family: var(--font-mono); font-size: 12px !important; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ln-accent-text) !important; }
+  .ln-notes ol { margin: 0 !important; padding: 0 !important; list-style: none; columns: 2; column-gap: 36px; counter-reset: ln; }
+  .ln-notes li { break-inside: avoid; counter-increment: ln; display: flex; gap: 10px; margin: 0 !important; padding: 8px 0; border-bottom: 1px solid var(--ln-rule); font-size: 13.5px !important; line-height: 1.45 !important; }
+  .ln-notes li::before { content: counter(ln, decimal-leading-zero); flex: none; font-family: var(--font-mono); font-size: 11px; color: var(--ln-accent-text); padding-top: 2px; }
+  .ln-notes a { color: var(--ln-ink) !important; text-underline-offset: 3px; }
+  .ln-notes a:hover { color: var(--ln-accent-text) !important; }
+  @media (max-width: 720px) { .ln-notes ol { columns: 1; } }
+</style>
