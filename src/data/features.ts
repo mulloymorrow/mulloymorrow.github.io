@@ -7,5 +7,5 @@
  * Off until the Google Apps Script web app is deployed; when turning it on,
  * set NEWSLETTER_ENDPOINT to the web app's /exec URL in the same PR.
  */
-export const NEWSLETTER_SIGNUP = true;
-export const NEWSLETTER_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyP4nRzwxuLRoTPIUndvcvAxy_Wkc0HUj2E9bLXthswZsu86wucx-3KmUcZ0B_lfYfUEQ/exec';
+export const NEWSLETTER_SIGNUP: boolean = true;
+export const NEWSLETTER_ENDPOINT: string = 'https://script.google.com/macros/s/AKfycbyP4nRzwxuLRoTPIUndvcvAxy_Wkc0HUj2E9bLXthswZsu86wucx-3KmUcZ0B_lfYfUEQ/exec';
