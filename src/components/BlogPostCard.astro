@@ -1,4 +1,5 @@
 ---
+import { glyphSvg, pickGlyph } from '../lib/glyphs.mjs';
 interface Props {
   title: string;
   description: string;
@@ -14,10 +15,17 @@ const { title, description, slug, publishedAt, tags, isExternal = false, visual 
 const formattedDate = publishedAt.toLocaleDateString('en-US', {
   year: 'numeric',
   month: 'long',
-  day: 'numeric'
+  day: 'numeric',
+  timeZone: 'UTC'
 });
 
 const href = isExternal ? slug : `/blog/${slug}/`;
+const drawn = ['physiology', 'longevity', 'feeling', 'defense', 'trellis', 'spotify', 'philosophy', 'paths'];
+// Any other post gets a Liner glyph: named as "glyph:<name>", or picked from its title.
+const glyphName = drawn.includes(visual)
+  ? null
+  : visual.startsWith('glyph:') ? visual.slice(6) : String(pickGlyph(title, title.length));
+const glyph = glyphName ? glyphSvg(glyphName, { className: `glyph glyph--${glyphName} blog-card__glyph` }) : '';
 ---
 
 <article class="blog-card">
@@ -94,16 +102,7 @@ const href = isExternal ? slug : `/blog/${slug}/`;
           <circle cx="30" cy="52" r="5" fill="var(--color-text-primary)"/>
         </svg>
       )}
-      {visual !== 'physiology' && visual !== 'longevity' && visual !== 'feeling' && visual !== 'defense' && visual !== 'trellis' && visual !== 'spotify' && visual !== 'philosophy' && visual !== 'paths' && (
-        <svg viewBox="0 0 96 96" fill="none">
-          <defs>
-            <pattern id="card-hash" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
-              <line x1="0" y1="0" x2="0" y2="8" stroke="var(--color-accent)" stroke-width="2" opacity="0.45"/>
-            </pattern>
-          </defs>
-          <rect x="12" y="12" width="72" height="72" rx="12" fill="url(#card-hash)" stroke="var(--color-border)"/>
-        </svg>
-      )}
+      {glyph && <Fragment set:html={glyph} />}
     </div>
     <div class="blog-card__content">
       <time class="blog-card__date" datetime={publishedAt.toISOString()}>
@@ -171,6 +170,11 @@ const href = isExternal ? slug : `/blog/${slug}/`;
   .blog-card__visual svg {
     width: 100%;
     height: 100%;
+  }
+
+  .blog-card__visual :global(svg.blog-card__glyph) {
+    width: 56%;
+    height: 56%;
   }
 
   .blog-card__content {
