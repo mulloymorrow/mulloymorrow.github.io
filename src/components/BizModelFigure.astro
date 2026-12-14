@@ -218,5 +218,27 @@ const questions = [
     .bm-lanemid { min-height: 40px; }
     .bm-lanemid::before { left: 50%; right: auto; top: 0; bottom: 0; border-top: 0; border-left: 2px dashed var(--ln-ink); }
     .bm-stat { flex-direction: column; align-items: flex-start; gap: 10px; }
+
+    /* Keep the artwork small on phones: thumbnails beside the words */
+    .bm-fig.bm-fig { padding: 16px 16px 14px; }
+    .bm-lab { margin-bottom: 14px; font-size: 15px; }
+    .bm-pay3 { gap: 12px; }
+    .bm-pay { display: grid; grid-template-columns: 84px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 14px; row-gap: 4px; align-items: start; }
+    .bm-pay .bm-art { grid-row: 1 / span 2; aspect-ratio: 1; margin: 0; }
+    .bm-ring { border-width: 2px; }
+    .bm-eye { border-width: 2px; }
+    .bm-flow.bm-flow { gap: 18px; }
+    .bm-node.bm-node { display: grid; grid-template-columns: 26px minmax(0, 1fr); column-gap: 8px; row-gap: 0; padding: 8px 12px; font-size: 14.5px; }
+    .bm-node .bm-nk { grid-row: 1 / span 2; padding-top: 3px; }
+    .bm-node + .bm-node::before { top: -17px; height: 12px; }
+    .bm-node + .bm-node::after { top: -7px; }
+    .bm-rcpt { padding: 14px 14px 8px; }
+    .bm-rcpt li { padding: 7px 0; }
+    .bm-dial { gap: 14px; }
+    .bm-dialmid svg { width: 104px; height: 104px; }
+    .bm-mlist.bm-mlist { flex-direction: row; flex-wrap: wrap; }
+    .bm-lane { padding: 12px 14px; }
+    .bm-lane svg { width: 22px; height: 22px; }
+    .bm-statn.bm-statn { font-size: 48px; }
   }
 </style>
