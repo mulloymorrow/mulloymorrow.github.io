@@ -2,7 +2,7 @@
 /**
  * Centered email sign-up pop-up for blog posts.
  * Opens once per page view when the reader reaches the end of the article
- * (a sentinel just before the end-of-post sign-up band scrolls into view).
+ * (the end-of-post sign-up band, just after the article, scrolls into view).
  * Closing it hides it for 30 days; signing up anywhere on the site hides it for good.
  * Renders nothing until NEWSLETTER_SIGNUP is on in src/data/features.ts.
  * Sign-ups are saved with source "popup:<slug>", separate from the inline "post:<slug>".
@@ -72,12 +72,10 @@ const id = 'signup-popup';
       let returnFocus: HTMLElement | null = null;
       let observer: IntersectionObserver | null = null;
 
-      // Sentinel at the end of the article, just before the end-of-post sign-up band (if there is one).
-      const sentinel = document.createElement('div');
-      sentinel.setAttribute('aria-hidden', 'true');
-      sentinel.className = 'esm-sentinel';
-      const inlineBand = content.querySelector(':scope > .es--block, :scope > .nps');
-      content.insertBefore(sentinel, inlineBand);
+      // Watch the end-of-post sign-up band, which sits right after the article.
+      // Nothing is inserted into the page, so the layout (and screenshots) stay unchanged.
+      const sentinel: Element =
+        content.querySelector(':scope > .es--block, :scope > .nps') ?? content.lastElementChild ?? content;
 
       const stop = () => {
         observer?.disconnect();
@@ -247,7 +245,6 @@ const id = 'signup-popup';
   .esm-later { display: block; margin: 14px 0 0; padding: 4px 0; border: 0; background: none; color: #d6d0c3; font: 400 14px var(--font-body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .esm-later:hover { color: #f2ece0; }
 
-  :global(.esm-sentinel) { height: 1px; margin: 0; pointer-events: none; }
 
   @media (max-width: 480px) {
     .esm-card { padding: 32px 20px 22px; }
