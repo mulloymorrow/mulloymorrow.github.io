@@ -1,20 +1,22 @@
 ---
 /**
- * Centered email sign-up pop-up for blog posts.
- * Opens once per page view when the reader reaches the end of the article
- * (the end-of-post sign-up band, just after the article, scrolls into view).
+ * Centered email sign-up pop-up for blog, talk, and work pages (added by src/layouts/Layout.astro).
+ * Opens once per page view when the reader reaches the end of the page content:
+ * on posts, the end-of-post sign-up band (or next-post teaser) just after the article;
+ * elsewhere, the end of <main> (or the page content before the footer).
  * Closing it hides it for 30 days; signing up anywhere on the site hides it for good.
  * Renders nothing until NEWSLETTER_SIGNUP is on in src/data/features.ts.
- * Sign-ups are saved with source "popup:<slug>", separate from the inline "post:<slug>".
+ * `source` is saved with the subscriber: "popup:<slug>" on posts, "popup:blog" on /blog/,
+ * "popup:work" on /work/, "popup:work/<page>" on talk and work pages.
  */
 import { NEWSLETTER_ENDPOINT, NEWSLETTER_SIGNUP } from '../data/features';
 
 interface Props {
-  /** Post slug, used for the source tag. */
-  slug: string;
+  /** Source tag saved with the sign-up, e.g. "popup:how-i-work". */
+  source: string;
 }
 
-const { slug } = Astro.props;
+const { source } = Astro.props;
 const enabled = NEWSLETTER_SIGNUP && NEWSLETTER_ENDPOINT !== '';
 const id = 'signup-popup';
 ---
@@ -32,7 +34,7 @@ const id = 'signup-popup';
         <div class="esm-row" data-signup-row>
           <label for={`${id}-email`} class="esm-sr">Email address</label>
           <input id={`${id}-email`} name="email" type="email" required placeholder="Your email" autocomplete="email" />
-          <input type="hidden" name="source" value={`popup:${slug}`} />
+          <input type="hidden" name="source" value={source} />
           <div class="esm-hp" aria-hidden="true">
             <label for={`${id}-website`}>Leave this empty</label>
             <input id={`${id}-website`} name="website" type="text" tabindex="-1" autocomplete="off" />
@@ -52,7 +54,6 @@ const id = 'signup-popup';
     const DISMISS_DAYS = 30;
 
     const dialog = document.querySelector<HTMLDialogElement>('dialog[data-signup-modal]');
-    const content = document.querySelector<HTMLElement>('.blog-post__content');
 
     const read = (key: string) => {
       try { return localStorage.getItem(key); } catch { return null; }
@@ -67,15 +68,33 @@ const id = 'signup-popup';
       return dismissed > 0 && Date.now() - dismissed < DISMISS_DAYS * 24 * 60 * 60 * 1000;
     };
 
-    if (dialog && content && typeof dialog.showModal === 'function') {
+    if (dialog && typeof dialog.showModal === 'function') {
       let shown = false;
       let returnFocus: HTMLElement | null = null;
       let observer: IntersectionObserver | null = null;
 
-      // Watch the end-of-post sign-up band, which sits right after the article.
-      // Nothing is inserted into the page, so the layout (and screenshots) stay unchanged.
-      const sentinel: Element =
-        content.querySelector(':scope > .es--block, :scope > .nps') ?? content.lastElementChild ?? content;
+      // Pick what marks "the end of the content". Nothing is inserted into the page,
+      // so the layout (and screenshots) stay unchanged.
+      const findSentinel = (): Element => {
+        const post = document.querySelector<HTMLElement>('.blog-post__content');
+        if (post) {
+          // Blog posts: the end-of-post sign-up band or next-post teaser, else the end of the article.
+          return post.querySelector(':scope > .es--block, :scope > .nps') ?? post.lastElementChild ?? post;
+        }
+        // Other pages: the site footer, which starts where the page content ends.
+        const footer = document.querySelector('footer.footer') ?? document.querySelector('footer');
+        if (footer) return footer;
+        // Standalone essays without a footer: the page's last content block.
+        const blocks = [...document.body.children].filter(
+          (el) => !['SCRIPT', 'STYLE', 'NOSCRIPT', 'DIALOG', 'TEMPLATE', 'LINK'].includes(el.tagName)
+        );
+        let last: Element | undefined = blocks[blocks.length - 1];
+        while (last?.lastElementChild && !['SCRIPT', 'STYLE'].includes(last.lastElementChild.tagName)) {
+          last = last.lastElementChild;
+        }
+        return last ?? document.body;
+      };
+      const sentinel = findSentinel();
 
       const stop = () => {
         observer?.disconnect();
@@ -170,7 +189,7 @@ const id = 'signup-popup';
   </script>
 )}
 
-<style>
+<style is:global>
   .esm {
     width: min(480px, calc(100vw - 32px));
     max-width: none;
@@ -195,7 +214,7 @@ const id = 'signup-popup';
   @media (prefers-reduced-motion: reduce) {
     .esm[open] { animation: none; }
   }
-  :global(html.esm-lock) { overflow: hidden; }
+  html.esm-lock { overflow: hidden; }
 
   .esm-card {
     position: relative;
@@ -207,7 +226,7 @@ const id = 'signup-popup';
     overflow: auto;
     max-height: calc(100dvh - 32px);
   }
-  :global(html.style-liner:not(.theme-warm)) .esm-card { border: 1.5px solid #34504e; border-top: 6px solid #ff6a2b; }
+  html.style-liner:not(.theme-warm) .esm-card { border: 1.5px solid #34504e; border-top: 6px solid #ff6a2b; }
 
   .esm-close {
     position: absolute;

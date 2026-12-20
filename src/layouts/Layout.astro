@@ -2,6 +2,7 @@
 import NavFloating from '../components/NavFloating.svelte';
 import ThemeToggle from '../components/ThemeToggle.svelte';
 import LinerHead from '../components/LinerHead.astro';
+import EmailSignupModal from '../components/EmailSignupModal.astro';
 import '../styles/liner.css';
 
 interface Props {
@@ -29,6 +30,14 @@ const {
   twitterCard = "summary_large_image",
   showThemeToggle = true
 } = Astro.props;
+
+// Sign-up pop-up on every blog page (/blog/, posts), talk page, and work page.
+const popupPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+let popupSource: string | null = null;
+if (popupPath === '/blog') popupSource = 'popup:blog';
+else if (popupPath.startsWith('/blog/')) popupSource = `popup:${popupPath.slice('/blog/'.length)}`;
+else if (popupPath === '/work') popupSource = 'popup:work';
+else if (popupPath.startsWith('/work/')) popupSource = `popup:${popupPath.slice(1)}`;
 ---
 
 <!DOCTYPE html>
@@ -109,6 +118,8 @@ const {
     <NavFloating client:load />
     
     <slot />
+
+    {popupSource && <EmailSignupModal source={popupSource} />}
     
     <script>
       // Intersection Observer for scroll animations

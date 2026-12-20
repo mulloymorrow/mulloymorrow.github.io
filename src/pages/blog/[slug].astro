@@ -5,7 +5,6 @@ import Footer from '../../components/Footer.astro';
 import { standaloneEssays } from '../../data/writing';
 import FeatureArt from '../../components/feature/FeatureArt.astro';
 import EmailSignup from '../../components/EmailSignup.astro';
-import EmailSignupModal from '../../components/EmailSignupModal.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -223,7 +222,6 @@ const articleSchema = {
     </footer>
   </article>
   <Footer signup={post.data.unlisted} />
-  {showSignup && <EmailSignupModal slug={post.slug} />}
 </Layout>
 
 <style>
