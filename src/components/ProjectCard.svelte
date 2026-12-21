@@ -232,8 +232,7 @@
       </div>
     {/if}
     
-    {#if isExpanded}
-      <div class="project-details">
+      <div class="project-details" hidden={!isExpanded}>
         {#if (project.rigor || project.human) && !project.showSquadDiagram && !project.showLumiDemo}
           <p class="project-long-desc">{project.description}</p>
         {/if}
@@ -338,7 +337,7 @@
         {/if}
 
       </div>
-    {/if}
+    
     
     <button
       type="button"

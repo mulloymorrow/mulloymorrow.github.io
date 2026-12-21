@@ -3,14 +3,14 @@ title: "What Drives Me"
 subtitle: "My philosophy on building human-centered AI"
 description: "My philosophy on human-centered AI: building technology that unlocks human potential, democratizes expertise, and solves meaningful problems at scale."
 publishedAt: 2026-01-12
-updatedAt: 2026-01-12
+updatedAt: 2026-12-20
 ---
 
 ## The Extraordinary Potential of AI
 
 For 15 years, I've built AI and machine learning systems that touch hundreds of millions of people. Here's what gets me excited: **we're living through the most transformative technological revolution in human history, and we're just getting started.**
 
-I've built ML systems that democratize access to culture, helping people discover music they'd never find on their own. I've designed and built recommendation engines that created economic opportunity for millions of sellers in local marketplaces. I've applied AI to accelerate environmental remediation and improve access to clean water. And I'm now building systems that strengthen real-world human connection in an increasingly fragmented world.
+I've built ML systems that democratize access to culture, helping people discover music they'd never find on their own. I've designed and built recommendation engines that created economic opportunity for millions of sellers in local marketplaces. I've applied AI to accelerate environmental remediation and improve access to clean water. And now, as Founding CTO at Trellis Health, I'm building systems that hear one person and respond with care, starting with families.
 
 **The technology works. The potential is limitless. What drives me is building AI systems that unlock human potential rather than constrain it.**
 
@@ -67,22 +67,22 @@ What excites me about this moment is the potential applications of the technolog
 - New tools to tackle climate change, disease, and scarcity
 - Human creativity and problem-solving extending to new frontiers
 
-I've chosen to focus my current work on human connection because it's both technically challenging and deeply meaningful—but I'm energized by the broader applications these AI techniques enable across every domain.
+I've chosen to focus my current work, as Founding CTO at Trellis Health, on AI that serves families because it's both technically challenging and deeply meaningful—but I'm energized by the broader applications these AI techniques enable across every domain.
 
 **Technology is never neutral—it amplifies the intentions and values of those who build it.** I choose to build technology that expands human potential.
 
-## Why Now? Why <a href="https://nalya.ai/vision"><img src="/logos/stealth-ai.png" alt="Nalya logo" style="height: 1.2em; vertical-align: middle; margin-right: 0.25em;" />Nalya.ai</a>?
+## Why Now? Why Trellis Health?
 
-After years of building recommendation systems and personalization engines, I've mastered both the power and the nuances of AI at scale. **I've built systems that can keep people scrolling for hours—and now I'm using that same technology to solve the opposite problem.**
+After years of building recommendation systems and personalization engines, I've mastered both the power and the nuances of AI at scale. **I've built systems that can keep people scrolling for hours—and now I'm using that same technology to help people, starting with families.**
 
-Here's what excites me: I can use cutting-edge AI to help people build richer offline lives. <a href="https://nalya.ai/vision"><img src="/logos/stealth-ai.png" alt="Nalya logo" style="height: 1.2em; vertical-align: middle; margin-right: 0.25em;" />Nalya.ai</a> is my bet that AI's greatest application isn't maximizing screen time—it's helping people strengthen real-world relationships.
+Here's what excites me: I can use cutting-edge AI to build systems that hear one person and respond with care. As <a href="https://www.jointrellishealth.com/">Founding CTO at Trellis Health</a>, I lead product and engineering for a maternal and family health platform: the consumer app, a health system platform, and a lab ordering system. Earlier, I founded <a href="https://nalya.ai/vision"><img src="/logos/stealth-ai.png" alt="Nalya logo" style="height: 1.2em; vertical-align: middle; margin-right: 0.25em;" />Nalya.ai</a> (Apr 2025–Aug 2026), my bet that AI's greatest application isn't maximizing screen time—it's helping people strengthen real-world relationships.
 
-I'm building a platform that uses agentic AI, LLMs, and ML systems to:
+At Trellis Health, I'm building systems that use agentic AI, LLMs, and ML to:
 
-- Strengthen existing relationships through intelligent nudges and reminders
-- Reduce the cognitive load of maintaining meaningful connections
-- Facilitate real-world interactions, not replace them
-- Prove that sophisticated AI can respect privacy and user autonomy
+- Help families book appointments, set reminders, and keep care organized with an agentic health assistant
+- Give parents, co-guardians, and teens the right access to the right information through role-based access
+- Keep customer-facing AI safe with a five-layer generative AI safety stack
+- Prove that sophisticated AI can respect privacy and user autonomy in a HIPAA-compliant setting
 
 The technical challenges are fascinating: I'm designing systems that are helpful without being intrusive, powerful without being controlling, intelligent without being presumptuous. This is the kind of ambitious AI engineering that excites me—using our most advanced capabilities to solve deeply human problems.
 

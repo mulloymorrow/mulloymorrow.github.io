@@ -3,8 +3,8 @@ import Layout from '../layouts/Layout.astro';
 import Footer from '../components/Footer.astro';
 import ConsultingVisual from '../components/ConsultingVisual.astro';
 
-const title = 'Consulting | Mulloy Morrow';
-const description = 'Paid advisory, talks, and webinars for leaders facing AI problems: scaling product velocity, managing risk in front of customers, elevating teams to judgment over grunt work, and knowing whether personalization is moving the business. Book a time that works for you.';
+const title = 'AI Consulting, Talks & Advisory | Mulloy Morrow';
+const description = 'AI consulting, talks, webinars and paid advisory for founders and product leaders: shipping faster, safer customer-facing AI, and proving it pays off.';
 const canonicalUrl = new URL('/consulting/', Astro.site).toString();
 
 const deckUrl = 'https://claude.ai/artifact/AiZ4kwEY7zBUjR61fELbsE';
@@ -68,9 +68,75 @@ const offerings = [
     proof: 'At Spotify I created the User-LTV metric, adopted company-wide as the north star for long-term causal impact (Investor Day 2022). The Home personalization work drove a $10M/month lift in user margins, a 26% boost in discovery, and a $4M/year cost cut.',
   },
 ] as const;
+
+const faqs = [
+  {
+    q: 'What kinds of engagements do you offer?',
+    a: 'Talks, webinars, workshops, and paid advisory for founders and product and engineering leaders. Each topic listed above shows its format, such as "Talk or workshop" or "Advisory or workshop".',
+  },
+  {
+    q: 'What problems do you help with?',
+    a: 'The problems AI creates for the business: ' + offerings.map((o) => o.title.charAt(0).toLowerCase() + o.title.slice(1)).join('; ') + '.',
+  },
+  {
+    q: 'Which talks can I start with?',
+    a: 'Three featured talks: Stop Paying Twice for the Same Decision, Five Layers of Defense for AI Agents, and Reinventing Spotify’s Discovery, which is available as a leadership narrative or a technical deep dive.',
+  },
+  {
+    q: 'How do I book a talk, webinar, or advisory session?',
+    a: 'Choose a time that works for you in the "Book a time" calendar on this page, or use the “Let’s chat” button. If the calendar does not load, open the booking page directly.',
+  },
+];
+
+const personRef = { "@id": "https://mulloymorrow.com/#person" };
+
+const consultingSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": canonicalUrl + "#service",
+      "name": "Mulloy Morrow: AI Consulting, Talks & Advisory",
+      "url": canonicalUrl,
+      "description": description,
+      "image": "https://mulloymorrow.com/og-home.png",
+      "founder": personRef,
+      "provider": personRef,
+      "areaServed": "Worldwide",
+      "knowsAbout": ["Multi-agent LLM systems", "Generative AI safety", "Recommender systems", "Personalization", "Causal metrics and experimentation"],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Problems I help with",
+        "itemListElement": offerings.map((o) => ({
+          "@type": "Offer",
+          "itemOffered": { "@type": "Service", "name": o.title, "description": o.help, "serviceType": o.format, "provider": personRef },
+        })),
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": canonicalUrl + "#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://mulloymorrow.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Consulting", "item": canonicalUrl },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      "@id": canonicalUrl + "#faq",
+      "url": canonicalUrl,
+      "mainEntity": faqs.map((f) => ({
+        "@type": "Question",
+        "name": f.q,
+        "acceptedAnswer": { "@type": "Answer", "text": f.a },
+      })),
+    },
+  ],
+};
 ---
 
 <Layout title={title} description={description} canonicalUrl={canonicalUrl}>
+  <script type="application/ld+json" set:html={JSON.stringify(consultingSchema)} slot="head" />
   <div class="consulting-page">
     <nav class="breadcrumb container" aria-label="Breadcrumb">
       <a href="/">Home</a>
@@ -119,6 +185,16 @@ const offerings = [
         dialog.addEventListener('close', function() { document.documentElement.style.overflow = ''; });
       })();
     </script>
+    <section class="consulting__latest container" aria-labelledby="latest-heading">
+      <h2 id="latest-heading" class="consulting__section-title">Latest consulting &amp; advisory</h2>
+      <div class="latest-card">
+        <p class="latest-card__kicker">Consulting &amp; advisory</p>
+        <h3 class="latest-card__title"><a href="https://parenity.app" target="_blank" rel="noopener noreferrer">Parenity</a></h3>
+        <p class="latest-card__text">Parenting help for every family, from before birth to adulthood: short video lessons for parents and caregivers, in English and Spanish, on the phone you already have.</p>
+        <p class="latest-card__links"><a href="https://parenity.app" target="_blank" rel="noopener noreferrer">Visit parenity.app →</a></p>
+      </div>
+    </section>
+
     <section class="consulting__talk container" aria-labelledby="talk-heading">
       <h2 id="talk-heading" class="consulting__section-title">Featured talks</h2>
       <div class="talk-card">
@@ -220,6 +296,18 @@ const offerings = [
         <p class="liner-credits__names"><span>Spotify</span><span>Compass</span><span>OfferUp</span><span>Trellis Health</span></p>
       </div>
     </section>
+    <section class="consulting__faq container" id="faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading" class="consulting__section-title">Frequently asked questions</h2>
+      <dl class="faq">
+        {faqs.map((f) => (
+          <div class="faq__item">
+            <dt class="faq__q">{f.q}</dt>
+            <dd class="faq__a">{f.a}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
     <section class="consulting__booking container" id="book" aria-labelledby="booking-heading">
       <h2 id="booking-heading" class="consulting__section-title">Book a time</h2>
       <p class="consulting__booking-lede">
@@ -302,6 +390,75 @@ const offerings = [
     color: var(--color-text-secondary);
     line-height: 1.7;
     margin: 0;
+  }
+
+  .consulting__latest,
+  .consulting__faq {
+    max-width: 960px;
+    margin: 0 auto;
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-8);
+  }
+
+  .latest-card {
+    padding: var(--space-5);
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-accent);
+    border-radius: 16px;
+    background: var(--color-bg-elevated);
+  }
+
+  .latest-card__kicker {
+    margin: 0 0 var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .latest-card__title {
+    margin: 0 0 var(--space-3);
+    font-size: var(--text-xl);
+    color: var(--color-text-primary);
+  }
+
+  .latest-card__title a,
+  .latest-card__links a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .latest-card__text {
+    margin: 0 0 var(--space-3);
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+  }
+
+  .latest-card__links { margin: 0; }
+
+  .faq {
+    margin: 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .faq__item {
+    padding: var(--space-5) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .faq__q {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--color-text-primary);
+  }
+
+  .faq__a {
+    margin: 0;
+    color: var(--color-text-secondary);
+    line-height: 1.7;
   }
 
   .consulting__cta {
