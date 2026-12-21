@@ -29,7 +29,7 @@ const projects = [
     logo: "/logos/spotify.png",
     links: {
       demo: "https://youtu.be/FCN-VP5z2vY?si=IOfxHALzjnR5rm2i&t=594",
-      caseStudy: "/work/spotify-presentation"
+      caseStudy: "/work/spotify-presentation/"
     }
   },
   {
@@ -111,7 +111,7 @@ const projects = [
     logo: "/logos/porch-service-areas.png",
     logoRounded: true,
     links: {
-      caseStudy: "/work/porch-service-areas"
+      caseStudy: "/work/porch-service-areas/"
     }
   },
   {
@@ -173,8 +173,11 @@ interface Props {
   only?: string[];
   title?: string;
   sectionId?: string;
+  /** Use an h1 for the section title on pages where it is the page heading (/work/). */
+  headingLevel?: 'h1' | 'h2';
 }
-const { only, title = 'Projects', sectionId = 'projects' } = Astro.props;
+const { only, title = 'Projects', sectionId = 'projects', headingLevel = 'h2' } = Astro.props;
+const Heading = headingLevel;
 const shown = only
   ? only.map((t) => projects.find((p) => p.title === t)).filter((p): p is (typeof projects)[number] => Boolean(p))
   : projects;
@@ -183,7 +186,7 @@ const shown = only
 <section class="projects section" id={sectionId}>
   <div class="container">
     <div class="projects__header animate-on-scroll home-head">
-      <h2 class="projects__title home-head__title">{title}</h2>
+      <Heading class="projects__title home-head__title">{title}</Heading>
       <div class="projects__aside">
         <VoiceLegend />
         {only

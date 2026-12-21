@@ -12,7 +12,7 @@ const { Content, headings } = await page.render();
 
 const title = `${page.data.title} | Mulloy Morrow`;
 const description = page.data.description;
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const canonicalUrl = new URL('/philosophy/', Astro.site).toString();
 
 // Format dates for display
 const lastUpdated = (page.data.updatedAt || page.data.publishedAt).toLocaleDateString('en-US', {
@@ -29,12 +29,13 @@ const articleSchema = {
   "description": description,
   "author": {
     "@type": "Person",
+    "@id": "https://mulloymorrow.com/#person",
     "name": "Mulloy Morrow",
-    "url": Astro.site?.toString() ?? "https://mulloymorrow.com",
+    "url": "https://mulloymorrow.com/",
     "jobTitle": "Founding CTO, Trellis Health",
     "sameAs": [
       "https://linkedin.com/in/mulloymorrow",
-      "https://twitter.com/thismulloy",
+      "https://x.com/thismulloy",
       "https://github.com/mulloymorrow"
     ]
   },
@@ -50,6 +51,15 @@ const articleSchema = {
   "dateModified": (page.data.updatedAt || page.data.publishedAt).toISOString()
 };
 
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://mulloymorrow.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Philosophy", "item": canonicalUrl }
+  ]
+};
+
 // Generate section IDs from headings for scroll tracking
 const sectionIds = headings
   .filter(h => h.depth === 2)
@@ -58,6 +68,7 @@ const sectionIds = headings
 
 <Layout title={title} description={description} canonicalUrl={canonicalUrl} ogType="article">
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} slot="head" />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} slot="head" />
   
   
   <article class="philosophy-page">
@@ -84,7 +95,7 @@ const sectionIds = headings
       <div class="philosophy__closing">
         <div class="philosophy__cta">
           <a href="/#contact" class="btn btn--primary">Get in Touch</a>
-          <a href="/blog" class="btn btn--secondary">Read My Work</a>
+          <a href="/blog/" class="btn btn--secondary">Read My Work</a>
         </div>
       </div>
     </div>

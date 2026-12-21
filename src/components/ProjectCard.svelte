@@ -339,7 +339,15 @@
 
       </div>
     {/if}
-    
+
+    {#if project.links?.caseStudy}
+      <!-- Always in the HTML so crawlers can find case studies without expanding the card;
+           hidden from view and assistive tech because the expanded card shows the visible link. -->
+      <a href={project.links.caseStudy} class="project-case-study-crawl" hidden aria-hidden="true" tabindex="-1">
+        {project.title}: case study
+      </a>
+    {/if}
+
     <button
       type="button"
       class="project-expand"

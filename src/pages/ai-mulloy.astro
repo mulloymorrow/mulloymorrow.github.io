@@ -3,10 +3,34 @@ import Layout from '../layouts/Layout.astro';
 import Footer from '../components/Footer.astro';
 
 const title = "Chat with AI-Mulloy | Mulloy Morrow";
-const description = "Have a conversation with my AI surrogate. Ask about my experience, projects, or anything else.";
+const description = "Chat with AI-Mulloy, the AI surrogate of Mulloy Morrow, Founding CTO at Trellis Health. Ask about his ML and AI work, philosophy, or collaborations.";
+const canonicalUrl = new URL('/ai-mulloy/', Astro.site).toString();
+
+const profileSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": canonicalUrl,
+  "url": canonicalUrl,
+  "name": title,
+  "description": description,
+  "mainEntity": {
+    "@type": "Person",
+    "@id": "https://mulloymorrow.com/#person",
+    "name": "Mulloy Morrow",
+    "url": "https://mulloymorrow.com/",
+    "jobTitle": "Founding CTO, Trellis Health",
+    "worksFor": { "@type": "Organization", "name": "Trellis Health", "url": "https://www.jointrellishealth.com/" },
+    "sameAs": [
+      "https://linkedin.com/in/mulloymorrow",
+      "https://x.com/thismulloy",
+      "https://github.com/mulloymorrow"
+    ]
+  }
+};
 ---
 
-<Layout title={title} description={description}>
+<Layout title={title} description={description} canonicalUrl={canonicalUrl}>
+  <script type="application/ld+json" set:html={JSON.stringify(profileSchema)} slot="head" />
   <main class="ai-mulloy-page">
     <div class="ai-mulloy__background">
       <div class="ai-mulloy__blob ai-mulloy__blob--1"></div>
@@ -103,12 +127,12 @@ const description = "Have a conversation with my AI surrogate. Ask about my expe
             <p>Deep connections, creative technology, music discovery, and building products that help people thrive.</p>
             <span class="ai-mulloy__topic-cta">Ask about this →</span>
           </button>
-          <button class="ai-mulloy__topic" data-prompt="What is Nalya.ai? What are you building now?">
+          <button class="ai-mulloy__topic" data-prompt="What are you working on now at Trellis Health?">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2"/>
             </svg>
             <h3>Current Work</h3>
-            <p>Nalya.ai—an agentic-AI platform focused on augmenting real-world human connection.</p>
+            <p>Founding CTO at Trellis Health, leading product and engineering for a maternal and family health platform and building multi-agent LLM systems. Previously founder of Nalya.ai (Apr 2025–Aug 2026).</p>
             <span class="ai-mulloy__topic-cta">Ask about this →</span>
           </button>
           <button class="ai-mulloy__topic" data-prompt="How can I collaborate with you? What kinds of projects are you interested in?">
