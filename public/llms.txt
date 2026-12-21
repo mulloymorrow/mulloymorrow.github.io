@@ -1,13 +1,13 @@
 # Mulloy Morrow
 
-> Mulloy Morrow is Founding CTO at Trellis Health (since August 2026), where he leads product and engineering for a maternal and family health platform and builds multi-agent LLM systems. He formerly led Spotify's Home personalization org for 600M+ users, founded the data and ML teams at OfferUp, and was a founding ML engineer at Compass. He also offers AI consulting and advisory, including his latest consulting and advisory work with Parenity (https://parenity.app).
+> Mulloy Morrow is Founding CTO at Trellis Health (since August 2026), where he leads product and engineering for a maternal and family health platform and builds multi-agent LLM systems. He formerly led Spotify's Home personalization org for 600M+ users, founded the data and ML teams at OfferUp, and was a founding ML engineer at Compass. He also offers AI consulting and advisory, including his latest consulting and advisory work with Parenity (https://parenity.app), a Duolingo for (pre-)parent education.
 
 Mulloy holds an M.S. in Intelligent Systems, Robotics and Control from UC San Diego. His writing covers AI agents, generative AI safety in regulated industries, recommendation systems, personalization, and human-centered AI.
 
 ## Main pages
 
 - [Home](https://mulloymorrow.com/): Overview of Mulloy Morrow, selected work, experience, and writing.
-- [Consulting](https://mulloymorrow.com/consulting/): Talks, webinars, and paid advisory on AI problems for founders and product and engineering leaders, with a booking calendar. Latest consulting and advisory work: Parenity (https://parenity.app).
+- [Consulting](https://mulloymorrow.com/consulting/): Talks, webinars, and paid advisory on AI problems for founders and product and engineering leaders, with a booking calendar. Latest consulting and advisory work: Parenity (https://parenity.app), a Duolingo for (pre-)parent education with short video lessons for parents and caregivers.
 - [Work](https://mulloymorrow.com/work/): All projects and case studies, including Trellis Health, Spotify Home, OfferUp, and Porch.
 - [Blog](https://mulloymorrow.com/blog/): Essays, talks, and notes on AI, machine learning, and human-centered technology.
 - [Philosophy](https://mulloymorrow.com/philosophy/): "What Drives Me", Mulloy's philosophy on building human-centered AI.
