@@ -17,7 +17,7 @@ const shows = [
 const playlist = { label: 'Playlist vibes', src: 'https://open.spotify.com/embed/playlist/6IHC0s1tKVq4cZkhNqdfJG?utm_source=generator&theme=0', height: 352 };
 const musings = [
   ...[...standaloneEssays].sort((a, b) => b.publishedAt.getTime() - a.publishedAt.getTime()).map((e) => ({ title: e.title, text: e.description, href: e.slug })),
-  { title: 'What Drives Me', text: 'My philosophy on building human-centered AI.', href: '/philosophy' },
+  { title: 'What Drives Me', text: 'My philosophy on building human-centered AI.', href: '/philosophy/' },
 ];
 ---
 <Layout

@@ -8,8 +8,8 @@ import ScrollVideo from '../../components/ScrollVideo.svelte';
 import { standaloneEssays } from '../../data/writing';
 
 const title = "Blog | Mulloy Morrow";
-const description = "Thoughts on AI, machine learning, human-centered technology, and building the future.";
-const canonicalUrl = new URL("/blog", Astro.site).toString();
+const description = "Essays and talks by Mulloy Morrow on AI agents, AI safety in regulated industries, personalization, recommendation systems, and human-centered technology.";
+const canonicalUrl = new URL("/blog/", Astro.site).toString();
 
 // Get the philosophy page
 const philosophyPage = await getEntry('pages', 'philosophy');
@@ -53,7 +53,7 @@ const allContent: ContentItem[] = [
     type: 'case-study' as const,
     title: 'Five Layers of Defense for AI Agents',
     description: 'A talk on AI agents in regulated industries: a deterministic router, a vetted corpus, cite-or-refuse generation, warm escalation and expert review, across healthcare, legal and finance.',
-    slug: '/work/five-layer-defense',
+    slug: '/work/five-layer-defense/',
     publishedAt: new Date('2026-12-04'),
     tags: ['Talk', 'AI Safety', 'AI Agents'],
     visual: 'defense',
@@ -63,7 +63,7 @@ const allContent: ContentItem[] = [
     type: 'case-study' as const,
     title: 'Stop Paying Twice for the Same Decision',
     description: 'A talk on AI and decisions: automate verification and put the burden of proof on the agent, not the human. Every check you write is a decision nobody has to pay for again.',
-    slug: '/work/decisioning-scales-with-energy',
+    slug: '/work/decisioning-scales-with-energy/',
     publishedAt: new Date('2026-12-04'),
     tags: ['Talk', 'Decision-making', 'AI Agents'],
     visual: 'paths',
@@ -73,7 +73,7 @@ const allContent: ContentItem[] = [
     type: 'case-study' as const,
     title: "Reinventing Spotify's Discovery",
     description: "How I led the transformation of Spotify's music discovery systems using machine learning. Available as a leadership-focused narrative or a technical deep dive.",
-    slug: '/work/spotify-presentation',
+    slug: '/work/spotify-presentation/',
     publishedAt: new Date('2026-01-19'),
     tags: ['Case Study', 'AI/ML', 'Personalization'],
     visual: 'spotify',
@@ -83,7 +83,7 @@ const allContent: ContentItem[] = [
     type: 'page' as const,
     title: philosophyPage.data.title,
     description: philosophyPage.data.description,
-    slug: 'philosophy',
+    slug: 'philosophy/',
     publishedAt: philosophyPage.data.publishedAt,
     tags: ['Philosophy', 'Human-Centered AI', 'Leadership'],
     visual: 'philosophy',

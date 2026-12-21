@@ -1,0 +1,32 @@
+# Mulloy Morrow
+
+> Mulloy Morrow is Founding CTO at Trellis Health (since August 2026), where he leads product and engineering for a maternal and family health platform and builds multi-agent LLM systems. He formerly led Spotify's Home personalization org for 600M+ users, founded the data and ML teams at OfferUp, and was a founding ML engineer at Compass. He also offers AI consulting and advisory, including his latest consulting and advisory work with Parenity (https://parenity.app), a Duolingo for (pre-)parent education.
+
+Mulloy holds an M.S. in Intelligent Systems, Robotics and Control from UC San Diego. His writing covers AI agents, generative AI safety in regulated industries, recommendation systems, personalization, and human-centered AI.
+
+## Main pages
+
+- [Home](https://mulloymorrow.com/): Overview of Mulloy Morrow, selected work, experience, and writing.
+- [Consulting](https://mulloymorrow.com/consulting/): Talks, webinars, and paid advisory on AI problems for founders and product and engineering leaders, with a booking calendar. Latest consulting and advisory work: Parenity (https://parenity.app), a Duolingo for (pre-)parent education with short video lessons for parents and caregivers.
+- [Work](https://mulloymorrow.com/work/): All projects and case studies, including Trellis Health, Spotify Home, OfferUp, and Porch.
+- [Blog](https://mulloymorrow.com/blog/): Essays, talks, and notes on AI, machine learning, and human-centered technology.
+- [Philosophy](https://mulloymorrow.com/philosophy/): "What Drives Me", Mulloy's philosophy on building human-centered AI.
+- [AI-Mulloy](https://mulloymorrow.com/ai-mulloy/): Chat with an AI surrogate of Mulloy about his experience, projects, and collaborations.
+
+## Flagship essays and talks
+
+- [Five Layers of Defense for AI Agents](https://mulloymorrow.com/blog/five-layer-defense-framework/): How Mulloy builds AI agents for healthcare, legal, and finance, from a rules-based router to licensed expert review.
+- [Five Layers of Defense for AI Agents (Talk)](https://mulloymorrow.com/work/five-layer-defense/): The talk version of the five-layer architecture.
+- [A Field Guide to Wrangling AI](https://mulloymorrow.com/blog/how-i-work/): How Mulloy works with AI agents: governance, registries, and why his job is human judgement.
+- [Stop Paying Twice for the Same Decision](https://mulloymorrow.com/work/decisioning-scales-with-energy/): A talk on automating verification and turning corrections into checks.
+- [Read the Business Model Before You Read the Privacy Policy](https://mulloymorrow.com/blog/read-the-business-model-before-the-privacy-policy/): Why how a company makes money tells you more than its privacy policy.
+- [Reinventing Spotify's Discovery](https://mulloymorrow.com/work/spotify-presentation/): How the Spotify Home feed was rebuilt for 600M+ users.
+- [Trellis Longitudinal Home](https://mulloymorrow.com/work/trellis-longitudinal-home/): A design handoff for Trellis Health's longitudinal home feed and journey view.
+- [The Body Beneath the Feeling](https://mulloymorrow.com/blog/the-body-beneath-the-feeling/): An essay on consciousness, the unconscious, and interoception.
+
+## Elsewhere
+
+- [LinkedIn](https://linkedin.com/in/mulloymorrow)
+- [X](https://x.com/thismulloy)
+- [GitHub](https://github.com/mulloymorrow)
+- [RSS](https://mulloymorrow.com/blog/rss.xml)
