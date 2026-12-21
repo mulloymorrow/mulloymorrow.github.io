@@ -232,7 +232,8 @@
       </div>
     {/if}
     
-      <div class="project-details" hidden={!isExpanded}>
+    {#if isExpanded}
+      <div class="project-details">
         {#if (project.rigor || project.human) && !project.showSquadDiagram && !project.showLumiDemo}
           <p class="project-long-desc">{project.description}</p>
         {/if}
@@ -337,8 +338,16 @@
         {/if}
 
       </div>
-    
-    
+    {/if}
+
+    {#if project.links?.caseStudy}
+      <!-- Always in the HTML so crawlers can find case studies without expanding the card;
+           hidden from view and assistive tech because the expanded card shows the visible link. -->
+      <a href={project.links.caseStudy} class="project-case-study-crawl" hidden aria-hidden="true" tabindex="-1">
+        {project.title}: case study
+      </a>
+    {/if}
+
     <button
       type="button"
       class="project-expand"
