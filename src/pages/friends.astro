@@ -76,7 +76,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <h2 id="featured" class="sr-only">Featured friends</h2>
       <ol class="stories__list" role="list">
         {friends.map((f, i) => (
-          <li class:list={['story', { 'story--flip': i % 2 === 1 }]}>
+          <li class:list={['story', `tone--${f.camp}`, { 'story--flip': i % 2 === 1 }]}>
             <figure class="story__media">
               <div class="story__frame">
                 {f.photo ? (
@@ -309,6 +309,183 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .story__credit { margin: 22px 0 0; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ln-muted); text-align: right; }
   .story--flip .story__credit { text-align: left; }
 
+
+  /* ----------------------------------------------------------------
+     Two visual tones, no labels: the styling token camp on each friend
+     picks a treatment. Engineering = crisp, architectural, cool slate:
+     sharp corners, drafting grid, hairline rules, hard offset shadow.
+     Heart = warm, organic: arched portrait, soft ambient wash, diffused
+     warm shadow, ochre rules, serif italic accents.
+     ---------------------------------------------------------------- */
+  .tone--engineering {
+    --tone: #2f4a5e;
+    --tone-line: rgba(47, 74, 94, 0.16);
+    --tone-grid: rgba(47, 74, 94, 0.10);
+    --tone-shadow: #6f8da1;
+  }
+  .tone--heart {
+    --tone: #8a3b22;
+    --tone-line: rgba(138, 59, 34, 0.30);
+    --tone-wash: rgba(214, 138, 86, 0.22);
+    --tone-wash-2: rgba(232, 184, 120, 0.16);
+    --tone-glow: rgba(176, 92, 52, 0.30);
+  }
+  :global(html.style-liner:not(.theme-warm)) .tone--engineering {
+    --tone: #a9c3d6;
+    --tone-line: rgba(169, 195, 214, 0.22);
+    --tone-grid: rgba(169, 195, 214, 0.09);
+    --tone-shadow: #5f7f95;
+  }
+  :global(html.style-liner:not(.theme-warm)) .tone--heart {
+    --tone: #f2b08a;
+    --tone-line: rgba(242, 176, 138, 0.34);
+    --tone-wash: rgba(214, 128, 80, 0.20);
+    --tone-wash-2: rgba(232, 170, 110, 0.10);
+    --tone-glow: rgba(232, 140, 90, 0.28);
+  }
+
+  /* ---- Engineering: drafting sheet behind the spread ---- */
+  .story.tone--engineering {
+    position: relative;
+    isolation: isolate;
+  }
+  .story.tone--engineering::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: clamp(20px, 3.5vw, 44px) -28px;
+    background-image:
+      linear-gradient(var(--tone-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--tone-grid) 1px, transparent 1px);
+    background-size: 28px 28px;
+    border-top: 1px solid var(--tone-line);
+    border-bottom: 1px solid var(--tone-line);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    pointer-events: none;
+  }
+  /* registration crosshair in the drafting sheet's corner */
+  .story.tone--engineering::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: clamp(20px, 3.5vw, 44px);
+    right: -28px;
+    width: 18px;
+    height: 18px;
+    transform: translate(50%, -50%);
+    background:
+      linear-gradient(var(--tone), var(--tone)) center / 100% 1px no-repeat,
+      linear-gradient(var(--tone), var(--tone)) center / 1px 100% no-repeat;
+    opacity: 0.7;
+    pointer-events: none;
+  }
+  .story.tone--engineering .story__frame {
+    border-radius: 0;
+    border-color: var(--tone);
+    box-shadow: 12px 12px 0 var(--tone-shadow);
+    outline: 1px solid var(--tone-line);
+    outline-offset: 8px;
+  }
+  .story.tone--engineering .story__frame img { border-radius: 0; }
+  .story.tone--engineering .story__index {
+    background: var(--tone);
+    color: var(--ln-paper);
+    border-color: var(--tone);
+    border-radius: 0;
+  }
+  .story.tone--engineering .story__role { color: var(--tone); }
+  .story.tone--engineering .story__latest { border-top: 1px solid var(--tone-line); position: relative; }
+  .story.tone--engineering .story__latest::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: -1px;
+    width: 56px;
+    height: 2px;
+    background: var(--tone);
+  }
+  .story.tone--engineering .story__latest a { color: var(--tone); }
+  .story.tone--engineering .chip { border-radius: 2px; }
+  .story.tone--engineering .chip--site { background: var(--tone); border-color: var(--tone); color: var(--ln-paper); }
+  .story.tone--engineering .chip--site:hover { background: #ff6a2b; border-color: #ff6a2b; color: #13302f; }
+  .story.tone--engineering .story__credit { color: var(--tone); }
+
+  /* ---- Heart: warm ambient wash, arched portrait, soft shadow ---- */
+  .story.tone--heart {
+    position: relative;
+    isolation: isolate;
+  }
+  .story.tone--heart::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: clamp(12px, 2.5vw, 32px) -40px;
+    background:
+      radial-gradient(ellipse 55% 70% at 72% 45%, var(--tone-wash), transparent 70%),
+      radial-gradient(ellipse 45% 60% at 18% 70%, var(--tone-wash-2), transparent 70%);
+    pointer-events: none;
+  }
+  .story.tone--heart .story__frame,
+  .story--flip.tone--heart .story__frame {
+    border-radius: 999px 999px 22px 22px;
+    border-color: var(--tone-line);
+    border-width: 1.5px;
+    background: transparent;
+    box-shadow: 0 28px 60px -22px var(--tone-glow), 0 10px 24px -14px var(--tone-glow);
+    padding: 10px 10px 0;
+  }
+  .story.tone--heart .story__frame img {
+    border-radius: 999px 999px 14px 14px;
+  }
+  .story.tone--heart .story__index {
+    background: var(--tone);
+    color: var(--ln-paper);
+    border: 0;
+    border-radius: 999px;
+    left: 50%;
+    right: auto;
+    top: -14px;
+    transform: translateX(-50%);
+    padding: 6px 14px;
+  }
+  .story.tone--heart .story__role {
+    color: var(--tone);
+    font-family: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    letter-spacing: 0.02em;
+    text-transform: none;
+  }
+  .story.tone--heart .story__latest {
+    border-top: 0;
+    position: relative;
+    padding-top: calc(var(--space-4) + 6px);
+  }
+  /* organic divider: three small dots, like a hand-drawn pause, instead of a straight rule */
+  .story.tone--heart .story__latest::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--tone);
+    box-shadow: 14px 0 0 -1px var(--tone), 27px 0 0 -2px var(--tone);
+    opacity: 0.85;
+  }
+  .story.tone--heart .story__latest a { color: var(--tone); }
+  .story.tone--heart .chip--site { background: var(--tone); border-color: var(--tone); color: var(--ln-paper); }
+  .story.tone--heart .chip--site:hover { background: #ff6a2b; border-color: #ff6a2b; color: #13302f; }
+  .story.tone--heart .story__credit {
+    font-family: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+    font-style: italic;
+    letter-spacing: 0.04em;
+    text-transform: none;
+    font-size: 0.85rem;
+  }
+
   .story__body { min-width: 0; }
   .story__role { margin: 0 0 var(--space-3); font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ln-accent-text); }
   .story__name { margin: 0 0 var(--space-5); font-family: var(--font-heading); font-weight: 400; font-size: clamp(2.25rem, 4.6vw, 3.75rem); line-height: 0.98; text-transform: uppercase; }
@@ -370,6 +547,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
     .story--flip .story__media { order: 0; }
     .story__frame { margin-right: 12px; }
     .story--flip .story__frame { margin-right: 0; margin-left: 12px; }
+    .story.tone--engineering::before, .story.tone--engineering::after { left: -12px; right: -12px; }
+    .story.tone--engineering::after { left: auto; right: -12px; }
+    .story.tone--heart::before { left: -16px; right: -16px; }
+    .story.tone--heart .story__frame, .story--flip.tone--heart .story__frame { margin-left: 0; margin-right: 0; }
+    .story.tone--engineering .story__frame { box-shadow: 10px 10px 0 var(--tone-shadow); }
     .story__frame img { aspect-ratio: 4 / 3; }
   }
   @media (max-width: 640px) {

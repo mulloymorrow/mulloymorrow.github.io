@@ -4,6 +4,9 @@
  * from the person's own site or profile; don't fill in anything unverified.
  * Photos are saved under public/friends/ (downloaded from the person's own site).
  */
+/** Which side of Mulloy's heart-centered vs. cerebral, industrial-engineering tension a story leans toward. */
+export type FriendCamp = 'engineering' | 'heart';
+
 export interface FriendLink {
   label: string;
   url: string;
@@ -24,6 +27,8 @@ export interface FriendPhoto {
 export interface Friend {
   /** Person or company name shown as the story heading. */
   name: string;
+  /** Internal styling token only: which visual treatment the spread gets. Never rendered as text. */
+  camp: FriendCamp;
   /** Short role or description line above the name. */
   role: string;
   /** One or two sentences on who they are and what they're building. */
@@ -41,6 +46,7 @@ export interface Friend {
 export const friends: Friend[] = [
   {
     name: 'Demian Reidel',
+    camp: 'engineering',
     role: 'Physicist, economist · Founder and CEO of Siderian',
     summary:
       'Demian co-founded a hedge fund that grew past $3 billion, was deputy governor of Argentina\'s central bank, and led the President\'s advisors and the country\'s nuclear operator. He is now founder and CEO of Siderian.',
@@ -64,6 +70,7 @@ export const friends: Friend[] = [
   },
   {
     name: 'Cetadora',
+    camp: 'heart',
     role: 'Design studio · Founded by Shayla',
     summary:
       'Cetadora is Shayla\'s full-service design studio for branding, data visualization, merchandise, and 1:1 mentorship, created to uplift communities, researchers, non-profits, creators, healers, and businesses working towards a more harmonic Earth.',
