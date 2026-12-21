@@ -142,9 +142,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
       {friends.length > 1 && (
         <div class="carousel__controls" data-carousel-controls hidden>
-          <button type="button" class="carousel__nav carousel__nav--prev" data-carousel-prev aria-label="Previous friend">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
-          </button>
+          <div class="carousel__start">
+            <button type="button" class="carousel__nav carousel__nav--prev" data-carousel-prev aria-label="Previous friend">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+            </button>
+          </div>
           <div class="carousel__pager">
             <p class="carousel__count" aria-hidden="true">
               <span class="carousel__current" data-carousel-current>01</span>
@@ -166,9 +168,21 @@ const pad = (n: number) => String(n).padStart(2, '0');
               ))}
             </div>
           </div>
-          <button type="button" class="carousel__nav carousel__nav--next" data-carousel-next aria-label="Next friend">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
-          </button>
+          <div class="carousel__end">
+            <button
+              type="button"
+              class="carousel__toggle"
+              data-carousel-toggle
+              aria-label="Pause automatic slide rotation"
+              aria-pressed="false"
+            >
+              <svg class="carousel__icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>
+              <svg class="carousel__icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"></path></svg>
+            </button>
+            <button type="button" class="carousel__nav carousel__nav--next" data-carousel-next aria-label="Next friend">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+            </button>
+          </div>
           <p class="sr-only" data-carousel-status aria-live="polite" aria-atomic="true"></p>
         </div>
       )}
@@ -298,8 +312,33 @@ const pad = (n: number) => String(n).padStart(2, '0');
       return Math.max(0, Math.min(n - 1, Math.round(viewport.scrollLeft / w)));
     };
 
+    // Programmatic scrolls (buttons, keys, timer) are flagged so the scroll
+    // handler doesn't mistake them for a swipe; automatic moves stay silent.
+    let programmatic = false;
+    let silentTarget: number | null = null;
+    let programmaticTimer = 0;
+    let programmaticSeq = 0;
+    const markProgrammatic = (target: number) => {
+      programmatic = true;
+      const seq = ++programmaticSeq;
+      window.clearTimeout(programmaticTimer);
+      const done = () => {
+        if (seq !== programmaticSeq) return;
+        programmatic = false;
+        if (silentTarget === target) silentTarget = null;
+      };
+      const hasScrollEnd = 'onscrollend' in window;
+      if (hasScrollEnd) viewport.addEventListener('scrollend', done, { once: true });
+      programmaticTimer = window.setTimeout(done, hasScrollEnd ? 1500 : reduceMotion.matches ? 100 : 900);
+    };
+
     const goTo = (i: number, announce = true) => {
       const target = ((i % n) + n) % n;
+      const moving = Math.abs(viewport.scrollLeft - target * viewport.clientWidth) > 2;
+      if (moving) {
+        markProgrammatic(target);
+        silentTarget = announce ? null : target;
+      }
       viewport.scrollTo({
         left: target * viewport.clientWidth,
         behavior: reduceMotion.matches ? 'auto' : 'smooth',
@@ -314,16 +353,20 @@ const pad = (n: number) => String(n).padStart(2, '0');
     if (controls) controls.hidden = false;
     carousel.classList.add('is-ready');
 
-    prevBtn?.addEventListener('click', () => goTo(active - 1));
-    nextBtn?.addEventListener('click', () => goTo(active + 1));
-    dots.forEach((d) => d.addEventListener('click', () => goTo(Number(d.dataset.index))));
+    prevBtn?.addEventListener('click', () => { goTo(active - 1); restartAuto(); });
+    nextBtn?.addEventListener('click', () => { goTo(active + 1); restartAuto(); });
+    dots.forEach((d) => d.addEventListener('click', () => { goTo(Number(d.dataset.index)); restartAuto(); }));
 
     let raf = 0;
     viewport.addEventListener(
       'scroll',
       () => {
         cancelAnimationFrame(raf);
-        raf = requestAnimationFrame(() => setActive(indexFromScroll(), true));
+        const i = indexFromScroll();
+        const silent = silentTarget !== null;
+        raf = requestAnimationFrame(() => setActive(i, !silent));
+        // A swipe (scroll the script didn't start) counts as manual navigation.
+        if (!programmatic && i !== active) restartAuto();
       },
       { passive: true },
     );
@@ -340,15 +383,19 @@ const pad = (n: number) => String(n).padStart(2, '0');
       if (e.key === 'ArrowRight') {
         e.preventDefault();
         goTo(active + 1);
+        restartAuto();
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
         goTo(active - 1);
+        restartAuto();
       } else if (e.key === 'Home' && t === viewport) {
         e.preventDefault();
         goTo(0);
+        restartAuto();
       } else if (e.key === 'End' && t === viewport) {
         e.preventDefault();
         goTo(n - 1);
+        restartAuto();
       }
     });
 
@@ -359,6 +406,115 @@ const pad = (n: number) => String(n).padStart(2, '0');
       const i = slides.indexOf(sl);
       if (i >= 0 && i !== active) goTo(i);
     });
+
+    // ----------------------------------------------------------------
+    // Auto-advance every 7s. Pauses while hovered, while keyboard focus is
+    // inside, while the feature-request dialog is open, and while the tab is
+    // hidden. Off by default for prefers-reduced-motion. Automatic moves are
+    // not announced to screen readers.
+    // ----------------------------------------------------------------
+    const AUTO_MS = 7000;
+    const toggleBtn = carousel.querySelector<HTMLButtonElement>('[data-carousel-toggle]');
+    const dialogEl = document.querySelector<HTMLDialogElement>('dialog[data-friends-dialog]');
+    let autoEnabled = !reduceMotion.matches;
+    let hovering = false;
+    let focusInside = false;
+    let autoTimer = 0;
+
+    const syncToggle = () => {
+      if (!toggleBtn) return;
+      toggleBtn.setAttribute('aria-pressed', autoEnabled ? 'false' : 'true');
+      toggleBtn.setAttribute(
+        'aria-label',
+        autoEnabled ? 'Pause automatic slide rotation' : 'Start automatic slide rotation',
+      );
+      toggleBtn.classList.toggle('is-paused', !autoEnabled);
+    };
+
+    const canAuto = () =>
+      autoEnabled &&
+      !hovering &&
+      !focusInside &&
+      !document.hidden &&
+      !(dialogEl && dialogEl.open) &&
+      n > 1;
+
+    function stopAuto() {
+      window.clearTimeout(autoTimer);
+      autoTimer = 0;
+    }
+
+    function scheduleAuto() {
+      stopAuto();
+      if (!canAuto()) return;
+      autoTimer = window.setTimeout(() => {
+        autoTimer = 0;
+        if (!canAuto()) return;
+        goTo(active + 1, false);
+        scheduleAuto();
+      }, AUTO_MS);
+    }
+
+    function restartAuto() {
+      scheduleAuto();
+    }
+
+    if (toggleBtn && n > 1) {
+      toggleBtn.hidden = false;
+      syncToggle();
+      toggleBtn.addEventListener('click', () => {
+        autoEnabled = !autoEnabled;
+        syncToggle();
+        scheduleAuto();
+      });
+
+      // Hover pauses (mouse/pen only; touch taps shouldn't leave it paused).
+      carousel.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'touch') return;
+        hovering = true;
+        stopAuto();
+      });
+      carousel.addEventListener('pointerleave', (e) => {
+        if (e.pointerType === 'touch') return;
+        hovering = false;
+        scheduleAuto();
+      });
+
+      // Keyboard focus inside the carousel pauses until focus leaves it.
+      carousel.addEventListener('focusin', (e) => {
+        // Only keyboard focus pauses; a mouse click on a control leaves focus
+        // there but shouldn't stop rotation once the pointer moves away.
+        const t = e.target as HTMLElement;
+        let keyboard = true;
+        try { keyboard = t.matches(':focus-visible'); } catch {}
+        if (!keyboard) return;
+        focusInside = true;
+        stopAuto();
+      });
+      carousel.addEventListener('focusout', (e) => {
+        const next = e.relatedTarget as Node | null;
+        if (next && carousel.contains(next)) return;
+        focusInside = false;
+        scheduleAuto();
+      });
+
+      document.addEventListener('visibilitychange', () => scheduleAuto());
+
+      if (dialogEl) {
+        new MutationObserver(() => scheduleAuto()).observe(dialogEl, { attributes: true, attributeFilter: ['open'] });
+        dialogEl.addEventListener('close', () => scheduleAuto());
+      }
+
+      reduceMotion.addEventListener('change', () => {
+        autoEnabled = !reduceMotion.matches;
+        syncToggle();
+        scheduleAuto();
+      });
+
+      scheduleAuto();
+    } else if (toggleBtn) {
+      toggleBtn.hidden = true;
+    }
 
     // Deep link: /friends/#friend-name opens that spread.
     const hash = decodeURIComponent(location.hash.slice(1));
@@ -734,6 +890,32 @@ const pad = (n: number) => String(n).padStart(2, '0');
   }
   .carousel__nav:hover { background: var(--ln-ink); color: var(--ln-paper); border-color: var(--ln-ink); }
   .carousel__nav:focus-visible, .carousel__dot:focus-visible { outline: 3px solid #ff6a2b; outline-offset: 3px; }
+  /* Left and right groups mirror each other so the pager stays centered. */
+  .carousel__start, .carousel__end { display: flex; align-items: center; gap: 12px; }
+  .carousel__start { justify-content: flex-start; }
+  .carousel__end { justify-content: flex-end; }
+  .carousel__start::before { content: ''; width: 40px; height: 40px; flex: none; }
+  .carousel__toggle {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex: none;
+    padding: 0;
+    border: 1.5px solid var(--ln-rule);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ln-muted);
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+  .carousel__toggle:hover { color: var(--ln-ink); border-color: var(--ln-rule-strong); }
+  .carousel__toggle:focus-visible { outline: 3px solid #ff6a2b; outline-offset: 3px; }
+  .carousel__toggle .carousel__icon-play { display: none; margin-left: 1px; }
+  .carousel__toggle.is-paused .carousel__icon-play { display: block; }
+  .carousel__toggle.is-paused .carousel__icon-pause { display: none; }
+  .carousel__toggle[hidden] { display: none; }
+
   .carousel__pager { display: flex; align-items: center; justify-content: center; gap: clamp(16px, 3vw, 32px); }
   .carousel__count {
     margin: 0;
@@ -785,6 +967,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
   @media (max-width: 640px) {
     .carousel__controls { padding: var(--space-4) 0 var(--space-5); }
     .carousel__nav { width: 48px; height: 48px; }
+    .carousel__start::before { display: none; }
+    .carousel__start, .carousel__end { gap: 8px; }
+    .carousel__toggle { width: 36px; height: 36px; }
   }
 
   /* Compact CTA */
