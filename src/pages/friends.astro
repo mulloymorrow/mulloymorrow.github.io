@@ -86,7 +86,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
         {friends.map((f, i) => (
           <li
             class:list={['story', `tone--${f.camp}`, { 'story--flip': i % 2 === 1 }]}
-            role="group"
             aria-roledescription="slide"
             aria-label={`${i + 1} of ${friends.length}: ${f.name}`}
             data-carousel-slide
