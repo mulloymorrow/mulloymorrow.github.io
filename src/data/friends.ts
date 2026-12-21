@@ -7,12 +7,6 @@
 /** Which side of Mulloy's heart-centered vs. cerebral, industrial-engineering tension a story leans toward. */
 export type FriendCamp = 'engineering' | 'heart';
 
-/** Editorial labels for each camp, shown as a small eyebrow on each spread and in the masthead legend. */
-export const campLabels: Record<FriendCamp, string> = {
-  engineering: 'Cerebral · Industrial Engineering',
-  heart: 'Heart-Centered',
-};
-
 export interface FriendLink {
   label: string;
   url: string;
@@ -33,7 +27,7 @@ export interface FriendPhoto {
 export interface Friend {
   /** Person or company name shown as the story heading. */
   name: string;
-  /** The side of the tension this person speaks to: 'engineering' or 'heart'. */
+  /** Internal styling token only: which visual treatment the spread gets. Never rendered as text. */
   camp: FriendCamp;
   /** Short role or description line above the name. */
   role: string;
