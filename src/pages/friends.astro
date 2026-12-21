@@ -3,6 +3,17 @@ import Layout from '../layouts/Layout.astro';
 import Footer from '../components/Footer.astro';
 import { friends } from '../data/friends';
 
+// Platform logos for the social chips (same LinkedIn and X marks as the site's own social links).
+const socialIcons: Record<string, string> = {
+  linkedin: '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>',
+  x: '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>',
+  instagram: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>',
+};
+const iconFor = (label: string) => {
+  const key = label.trim().split(/[\s(]/)[0].toLowerCase();
+  return socialIcons[key] ?? '';
+};
+
 const title = 'Reason & Rhythm: Friends & People to Follow | Mulloy Morrow';
 const description =
   "Friends, companies, and people worth following: their websites, what they're building, and where to find them on socials. Friends can ask to be featured with a short form.";
@@ -134,7 +145,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
               <ul class="story__links" role="list" aria-label={`Links for ${f.name}`}>
                 <li><a class="chip chip--site" href={f.website.url} target="_blank" rel="noopener noreferrer">{f.website.label} ↗</a></li>
                 {f.socials.map((s) => (
-                  <li><a class="chip" href={s.url} target="_blank" rel="noopener noreferrer">{s.label} ↗</a></li>
+                  <li><a class="chip" href={s.url} target="_blank" rel="noopener noreferrer">{iconFor(s.label) && <span class="chip__icon" set:html={iconFor(s.label)} />}{s.label} ↗</a></li>
                 ))}
               </ul>
             </div>
@@ -414,7 +425,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
     // Auto-advance every 7s. Pauses while hovered, while keyboard focus is
     // inside, while the feature-request dialog is open, and while the tab is
     // hidden. Off by default for prefers-reduced-motion. Automatic moves are
-    // not announced to screen readers.
+    // not announced to screen readers. The active bar in the controls fills
+    // with the timer (--progress 0 to 1); when it is full, the next spread
+    // slides in. A pause freezes the bar; resuming continues from there.
     // ----------------------------------------------------------------
     const AUTO_MS = 7000;
     const toggleBtn = carousel.querySelector<HTMLButtonElement>('[data-carousel-toggle]');
@@ -422,7 +435,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
     let autoEnabled = !reduceMotion.matches;
     let hovering = false;
     let focusInside = false;
-    let autoTimer = 0;
+    let elapsed = 0;
+    let lastFrame = 0;
+    let autoRaf = 0;
 
     const syncToggle = () => {
       if (!toggleBtn) return;
@@ -442,23 +457,53 @@ const pad = (n: number) => String(n).padStart(2, '0');
       !(dialogEl && dialogEl.open) &&
       n > 1;
 
+    // Paint the timer onto the active bar. With rotation off and the timer
+    // unstarted, no --progress is set and the active bar shows full.
+    function paintProgress() {
+      dots.forEach((d, k) => {
+        if (k === active && n > 1 && (autoEnabled || elapsed > 0)) {
+          d.style.setProperty('--progress', String(Math.min(1, elapsed / AUTO_MS)));
+        } else {
+          d.style.removeProperty('--progress');
+        }
+      });
+    }
+
+    function tick(now: number) {
+      autoRaf = requestAnimationFrame(tick);
+      const dt = lastFrame ? Math.min(now - lastFrame, 100) : 0;
+      lastFrame = now;
+      if (canAuto()) {
+        elapsed += dt;
+        if (elapsed >= AUTO_MS) {
+          elapsed = 0;
+          goTo(active + 1, false);
+        }
+      }
+      paintProgress();
+    }
+
+    // Freeze the timer where it is (hover, focus, dialog, hidden tab).
     function stopAuto() {
-      window.clearTimeout(autoTimer);
-      autoTimer = 0;
+      lastFrame = 0;
+      paintProgress();
     }
 
+    // Run the timer loop while rotation is on; resume from where it froze.
     function scheduleAuto() {
-      stopAuto();
-      if (!canAuto()) return;
-      autoTimer = window.setTimeout(() => {
-        autoTimer = 0;
-        if (!canAuto()) return;
-        goTo(active + 1, false);
-        scheduleAuto();
-      }, AUTO_MS);
+      lastFrame = 0;
+      if (autoEnabled && n > 1) {
+        if (!autoRaf) autoRaf = requestAnimationFrame(tick);
+      } else {
+        cancelAnimationFrame(autoRaf);
+        autoRaf = 0;
+      }
+      paintProgress();
     }
 
+    // Manual navigation starts the timer over for the new spread.
     function restartAuto() {
+      elapsed = 0;
       scheduleAuto();
     }
 
@@ -826,6 +871,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .story__links { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
   .chip { display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; border: 1.5px solid var(--ln-rule-strong); border-radius: 999px; color: var(--ln-ink); font-size: 0.92rem; font-weight: 500; text-decoration: none; }
   .chip:hover { background: var(--ln-ink); color: var(--ln-paper); }
+  .chip__icon { display: inline-flex; margin-right: 8px; }
+  .chip__icon :global(svg) { display: block; }
   .chip--site { background: var(--ln-ink); color: var(--ln-paper); }
   .chip--site:hover { background: #ff6a2b; color: #13302f; border-color: #ff6a2b; }
 
@@ -948,7 +995,18 @@ const pad = (n: number) => String(n).padStart(2, '0');
     height: 6px;
     border: 1.5px solid var(--dot, var(--ln-rule-strong));
     background: transparent;
+    position: relative;
+    overflow: hidden;
     transition: background 0.25s ease, width 0.25s ease;
+  }
+  /* The fill: empty on inactive bars; on the active bar it grows with the auto-advance timer. */
+  .carousel__dot-mark::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--dot, var(--ln-ink));
+    transform-origin: left center;
+    transform: scaleX(0);
   }
   .carousel__dot.tone--engineering { --dot: #2f4a5e; }
   .carousel__dot.tone--engineering .carousel__dot-mark { border-radius: 0; }
@@ -957,7 +1015,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
   :global(html.style-liner:not(.theme-warm)) .carousel__dot.tone--engineering { --dot: #a9c3d6; }
   :global(html.style-liner:not(.theme-warm)) .carousel__dot.tone--heart { --dot: #f2b08a; }
   .carousel__dot:hover .carousel__dot-mark { background: color-mix(in srgb, var(--dot) 40%, transparent); }
-  .carousel__dot[aria-current='true'] .carousel__dot-mark { background: var(--dot); width: 44px; }
+  .carousel__dot[aria-current='true'] .carousel__dot-mark { background: color-mix(in srgb, var(--dot) 22%, transparent); width: 44px; }
+  .carousel__dot[aria-current='true'] .carousel__dot-mark::after { transform: scaleX(var(--progress, 1)); }
 
   @media (prefers-reduced-motion: reduce) {
     .carousel__viewport { scroll-behavior: auto; }
