@@ -188,10 +188,22 @@ const consultingSchema = {
     <section class="consulting__latest container" aria-labelledby="latest-heading">
       <h2 id="latest-heading" class="consulting__section-title">Latest consulting &amp; advisory</h2>
       <div class="latest-card">
-        <p class="latest-card__kicker">Consulting &amp; advisory</p>
-        <h3 class="latest-card__title"><a href="https://parenity.app" target="_blank" rel="noopener noreferrer">Parenity</a></h3>
-        <p class="latest-card__text">A Duolingo for (pre-)parent education: short video lessons for parents and caregivers, from before birth to adulthood, in English and Spanish, on the phone you already have.</p>
-        <p class="latest-card__links"><a href="https://parenity.app" target="_blank" rel="noopener noreferrer">Visit parenity.app →</a></p>
+        <div class="latest-card__copy">
+          <p class="latest-card__kicker">Consulting &amp; advisory</p>
+          <h3 class="latest-card__title"><a href="https://parenity.app" target="_blank" rel="noopener noreferrer">Parenity</a></h3>
+          <p class="latest-card__text">A Duolingo for (pre-)parent education: short video lessons for parents and caregivers, from before birth to adulthood, in English and Spanish, on the phone you already have.</p>
+          <p class="latest-card__links"><a href="https://parenity.app" target="_blank" rel="noopener noreferrer">Visit parenity.app →</a></p>
+        </div>
+        <figure class="latest-card__visual">
+          <img
+            src="/consulting/parenity.webp"
+            alt="Parenity.app social preview: the Parenity logo and “Every child deserves a caregiver who feels capable, calm and supported.” on a deep green background."
+            width="1200"
+            height="630"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
       </div>
     </section>
 
@@ -437,6 +449,39 @@ const consultingSchema = {
   }
 
   .latest-card__links { margin: 0; }
+
+  /* Parenity visual: the social preview image from parenity.app */
+  .latest-card:has(.latest-card__visual) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 46%);
+    gap: var(--space-6) var(--space-8);
+    align-items: center;
+  }
+  .latest-card__copy { min-width: 0; }
+  .latest-card__visual {
+    margin: 0;
+    display: block;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    background: #3f5535;
+    line-height: 0;
+  }
+  .latest-card__visual img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  @media (max-width: 768px) {
+    .latest-card:has(.latest-card__visual) {
+      grid-template-columns: 1fr;
+    }
+    .latest-card__visual {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+  }
 
   .faq {
     margin: 0;
