@@ -1,0 +1,261 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Footer from '../components/Footer.astro';
+import { friends } from '../data/friends';
+
+const title = 'Friends & People to Follow | Mulloy Morrow';
+const description =
+  "Friends, companies, and people worth following: their websites, what they're building, and where to find them on socials. Friends can ask to be featured with a short form.";
+const canonicalUrl = new URL('/friends/', Astro.site).toString();
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': canonicalUrl,
+      url: canonicalUrl,
+      name: title,
+      description,
+      isPartOf: { '@type': 'WebSite', name: 'Mulloy Morrow', url: 'https://mulloymorrow.com/' },
+      breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: friends.length,
+        itemListElement: friends.map((f, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          item: {
+            '@type': f.name === 'Cetadora' ? 'Organization' : 'Person',
+            name: f.name,
+            url: f.website.url,
+            description: f.summary,
+            sameAs: f.socials.map((s) => s.url),
+          },
+        })),
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${canonicalUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://mulloymorrow.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Friends', item: canonicalUrl },
+      ],
+    },
+  ],
+};
+---
+<Layout title={title} description={description} canonicalUrl={canonicalUrl}>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} slot="head" />
+
+  <main class="friends">
+    <header class="friends__hero container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Friends</span>
+      </nav>
+      <h1 class="friends__title">Friends <span class="friends__hl">&amp; people to follow</span></h1>
+      <p class="friends__lede">
+        Friends, companies, and people I admire: what they're building, their latest work, and where to follow them.
+      </p>
+    </header>
+
+    <section class="section container" aria-labelledby="featured">
+      <div class="home-head">
+        <h2 id="featured" class="home-head__title">Featured</h2>
+        <p class="home-head__aside">{friends.length} {friends.length === 1 ? 'friend' : 'friends'}</p>
+      </div>
+      <ul class="cards" role="list">
+        {friends.map((f) => (
+          <li class="card">
+            <p class="card__role">{f.role}</p>
+            <h3 class="card__name">
+              <a href={f.website.url} target="_blank" rel="noopener noreferrer">{f.name}</a>
+            </h3>
+            <p class="card__summary">{f.summary}</p>
+            {f.latest && (
+              <p class="card__latest">
+                <span class="card__label">Latest</span> {f.latest.text}
+                {f.latest.link && (
+                  <> <a href={f.latest.link.url} target="_blank" rel="noopener noreferrer">{f.latest.link.label} →</a></>
+                )}
+              </p>
+            )}
+            <ul class="card__links" role="list" aria-label={`Links for ${f.name}`}>
+              <li><a class="chip chip--site" href={f.website.url} target="_blank" rel="noopener noreferrer">{f.website.label} ↗</a></li>
+              {f.socials.map((s) => (
+                <li><a class="chip" href={s.url} target="_blank" rel="noopener noreferrer">{s.label} ↗</a></li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="section container" aria-labelledby="submit">
+      <div class="home-head">
+        <h2 id="submit" class="home-head__title">Want to be featured?</h2>
+        <p class="home-head__aside">For friends</p>
+      </div>
+      <div class="submit">
+        <p class="submit__intro">
+          If you're a friend and would like me to mention you here, fill this in. It puts your details together
+          so you can copy them and send them to me on
+          <a href="https://www.linkedin.com/in/mulloymorrow" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          or <a href="https://x.com/thismulloy" target="_blank" rel="noopener noreferrer">X</a>. I review every request before adding anyone.
+        </p>
+        <form class="form" data-friends-form novalidate={false}>
+          <div class="form__grid">
+            <div class="field">
+              <label for="fr-name">Name <span class="req" aria-hidden="true">*</span></label>
+              <input id="fr-name" name="name" type="text" required autocomplete="name" maxlength="120" />
+            </div>
+            <div class="field">
+              <label for="fr-email">Email <span class="req" aria-hidden="true">*</span></label>
+              <input id="fr-email" name="email" type="email" required autocomplete="email" maxlength="200" />
+            </div>
+            <div class="field">
+              <label for="fr-website">Website <span class="req" aria-hidden="true">*</span></label>
+              <input id="fr-website" name="website" type="url" required inputmode="url" placeholder="https://" maxlength="300" />
+            </div>
+            <div class="field">
+              <label for="fr-social">LinkedIn or social link <span class="req" aria-hidden="true">*</span></label>
+              <input id="fr-social" name="social" type="url" required inputmode="url" placeholder="https://" maxlength="300" />
+            </div>
+            <div class="field field--full">
+              <label for="fr-note">What you're building or your latest work <span class="opt">(optional)</span></label>
+              <textarea id="fr-note" name="note" rows="4" maxlength="800"></textarea>
+            </div>
+          </div>
+          <p class="form__fine">Fields marked * are required. Nothing is sent from this page; you choose where to send your details.</p>
+          <div class="form__actions">
+            <button type="submit" class="btn">Prepare my details</button>
+          </div>
+
+          <div class="result" data-friends-result hidden>
+            <label for="fr-out" class="result__label">Your details, ready to paste</label>
+            <textarea id="fr-out" data-friends-output rows="8" readonly></textarea>
+            <div class="form__actions">
+              <button type="button" class="btn" data-friends-copy>Copy details</button>
+              <a class="btn btn--ghost" href="https://www.linkedin.com/in/mulloymorrow" target="_blank" rel="noopener noreferrer">Open LinkedIn ↗</a>
+              <a class="btn btn--ghost" href="https://x.com/thismulloy" target="_blank" rel="noopener noreferrer">Open X ↗</a>
+            </div>
+            <p class="result__status" data-friends-status role="status" aria-live="polite"></p>
+          </div>
+        </form>
+        <noscript>
+          <p class="submit__intro">
+            This form needs JavaScript. Without it, send your name, email, website, LinkedIn or social link, and what
+            you're building to me on <a href="https://www.linkedin.com/in/mulloymorrow" target="_blank" rel="noopener noreferrer">LinkedIn</a>.
+          </p>
+        </noscript>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('form[data-friends-form]');
+  if (form) {
+    const result = form.querySelector<HTMLElement>('[data-friends-result]')!;
+    const output = form.querySelector<HTMLTextAreaElement>('[data-friends-output]')!;
+    const status = form.querySelector<HTMLElement>('[data-friends-status]')!;
+    const copyBtn = form.querySelector<HTMLButtonElement>('[data-friends-copy]')!;
+    const val = (name: string) =>
+      (form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement | null)?.value.trim() ?? '';
+
+    const build = () => {
+      const lines = [
+        'Friends page submission (mulloymorrow.com/friends/)',
+        `Name: ${val('name')}`,
+        `Email: ${val('email')}`,
+        `Website: ${val('website')}`,
+        `LinkedIn or social: ${val('social')}`,
+      ];
+      const note = val('note');
+      if (note) lines.push(`What I'm building / latest work: ${note}`);
+      return lines.join('\n');
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      output.value = build();
+      result.hidden = false;
+      status.textContent = 'Details ready. Copy them and send them to me on LinkedIn or X.';
+      output.focus();
+      output.select();
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      output.value = build();
+      try {
+        await navigator.clipboard.writeText(output.value);
+        status.textContent = 'Copied. Paste it into a message to me on LinkedIn or X.';
+      } catch {
+        output.focus();
+        output.select();
+        status.textContent = 'Select the text above and copy it, then send it to me on LinkedIn or X.';
+      }
+    });
+  }
+</script>
+
+<style>
+  .friends { padding-bottom: var(--space-16); }
+  .section { padding-top: var(--space-12); padding-bottom: 0; }
+  .friends__hero { padding-top: var(--space-12); padding-bottom: var(--space-10); border-bottom: 1.5px solid var(--ln-rule-strong); }
+  .breadcrumb { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--ln-muted); margin-bottom: var(--space-4); }
+  .breadcrumb a { color: var(--ln-ink); text-decoration: underline; text-underline-offset: 3px; }
+  .friends__title { margin: 0; font-family: var(--font-heading); font-weight: 400; font-size: clamp(2.75rem, 8vw, 5.5rem); line-height: 0.95; text-transform: uppercase; color: var(--ln-ink); }
+  .friends__hl { background: #ff6a2b; color: #13302f; padding: 0 0.12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .friends__lede { margin: var(--space-5) 0 0; font-size: 1.25rem; color: var(--ln-ink-soft); max-width: 640px; }
+
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--space-6); }
+  .card { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-6); background: var(--ln-card); border: 1.5px solid var(--ln-rule-strong); transition: box-shadow 150ms ease; }
+  .card:hover, .card:focus-within { box-shadow: 8px 8px 0 var(--ln-rule-strong); }
+  .card__role { margin: 0; font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ln-accent-text); }
+  .card__name { margin: 0; font-family: var(--font-body); font-weight: 700; font-size: 1.6rem; line-height: 1.2; text-transform: none; }
+  .card__name a { color: var(--ln-ink); text-decoration: none; }
+  .card__name a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .card__summary { margin: 0; color: var(--ln-ink-soft); line-height: 1.6; }
+  .card__latest { margin: 0; color: var(--ln-ink-soft); line-height: 1.6; font-size: var(--text-sm); }
+  .card__latest a { color: var(--ln-accent-text); text-decoration: underline; text-underline-offset: 3px; }
+  .card__label { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ln-muted); margin-right: 0.35em; }
+  .card__links { list-style: none; margin: auto 0 0; padding: var(--space-3) 0 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .chip { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1.5px solid var(--ln-rule-strong); border-radius: 999px; color: var(--ln-ink); font-size: 0.9rem; font-weight: 500; text-decoration: none; }
+  .chip:hover { background: var(--ln-ink); color: var(--ln-paper); }
+  .chip--site { background: var(--ln-ink); color: var(--ln-paper); }
+  .chip--site:hover { background: #ff6a2b; color: #13302f; border-color: #ff6a2b; }
+
+  .submit { padding: var(--space-8); background: var(--ln-sleeve); border: 1.5px solid var(--ln-rule-strong); }
+  .submit__intro { margin: 0 0 var(--space-6); color: var(--ln-ink-soft); line-height: 1.6; max-width: 680px; }
+  .submit__intro a { color: var(--ln-accent-text); text-decoration: underline; text-underline-offset: 3px; }
+  .form__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-5); }
+  .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .field--full { grid-column: 1 / -1; }
+  .field label { font-weight: 700; font-size: 0.95rem; color: var(--ln-ink); }
+  .req { color: var(--ln-accent-text); }
+  .opt { font-weight: 400; color: var(--ln-muted); }
+  .field input, .field textarea, .result textarea { width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--ln-rule-strong); background: var(--ln-card); color: var(--ln-ink); font: 400 16px var(--font-body); border-radius: 0; }
+  .field textarea, .result textarea { resize: vertical; line-height: 1.5; }
+  .field input::placeholder { color: var(--ln-muted); }
+  .field input:focus-visible, .field textarea:focus-visible, .result textarea:focus-visible { outline: 3px solid #ff6a2b; outline-offset: 2px; }
+  .form__fine { margin: var(--space-4) 0 0; font-size: 0.85rem; color: var(--ln-muted); }
+  .form__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border: 1.5px solid var(--ln-ink); border-radius: 999px; background: var(--ln-ink); color: var(--ln-paper); font: 700 1rem var(--font-body); text-decoration: none; cursor: pointer; }
+  .btn:hover { background: #ff6a2b; border-color: #ff6a2b; color: #13302f; }
+  .btn--ghost { background: transparent; color: var(--ln-ink); }
+  .btn--ghost:hover { color: #13302f; }
+  .result { margin-top: var(--space-6); padding-top: var(--space-6); border-top: 1.5px solid var(--ln-rule); }
+  .result[hidden] { display: none; }
+  .result__label { display: block; margin-bottom: 6px; font-weight: 700; color: var(--ln-ink); }
+  .result textarea { font-family: var(--font-mono); font-size: 0.9rem; }
+  .result__status { margin: var(--space-3) 0 0; min-height: 1.5em; color: var(--ln-ink-soft); font-size: 0.95rem; }
+
+  @media (max-width: 640px) {
+    .form__grid { grid-template-columns: minmax(0, 1fr); }
+    .submit { padding: var(--space-5); }
+  }
+</style>
