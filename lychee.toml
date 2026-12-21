@@ -18,6 +18,7 @@ exclude = [
   "^https?://www\\.googletagmanager\\.com",
   "^https?://mulloymorrow\\.com",
   "^https?://towardsdatascience\\.com",
+  "^https?://(www\\.)?porch\\.com",
   "^https?://(www\\.|search\\.)?ftc\\.gov/",
   "^https?://(www\\.)?nytimes\\.com/",
   "^https?://[a-z0-9-]+\\.substack\\.com/",
