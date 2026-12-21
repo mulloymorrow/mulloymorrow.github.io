@@ -74,9 +74,24 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
     <section class="stories container" aria-labelledby="featured">
       <h2 id="featured" class="sr-only">Featured friends</h2>
+      <div
+        class="carousel"
+        data-friends-carousel
+        role="region"
+        aria-roledescription="carousel"
+        aria-labelledby="featured"
+      >
+      <div class="carousel__viewport" data-carousel-viewport tabindex="0" aria-label="Friend stories. Swipe, or use the left and right arrow keys, to move between spreads.">
       <ol class="stories__list" role="list">
         {friends.map((f, i) => (
-          <li class:list={['story', `tone--${f.camp}`, { 'story--flip': i % 2 === 1 }]}>
+          <li
+            class:list={['story', `tone--${f.camp}`, { 'story--flip': i % 2 === 1 }]}
+            aria-roledescription="slide"
+            aria-label={`${i + 1} of ${friends.length}: ${f.name}`}
+            data-carousel-slide
+            id={`friend-${f.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+            data-tone={f.camp}
+          >
             <figure class="story__media">
               <div class="story__frame">
                 {f.photo ? (
@@ -123,6 +138,55 @@ const pad = (n: number) => String(n).padStart(2, '0');
           </li>
         ))}
       </ol>
+      </div>
+
+      {friends.length > 1 && (
+        <div class="carousel__controls" data-carousel-controls hidden>
+          <div class="carousel__start">
+            <button type="button" class="carousel__nav carousel__nav--prev" data-carousel-prev aria-label="Previous friend">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+            </button>
+          </div>
+          <div class="carousel__pager">
+            <p class="carousel__count" aria-hidden="true">
+              <span class="carousel__current" data-carousel-current>01</span>
+              <span class="carousel__sep">/</span>
+              <span class="carousel__total">{pad(friends.length)}</span>
+            </p>
+            <div class="carousel__dots" role="group" aria-label="Choose a friend">
+              {friends.map((f, i) => (
+                <button
+                  type="button"
+                  class:list={['carousel__dot', `tone--${f.camp}`]}
+                  data-carousel-dot
+                  data-index={i}
+                  aria-label={`Show ${f.name}`}
+                  aria-current={i === 0 ? 'true' : undefined}
+                >
+                  <span class="carousel__dot-mark" aria-hidden="true"></span>
+                </button>
+              ))}
+            </div>
+          </div>
+          <div class="carousel__end">
+            <button
+              type="button"
+              class="carousel__toggle"
+              data-carousel-toggle
+              aria-label="Pause automatic slide rotation"
+              aria-pressed="false"
+            >
+              <svg class="carousel__icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>
+              <svg class="carousel__icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"></path></svg>
+            </button>
+            <button type="button" class="carousel__nav carousel__nav--next" data-carousel-next aria-label="Next friend">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+            </button>
+          </div>
+          <p class="sr-only" data-carousel-status aria-live="polite" aria-atomic="true"></p>
+        </div>
+      )}
+      </div>
     </section>
 
     <section class="container" aria-labelledby="submit">
@@ -202,6 +266,267 @@ const pad = (n: number) => String(n).padStart(2, '0');
 </Layout>
 
 <script>
+  // Magazine-spread carousel: native horizontal scroll-snap track + editorial controls.
+  const carousel = document.querySelector<HTMLElement>('[data-friends-carousel]');
+  const viewport = carousel?.querySelector<HTMLElement>('[data-carousel-viewport]');
+  if (carousel && viewport) {
+    const slides = Array.from(viewport.querySelectorAll<HTMLElement>('[data-carousel-slide]'));
+    const controls = carousel.querySelector<HTMLElement>('[data-carousel-controls]');
+    const prevBtn = carousel.querySelector<HTMLButtonElement>('[data-carousel-prev]');
+    const nextBtn = carousel.querySelector<HTMLButtonElement>('[data-carousel-next]');
+    const dots = Array.from(carousel.querySelectorAll<HTMLButtonElement>('[data-carousel-dot]'));
+    const currentEl = carousel.querySelector<HTMLElement>('[data-carousel-current]');
+    const statusEl = carousel.querySelector<HTMLElement>('[data-carousel-status]');
+    const n = slides.length;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const pad2 = (v: number) => String(v).padStart(2, '0');
+    let active = 0;
+
+    const slideName = (i: number) =>
+      slides[i].querySelector('.story__name')?.textContent?.trim() || `Story ${i + 1}`;
+
+    const setActive = (i: number, announce: boolean) => {
+      if (i === active && !announce) return;
+      const changed = i !== active;
+      active = i;
+      slides.forEach((sl, k) => {
+        const on = k === i;
+        sl.classList.toggle('is-active', on);
+        // Keep off-screen slides out of the tab order, but let focus land there move the carousel.
+        sl.querySelectorAll<HTMLElement>('a[href], button').forEach((el) => {
+          if (on) el.removeAttribute('tabindex');
+          else el.setAttribute('tabindex', '-1');
+        });
+      });
+      dots.forEach((d, k) => {
+        if (k === i) d.setAttribute('aria-current', 'true');
+        else d.removeAttribute('aria-current');
+      });
+      if (currentEl) currentEl.textContent = pad2(i + 1);
+      carousel.dataset.activeTone = slides[i].dataset.tone ?? '';
+      if (announce && changed && statusEl) statusEl.textContent = `${slideName(i)}, ${i + 1} of ${n}`;
+    };
+
+    const indexFromScroll = () => {
+      const w = viewport.clientWidth || 1;
+      return Math.max(0, Math.min(n - 1, Math.round(viewport.scrollLeft / w)));
+    };
+
+    // Programmatic scrolls (buttons, keys, timer) are flagged so the scroll
+    // handler doesn't mistake them for a swipe; automatic moves stay silent.
+    let programmatic = false;
+    let silentTarget: number | null = null;
+    let programmaticTimer = 0;
+    let programmaticSeq = 0;
+    const markProgrammatic = (target: number) => {
+      programmatic = true;
+      const seq = ++programmaticSeq;
+      window.clearTimeout(programmaticTimer);
+      const done = () => {
+        if (seq !== programmaticSeq) return;
+        programmatic = false;
+        if (silentTarget === target) silentTarget = null;
+      };
+      const hasScrollEnd = 'onscrollend' in window;
+      if (hasScrollEnd) viewport.addEventListener('scrollend', done, { once: true });
+      programmaticTimer = window.setTimeout(done, hasScrollEnd ? 1500 : reduceMotion.matches ? 100 : 900);
+    };
+
+    const goTo = (i: number, announce = true) => {
+      const target = ((i % n) + n) % n;
+      const moving = Math.abs(viewport.scrollLeft - target * viewport.clientWidth) > 2;
+      if (moving) {
+        markProgrammatic(target);
+        silentTarget = announce ? null : target;
+      }
+      viewport.scrollTo({
+        left: target * viewport.clientWidth,
+        behavior: reduceMotion.matches ? 'auto' : 'smooth',
+      });
+      setActive(target, announce);
+    };
+
+    // Initial state.
+    slides.forEach((sl) => sl.classList.add('is-active'));
+    active = -1;
+    setActive(indexFromScroll(), false);
+    if (controls) controls.hidden = false;
+    carousel.classList.add('is-ready');
+
+    prevBtn?.addEventListener('click', () => { goTo(active - 1); restartAuto(); });
+    nextBtn?.addEventListener('click', () => { goTo(active + 1); restartAuto(); });
+    dots.forEach((d) => d.addEventListener('click', () => { goTo(Number(d.dataset.index)); restartAuto(); }));
+
+    let raf = 0;
+    viewport.addEventListener(
+      'scroll',
+      () => {
+        cancelAnimationFrame(raf);
+        const i = indexFromScroll();
+        const silent = silentTarget !== null;
+        raf = requestAnimationFrame(() => setActive(i, !silent));
+        // A swipe (scroll the script didn't start) counts as manual navigation.
+        if (!programmatic && i !== active) restartAuto();
+      },
+      { passive: true },
+    );
+
+    // Keep the active slide aligned when the viewport is resized.
+    window.addEventListener('resize', () => {
+      viewport.scrollTo({ left: active * viewport.clientWidth, behavior: 'auto' });
+    });
+
+    carousel.addEventListener('keydown', (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const t = e.target as HTMLElement;
+      if (t.closest('input, textarea, select')) return;
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        goTo(active + 1);
+        restartAuto();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goTo(active - 1);
+        restartAuto();
+      } else if (e.key === 'Home' && t === viewport) {
+        e.preventDefault();
+        goTo(0);
+        restartAuto();
+      } else if (e.key === 'End' && t === viewport) {
+        e.preventDefault();
+        goTo(n - 1);
+        restartAuto();
+      }
+    });
+
+    // If focus moves into an off-screen slide (e.g. via find-in-page), bring it into view.
+    viewport.addEventListener('focusin', (e) => {
+      const sl = (e.target as HTMLElement).closest<HTMLElement>('[data-carousel-slide]');
+      if (!sl) return;
+      const i = slides.indexOf(sl);
+      if (i >= 0 && i !== active) goTo(i);
+    });
+
+    // ----------------------------------------------------------------
+    // Auto-advance every 7s. Pauses while hovered, while keyboard focus is
+    // inside, while the feature-request dialog is open, and while the tab is
+    // hidden. Off by default for prefers-reduced-motion. Automatic moves are
+    // not announced to screen readers.
+    // ----------------------------------------------------------------
+    const AUTO_MS = 7000;
+    const toggleBtn = carousel.querySelector<HTMLButtonElement>('[data-carousel-toggle]');
+    const dialogEl = document.querySelector<HTMLDialogElement>('dialog[data-friends-dialog]');
+    let autoEnabled = !reduceMotion.matches;
+    let hovering = false;
+    let focusInside = false;
+    let autoTimer = 0;
+
+    const syncToggle = () => {
+      if (!toggleBtn) return;
+      toggleBtn.setAttribute('aria-pressed', autoEnabled ? 'false' : 'true');
+      toggleBtn.setAttribute(
+        'aria-label',
+        autoEnabled ? 'Pause automatic slide rotation' : 'Start automatic slide rotation',
+      );
+      toggleBtn.classList.toggle('is-paused', !autoEnabled);
+    };
+
+    const canAuto = () =>
+      autoEnabled &&
+      !hovering &&
+      !focusInside &&
+      !document.hidden &&
+      !(dialogEl && dialogEl.open) &&
+      n > 1;
+
+    function stopAuto() {
+      window.clearTimeout(autoTimer);
+      autoTimer = 0;
+    }
+
+    function scheduleAuto() {
+      stopAuto();
+      if (!canAuto()) return;
+      autoTimer = window.setTimeout(() => {
+        autoTimer = 0;
+        if (!canAuto()) return;
+        goTo(active + 1, false);
+        scheduleAuto();
+      }, AUTO_MS);
+    }
+
+    function restartAuto() {
+      scheduleAuto();
+    }
+
+    if (toggleBtn && n > 1) {
+      toggleBtn.hidden = false;
+      syncToggle();
+      toggleBtn.addEventListener('click', () => {
+        autoEnabled = !autoEnabled;
+        syncToggle();
+        scheduleAuto();
+      });
+
+      // Hover pauses (mouse/pen only; touch taps shouldn't leave it paused).
+      carousel.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'touch') return;
+        hovering = true;
+        stopAuto();
+      });
+      carousel.addEventListener('pointerleave', (e) => {
+        if (e.pointerType === 'touch') return;
+        hovering = false;
+        scheduleAuto();
+      });
+
+      // Keyboard focus inside the carousel pauses until focus leaves it.
+      carousel.addEventListener('focusin', (e) => {
+        // Only keyboard focus pauses; a mouse click on a control leaves focus
+        // there but shouldn't stop rotation once the pointer moves away.
+        const t = e.target as HTMLElement;
+        let keyboard = true;
+        try { keyboard = t.matches(':focus-visible'); } catch {}
+        if (!keyboard) return;
+        focusInside = true;
+        stopAuto();
+      });
+      carousel.addEventListener('focusout', (e) => {
+        const next = e.relatedTarget as Node | null;
+        if (next && carousel.contains(next)) return;
+        focusInside = false;
+        scheduleAuto();
+      });
+
+      document.addEventListener('visibilitychange', () => scheduleAuto());
+
+      if (dialogEl) {
+        new MutationObserver(() => scheduleAuto()).observe(dialogEl, { attributes: true, attributeFilter: ['open'] });
+        dialogEl.addEventListener('close', () => scheduleAuto());
+      }
+
+      reduceMotion.addEventListener('change', () => {
+        autoEnabled = !reduceMotion.matches;
+        syncToggle();
+        scheduleAuto();
+      });
+
+      scheduleAuto();
+    } else if (toggleBtn) {
+      toggleBtn.hidden = true;
+    }
+
+    // Deep link: /friends/#friend-name opens that spread.
+    const hash = decodeURIComponent(location.hash.slice(1));
+    if (hash) {
+      const i = slides.findIndex((sl) => sl.id === hash);
+      if (i > 0) {
+        viewport.scrollTo({ left: i * viewport.clientWidth, behavior: 'auto' });
+        setActive(i, false);
+      }
+    }
+  }
+
   const dialog = document.querySelector<HTMLDialogElement>('dialog[data-friends-dialog]');
   const opener = document.querySelector<HTMLButtonElement>('[data-friends-open]');
 
@@ -501,8 +826,154 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .chip--site { background: var(--ln-ink); color: var(--ln-paper); }
   .chip--site:hover { background: #ff6a2b; color: #13302f; border-color: #ff6a2b; }
 
+
+  /* ----------------------------------------------------------------
+     Carousel: horizontal scroll-snap track of full magazine spreads.
+     Without JS the track is still swipeable and every spread stays in
+     the DOM; the controls are revealed once the script runs.
+     ---------------------------------------------------------------- */
+  .carousel { position: relative; }
+  .carousel__viewport {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    /* Bleed the track out to the container's outer edge so the drafting-sheet
+       grid, outlines and offset shadows aren't clipped, while each slide stays
+       exactly one viewport wide (no neighbouring spread peeks in). */
+    --bleed: 48px;
+    padding: 12px 0 0;
+    margin: 0 calc(-1 * var(--bleed));
+    scroll-padding-inline: 0;
+  }
+  .carousel__viewport::-webkit-scrollbar { display: none; }
+  .carousel__viewport:focus-visible { outline: 3px solid #ff6a2b; outline-offset: -3px; }
+  .carousel .stories__list { display: flex; align-items: stretch; }
+  .carousel .story {
+    flex: 0 0 100%;
+    /* Transparent side borders (not padding) inset the content: absolutely
+       positioned decorations are placed against the padding edge, so they stay
+       inside the slide instead of bleeding into the neighbouring spread. */
+    border-inline: var(--bleed) solid transparent;
+    box-sizing: border-box;
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    border-bottom: 0;
+  }
+  .carousel.is-ready .story { transition: opacity 0.45s ease; }
+  .carousel.is-ready .story:not(.is-active) { opacity: 0.35; }
+
+  .carousel__controls {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-5) 0 var(--space-6);
+    border-top: 1.5px solid var(--ln-rule);
+    border-bottom: 1.5px solid var(--ln-rule-strong);
+  }
+  .carousel__controls[hidden] { display: none; }
+  .carousel__nav {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border: 1.5px solid var(--ln-rule-strong);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ln-ink);
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+  .carousel__nav:hover { background: var(--ln-ink); color: var(--ln-paper); border-color: var(--ln-ink); }
+  .carousel__nav:focus-visible, .carousel__dot:focus-visible { outline: 3px solid #ff6a2b; outline-offset: 3px; }
+  /* Left and right groups mirror each other so the pager stays centered. */
+  .carousel__start, .carousel__end { display: flex; align-items: center; gap: 12px; }
+  .carousel__start { justify-content: flex-start; }
+  .carousel__end { justify-content: flex-end; }
+  .carousel__start::before { content: ''; width: 40px; height: 40px; flex: none; }
+  .carousel__toggle {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex: none;
+    padding: 0;
+    border: 1.5px solid var(--ln-rule);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ln-muted);
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+  .carousel__toggle:hover { color: var(--ln-ink); border-color: var(--ln-rule-strong); }
+  .carousel__toggle:focus-visible { outline: 3px solid #ff6a2b; outline-offset: 3px; }
+  .carousel__toggle .carousel__icon-play { display: none; margin-left: 1px; }
+  .carousel__toggle.is-paused .carousel__icon-play { display: block; }
+  .carousel__toggle.is-paused .carousel__icon-pause { display: none; }
+  .carousel__toggle[hidden] { display: none; }
+
+  .carousel__pager { display: flex; align-items: center; justify-content: center; gap: clamp(16px, 3vw, 32px); }
+  .carousel__count {
+    margin: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    letter-spacing: 0.14em;
+    color: var(--ln-muted);
+  }
+  .carousel__current { font-family: var(--font-heading); font-size: 2rem; letter-spacing: 0; color: var(--ln-ink); line-height: 1; }
+  .carousel__dots { display: flex; align-items: center; gap: 4px; }
+  .carousel__dot {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  .carousel__dot-mark {
+    display: block;
+    width: 28px;
+    height: 6px;
+    border: 1.5px solid var(--dot, var(--ln-rule-strong));
+    background: transparent;
+    transition: background 0.25s ease, width 0.25s ease;
+  }
+  .carousel__dot.tone--engineering { --dot: #2f4a5e; }
+  .carousel__dot.tone--engineering .carousel__dot-mark { border-radius: 0; }
+  .carousel__dot.tone--heart { --dot: #8a3b22; }
+  .carousel__dot.tone--heart .carousel__dot-mark { border-radius: 999px; }
+  :global(html.style-liner:not(.theme-warm)) .carousel__dot.tone--engineering { --dot: #a9c3d6; }
+  :global(html.style-liner:not(.theme-warm)) .carousel__dot.tone--heart { --dot: #f2b08a; }
+  .carousel__dot:hover .carousel__dot-mark { background: color-mix(in srgb, var(--dot) 40%, transparent); }
+  .carousel__dot[aria-current='true'] .carousel__dot-mark { background: var(--dot); width: 44px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .carousel__viewport { scroll-behavior: auto; }
+    .carousel.is-ready .story, .carousel__nav, .carousel__dot-mark { transition: none; }
+  }
+  @media (max-width: 820px) {
+    .carousel__viewport { --bleed: var(--space-4); }
+    .carousel .story { align-content: start; }
+  }
+  @media (max-width: 640px) {
+    .carousel__controls { padding: var(--space-4) 0 var(--space-5); }
+    .carousel__nav { width: 48px; height: 48px; }
+    .carousel__start::before { display: none; }
+    .carousel__start, .carousel__end { gap: 8px; }
+    .carousel__toggle { width: 36px; height: 36px; }
+  }
+
   /* Compact CTA */
-  .cta { margin-top: clamp(40px, 6vw, 72px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-5) var(--space-8); padding: var(--space-6) var(--space-8); background: var(--ln-sleeve); border: 1.5px solid var(--ln-rule-strong); border-left: 8px solid #ff6a2b; }
+  .cta { margin-top: clamp(32px, 5vw, 56px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-5) var(--space-8); padding: var(--space-6) var(--space-8); background: var(--ln-sleeve); border: 1.5px solid var(--ln-rule-strong); border-left: 8px solid #ff6a2b; }
   .cta__text { flex: 1 1 380px; min-width: 0; }
   .cta__title { margin: 0 0 6px; font-family: var(--font-body); font-weight: 700; font-size: 1.3rem; text-transform: none; color: var(--ln-ink); }
   .cta__desc { margin: 0; color: var(--ln-ink-soft); line-height: 1.55; }
