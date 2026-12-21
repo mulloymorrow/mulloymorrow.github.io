@@ -1,0 +1,381 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Footer from '../components/Footer.astro';
+import { friends } from '../data/friends';
+
+const title = 'Friends & People to Follow | Mulloy Morrow';
+const description =
+  "Friends, companies, and people worth following: their websites, what they're building, and where to find them on socials. Friends can ask to be featured with a short form.";
+const canonicalUrl = new URL('/friends/', Astro.site).toString();
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': canonicalUrl,
+      url: canonicalUrl,
+      name: title,
+      description,
+      isPartOf: { '@type': 'WebSite', name: 'Mulloy Morrow', url: 'https://mulloymorrow.com/' },
+      breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` },
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: friends.length,
+        itemListElement: friends.map((f, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          item: {
+            '@type': f.name === 'Cetadora' ? 'Organization' : 'Person',
+            name: f.name,
+            url: f.website.url,
+            description: f.summary,
+            ...(f.photo ? { image: new URL(f.photo.src, Astro.site).toString() } : {}),
+            sameAs: f.socials.map((s) => s.url),
+          },
+        })),
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${canonicalUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://mulloymorrow.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Friends', item: canonicalUrl },
+      ],
+    },
+  ],
+};
+
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<Layout title={title} description={description} canonicalUrl={canonicalUrl}>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} slot="head" />
+
+  <main class="friends">
+    <header class="masthead container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Friends</span>
+      </nav>
+      <div class="masthead__row">
+        <div class="masthead__intro">
+          <p class="masthead__kicker">The friends issue</p>
+          <h1 class="masthead__title">Friends <span class="masthead__hl">&amp; people to follow</span></h1>
+          <p class="masthead__lede">
+            Friends, companies, and people I admire: what they're building, their latest work, and where to follow them.
+          </p>
+        </div>
+        <p class="masthead__count" aria-hidden="true">
+          <span class="masthead__num">{pad(friends.length)}</span>
+          <span>Featured<br />{friends.length === 1 ? 'story' : 'stories'}</span>
+        </p>
+      </div>
+    </header>
+
+    <section class="stories container" aria-labelledby="featured">
+      <h2 id="featured" class="sr-only">Featured friends</h2>
+      <ol class="stories__list" role="list">
+        {friends.map((f, i) => (
+          <li class:list={['story', { 'story--flip': i % 2 === 1 }]}>
+            <figure class="story__media">
+              <div class="story__frame">
+                {f.photo ? (
+                  <img
+                    src={f.photo.src}
+                    alt={f.photo.alt}
+                    width={f.photo.width}
+                    height={f.photo.height}
+                    loading={i === 0 ? 'eager' : 'lazy'}
+                    decoding="async"
+                    style={f.photo.position ? `object-position: ${f.photo.position}` : undefined}
+                  />
+                ) : (
+                  <span class="story__placeholder" aria-hidden="true">{f.name.slice(0, 1)}</span>
+                )}
+                <span class="story__index" aria-hidden="true">{pad(i + 1)}</span>
+              </div>
+              {f.photo && <figcaption class="story__credit">{f.photo.credit}</figcaption>}
+            </figure>
+            <div class="story__body">
+              <p class="story__role">{f.role}</p>
+              <h3 class="story__name">
+                <a href={f.website.url} target="_blank" rel="noopener noreferrer">{f.name}</a>
+              </h3>
+              <p class="story__summary">{f.summary}</p>
+              {f.latest && (
+                <p class="story__latest">
+                  <span class="story__label">Latest</span>
+                  <span>
+                    {f.latest.text}
+                    {f.latest.link && (
+                      <> <a href={f.latest.link.url} target="_blank" rel="noopener noreferrer">{f.latest.link.label} →</a></>
+                    )}
+                  </span>
+                </p>
+              )}
+              <ul class="story__links" role="list" aria-label={`Links for ${f.name}`}>
+                <li><a class="chip chip--site" href={f.website.url} target="_blank" rel="noopener noreferrer">{f.website.label} ↗</a></li>
+                {f.socials.map((s) => (
+                  <li><a class="chip" href={s.url} target="_blank" rel="noopener noreferrer">{s.label} ↗</a></li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="container" aria-labelledby="submit">
+      <div class="cta">
+        <div class="cta__text">
+          <h2 id="submit" class="cta__title">Want to be featured?</h2>
+          <p class="cta__desc">Know someone building something worth following, or want to be featured here? Send me a short note.</p>
+        </div>
+        <button type="button" class="btn cta__btn" data-friends-open aria-haspopup="dialog" aria-controls="friends-dialog">
+          Submit a note <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="friends-dialog" class="fd" data-friends-dialog aria-labelledby="fd-h" aria-describedby="fd-p">
+    <div class="fd__card">
+      <button type="button" class="fd__close" data-friends-close aria-label="Close form">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+      <p class="fd__kicker">For friends</p>
+      <h2 id="fd-h" class="fd__title">Want to be featured?</h2>
+      <p id="fd-p" class="fd__intro">
+        Fill this in and I'll put your details together so you can copy them and send them to me on
+        <a href="https://www.linkedin.com/in/mulloymorrow" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        or <a href="https://x.com/thismulloy" target="_blank" rel="noopener noreferrer">X</a>. I review every request before adding anyone.
+      </p>
+      <form class="form" data-friends-form>
+        <div class="form__grid">
+          <div class="field">
+            <label for="fr-name">Name <span class="req" aria-hidden="true">*</span></label>
+            <input id="fr-name" name="name" type="text" required autocomplete="name" maxlength="120" />
+          </div>
+          <div class="field">
+            <label for="fr-email">Email <span class="req" aria-hidden="true">*</span></label>
+            <input id="fr-email" name="email" type="email" required autocomplete="email" maxlength="200" />
+          </div>
+          <div class="field">
+            <label for="fr-website">Website <span class="req" aria-hidden="true">*</span></label>
+            <input id="fr-website" name="website" type="url" required inputmode="url" placeholder="https://" maxlength="300" />
+          </div>
+          <div class="field">
+            <label for="fr-social">LinkedIn or social link <span class="req" aria-hidden="true">*</span></label>
+            <input id="fr-social" name="social" type="url" required inputmode="url" placeholder="https://" maxlength="300" />
+          </div>
+          <div class="field field--full">
+            <label for="fr-note">What you're building or your latest work <span class="opt">(optional)</span></label>
+            <textarea id="fr-note" name="note" rows="3" maxlength="800"></textarea>
+          </div>
+        </div>
+        <p class="form__fine">Fields marked * are required. Nothing is sent from this page; you choose where to send your details.</p>
+        <div class="form__actions">
+          <button type="submit" class="btn">Prepare my details</button>
+        </div>
+
+        <div class="result" data-friends-result hidden>
+          <label for="fr-out" class="result__label">Your details, ready to paste</label>
+          <textarea id="fr-out" data-friends-output rows="7" readonly></textarea>
+          <div class="form__actions">
+            <button type="button" class="btn" data-friends-copy>Copy details</button>
+            <a class="btn btn--ghost" href="https://www.linkedin.com/in/mulloymorrow" target="_blank" rel="noopener noreferrer">Open LinkedIn ↗</a>
+            <a class="btn btn--ghost" href="https://x.com/thismulloy" target="_blank" rel="noopener noreferrer">Open X ↗</a>
+          </div>
+          <p class="result__status" data-friends-status role="status" aria-live="polite"></p>
+        </div>
+      </form>
+      <noscript>
+        <p class="fd__intro">
+          This form needs JavaScript. Without it, send your name, email, website, LinkedIn or social link, and what
+          you're building to me on <a href="https://www.linkedin.com/in/mulloymorrow" target="_blank" rel="noopener noreferrer">LinkedIn</a>.
+        </p>
+      </noscript>
+    </div>
+  </dialog>
+
+  <Footer />
+</Layout>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('dialog[data-friends-dialog]');
+  const opener = document.querySelector<HTMLButtonElement>('[data-friends-open]');
+
+  if (dialog && opener && typeof dialog.showModal === 'function') {
+    let returnFocus: HTMLElement | null = null;
+
+    const open = () => {
+      returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : opener;
+      dialog.showModal();
+      document.documentElement.classList.add('fd-lock');
+      dialog.querySelector<HTMLInputElement>('#fr-name')?.focus({ preventScroll: true });
+    };
+    const close = () => dialog.close();
+
+    opener.addEventListener('click', open);
+    dialog.querySelectorAll<HTMLElement>('[data-friends-close]').forEach((b) => b.addEventListener('click', close));
+
+    // Click on the backdrop (outside the card) closes it.
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) close();
+    });
+
+    dialog.addEventListener('close', () => {
+      document.documentElement.classList.remove('fd-lock');
+      (returnFocus && document.contains(returnFocus) ? returnFocus : opener).focus({ preventScroll: true });
+    });
+  }
+
+  const form = document.querySelector<HTMLFormElement>('form[data-friends-form]');
+  if (form) {
+    const result = form.querySelector<HTMLElement>('[data-friends-result]')!;
+    const output = form.querySelector<HTMLTextAreaElement>('[data-friends-output]')!;
+    const status = form.querySelector<HTMLElement>('[data-friends-status]')!;
+    const copyBtn = form.querySelector<HTMLButtonElement>('[data-friends-copy]')!;
+    const val = (name: string) =>
+      (form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement | null)?.value.trim() ?? '';
+
+    const build = () => {
+      const lines = [
+        'Friends page submission (mulloymorrow.com/friends/)',
+        `Name: ${val('name')}`,
+        `Email: ${val('email')}`,
+        `Website: ${val('website')}`,
+        `LinkedIn or social: ${val('social')}`,
+      ];
+      const note = val('note');
+      if (note) lines.push(`What I'm building / latest work: ${note}`);
+      return lines.join('\n');
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      output.value = build();
+      result.hidden = false;
+      status.textContent = 'Details ready. Copy them and send them to me on LinkedIn or X.';
+      output.focus();
+      output.select();
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      output.value = build();
+      try {
+        await navigator.clipboard.writeText(output.value);
+        status.textContent = 'Copied. Paste it into a message to me on LinkedIn or X.';
+      } catch {
+        output.focus();
+        output.select();
+        status.textContent = 'Select the text above and copy it, then send it to me on LinkedIn or X.';
+      }
+    });
+  }
+</script>
+
+<style>
+  .friends { padding-bottom: var(--space-16); }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+  /* Masthead */
+  .masthead { padding-top: var(--space-12); padding-bottom: var(--space-8); border-bottom: 3px solid var(--ln-rule-strong); }
+  .breadcrumb { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--ln-muted); margin-bottom: var(--space-6); }
+  .breadcrumb a { color: var(--ln-ink); text-decoration: underline; text-underline-offset: 3px; }
+  .masthead__row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-6) var(--space-10); }
+  .masthead__intro { flex: 1 1 520px; min-width: 0; }
+  .masthead__kicker { margin: 0 0 var(--space-3); font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ln-accent-text); }
+  .masthead__title { margin: 0; font-family: var(--font-heading); font-weight: 400; font-size: clamp(2.75rem, 8vw, 5.75rem); line-height: 0.95; text-transform: uppercase; color: var(--ln-ink); }
+  .masthead__hl { background: #ff6a2b; color: #13302f; padding: 0 0.12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .masthead__lede { margin: var(--space-5) 0 0; font-size: 1.25rem; line-height: 1.55; color: var(--ln-ink-soft); max-width: 600px; }
+  .masthead__count { margin: 0; display: flex; align-items: center; gap: 12px; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ln-muted); line-height: 1.4; }
+  .masthead__num { font-family: var(--font-heading); font-size: 3.5rem; letter-spacing: 0; color: var(--ln-ink); line-height: 1; }
+
+  /* Stories */
+  .stories { padding-top: var(--space-4); }
+  .stories__list { list-style: none; margin: 0; padding: 0; }
+  .story { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 72px); align-items: center; padding: clamp(40px, 7vw, 88px) 0; border-bottom: 1.5px solid var(--ln-rule); }
+  .story--flip { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+  .story--flip .story__media { order: 2; }
+  .story__media { margin: 0; min-width: 0; }
+  .story__frame { position: relative; border: 1.5px solid var(--ln-rule-strong); background: var(--ln-sleeve); box-shadow: 12px 12px 0 var(--ln-rule-strong); overflow: visible; }
+  .story--flip .story__frame { box-shadow: -12px 12px 0 #ff6a2b; }
+  .story__frame img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+  .story__placeholder { display: grid; place-items: center; aspect-ratio: 4 / 5; font-family: var(--font-heading); font-size: 6rem; color: var(--ln-ink); }
+  .story__index { position: absolute; left: -1.5px; top: -1.5px; padding: 6px 12px; background: #ff6a2b; color: #13302f; font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.1em; border-right: 1.5px solid var(--ln-rule-strong); border-bottom: 1.5px solid var(--ln-rule-strong); }
+  .story--flip .story__index { left: auto; right: -1.5px; border-right: 0; border-left: 1.5px solid var(--ln-rule-strong); }
+  .story__credit { margin: 22px 0 0; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ln-muted); text-align: right; }
+  .story--flip .story__credit { text-align: left; }
+
+  .story__body { min-width: 0; }
+  .story__role { margin: 0 0 var(--space-3); font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ln-accent-text); }
+  .story__name { margin: 0 0 var(--space-5); font-family: var(--font-heading); font-weight: 400; font-size: clamp(2.25rem, 4.6vw, 3.75rem); line-height: 0.98; text-transform: uppercase; }
+  .story__name a { color: var(--ln-ink); text-decoration: none; }
+  .story__name a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+  .story__summary { margin: 0; font-size: 1.15rem; line-height: 1.65; color: var(--ln-ink-soft); max-width: 56ch; }
+  .story__latest { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; margin: var(--space-5) 0 0; padding-top: var(--space-4); border-top: 1.5px solid var(--ln-rule); color: var(--ln-ink-soft); line-height: 1.6; max-width: 60ch; }
+  .story__latest a { color: var(--ln-accent-text); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+  .story__label { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ln-muted); padding-top: 0.25em; }
+  .story__links { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .chip { display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; border: 1.5px solid var(--ln-rule-strong); border-radius: 999px; color: var(--ln-ink); font-size: 0.92rem; font-weight: 500; text-decoration: none; }
+  .chip:hover { background: var(--ln-ink); color: var(--ln-paper); }
+  .chip--site { background: var(--ln-ink); color: var(--ln-paper); }
+  .chip--site:hover { background: #ff6a2b; color: #13302f; border-color: #ff6a2b; }
+
+  /* Compact CTA */
+  .cta { margin-top: clamp(40px, 6vw, 72px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-5) var(--space-8); padding: var(--space-6) var(--space-8); background: var(--ln-sleeve); border: 1.5px solid var(--ln-rule-strong); border-left: 8px solid #ff6a2b; }
+  .cta__text { flex: 1 1 380px; min-width: 0; }
+  .cta__title { margin: 0 0 6px; font-family: var(--font-body); font-weight: 700; font-size: 1.3rem; text-transform: none; color: var(--ln-ink); }
+  .cta__desc { margin: 0; color: var(--ln-ink-soft); line-height: 1.55; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border: 1.5px solid var(--ln-ink); border-radius: 999px; background: var(--ln-ink); color: var(--ln-paper); font: 700 1rem var(--font-body); text-decoration: none; cursor: pointer; }
+  .btn:hover { background: #ff6a2b; border-color: #ff6a2b; color: #13302f; }
+  .btn--ghost { background: transparent; color: var(--ln-ink); }
+  .btn--ghost:hover { color: #13302f; }
+
+  /* Modal */
+  :global(html.fd-lock) { overflow: hidden; }
+  .fd { width: min(640px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 1.5px solid var(--ln-rule-strong); background: var(--ln-paper); color: var(--ln-ink); box-shadow: 10px 10px 0 #ff6a2b; overflow: auto; }
+  .fd::backdrop { background: rgba(8, 26, 25, 0.72); }
+  .fd__card { position: relative; padding: clamp(24px, 4vw, 40px); }
+  .fd__close { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 40px; height: 40px; border: 1.5px solid var(--ln-rule-strong); border-radius: 999px; background: transparent; color: var(--ln-ink); cursor: pointer; }
+  .fd__close:hover { background: var(--ln-ink); color: var(--ln-paper); }
+  .fd__kicker { margin: 0 0 8px; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ln-accent-text); }
+  .fd__title { margin: 0 48px var(--space-3) 0; font-family: var(--font-heading); font-weight: 400; font-size: clamp(1.6rem, 4vw, 2.1rem); line-height: 1.05; text-transform: uppercase; color: var(--ln-ink); }
+  .fd__intro { margin: 0 0 var(--space-5); color: var(--ln-ink-soft); line-height: 1.55; font-size: 0.98rem; }
+  .fd__intro a { color: var(--ln-accent-text); text-decoration: underline; text-underline-offset: 3px; }
+
+  .form__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+  .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .field--full { grid-column: 1 / -1; }
+  .field label { font-weight: 700; font-size: 0.95rem; color: var(--ln-ink); }
+  .req { color: var(--ln-accent-text); }
+  .opt { font-weight: 400; color: var(--ln-muted); }
+  .field input, .field textarea, .result textarea { width: 100%; box-sizing: border-box; min-height: 46px; padding: 10px 14px; border: 1.5px solid var(--ln-rule-strong); background: var(--ln-card); color: var(--ln-ink); font: 400 16px var(--font-body); border-radius: 0; }
+  .field textarea, .result textarea { resize: vertical; line-height: 1.5; }
+  .field input::placeholder { color: var(--ln-muted); }
+  .field input:focus-visible, .field textarea:focus-visible, .result textarea:focus-visible, .fd__close:focus-visible { outline: 3px solid #ff6a2b; outline-offset: 2px; }
+  .form__fine { margin: var(--space-4) 0 0; font-size: 0.85rem; color: var(--ln-muted); }
+  .form__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
+  .result { margin-top: var(--space-5); padding-top: var(--space-5); border-top: 1.5px solid var(--ln-rule); }
+  .result[hidden] { display: none; }
+  .result__label { display: block; margin-bottom: 6px; font-weight: 700; color: var(--ln-ink); }
+  .result textarea { font-family: var(--font-mono); font-size: 0.88rem; }
+  .result__status { margin: var(--space-3) 0 0; min-height: 1.5em; color: var(--ln-ink-soft); font-size: 0.95rem; }
+
+  @media (max-width: 820px) {
+    .story, .story--flip { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .story--flip .story__media { order: 0; }
+    .story__frame { margin-right: 12px; }
+    .story--flip .story__frame { margin-right: 0; margin-left: 12px; }
+    .story__frame img { aspect-ratio: 4 / 3; }
+  }
+  @media (max-width: 640px) {
+    .form__grid { grid-template-columns: minmax(0, 1fr); }
+    .cta { padding: var(--space-5); }
+    .cta__btn { width: 100%; }
+    .fd { box-shadow: 6px 6px 0 #ff6a2b; }
+  }
+</style>

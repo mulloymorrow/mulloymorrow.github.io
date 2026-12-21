@@ -14,6 +14,7 @@ export const pages = [
   { name: 'philosophy', path: '/philosophy/' },
   { name: 'ai-mulloy', path: '/ai-mulloy/' },
   { name: 'beyond', path: '/beyond/' },
+  { name: 'friends', path: '/friends/' },
   { name: 'work', path: '/work/' },
   { name: 'trellis', path: '/work/trellis-longitudinal-home/' },
   { name: 'blog-business-model', path: '/blog/read-the-business-model-before-the-privacy-policy/' },
