@@ -55,11 +55,11 @@ export const friends: Friend[] = [
     ],
     photo: {
       src: '/friends/demian-reidel.webp',
-      alt: 'Demian Reidel seated at a table in a yellow room, mid-conversation, a glass in his hand',
-      width: 1400,
-      height: 799,
-      position: '50% 30%',
-      credit: 'Photo: demianreidel.com',
+      alt: 'Portrait of Demian Reidel smiling, wearing a dark jacket over an open white shirt, against a light stone wall',
+      width: 757,
+      height: 953,
+      position: '50% 20%',
+      credit: 'Photo: World Economic Forum',
     },
   },
   {
@@ -69,8 +69,8 @@ export const friends: Friend[] = [
       'Cetadora is Shayla\'s full-service design studio for branding, data visualization, merchandise, and 1:1 mentorship, created to uplift communities, researchers, non-profits, creators, healers, and businesses working towards a more harmonic Earth.',
     website: { label: 'cetadora.com', url: 'https://www.cetadora.com/' },
     latest: {
-      text: 'The FW26 capsule, including the "Remember Who You Are" Mineral Wash Tee, designed on Vancouver Island.',
-      link: { label: 'Shop Cetadora', url: 'https://www.cetadora.com/shop' },
+      text: 'Quantum Leap Lookbook Template + Free Wallpaper: a 40-page editable Canva template by Shayla, built to feel and look like a lookbook for your future.',
+      link: { label: 'See the template', url: 'https://stan.store/cetadora/p/quantum-leap-template' },
     },
     socials: [
       { label: 'Instagram', url: 'https://www.instagram.com/cetadora' },
