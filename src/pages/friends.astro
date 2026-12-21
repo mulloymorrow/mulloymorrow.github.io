@@ -60,16 +60,16 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <div class="masthead__row">
         <div class="masthead__intro">
           <p class="masthead__kicker">The friends issue</p>
-          <h1 class="masthead__title">Friends <span class="masthead__hl">&amp; people to follow</span></h1>
-          <p class="masthead__lede">
-            Friends, companies, and people I admire: what they're building, their latest work, and where to follow them.
-          </p>
+          <h1 class="masthead__title"><span class="masthead__hl">Friends</span></h1>
         </div>
         <p class="masthead__count" aria-hidden="true">
           <span class="masthead__num">{pad(friends.length)}</span>
           <span>Featured<br />{friends.length === 1 ? 'story' : 'stories'}</span>
         </p>
       </div>
+      <p class="masthead__lede">
+        Friends, companies, and people I admire: what they're building, their latest work, and where to follow them.
+      </p>
     </header>
 
     <section class="stories container" aria-labelledby="featured">
@@ -1030,5 +1030,66 @@ const pad = (n: number) => String(n).padStart(2, '0');
     .cta { padding: var(--space-5); }
     .cta__btn { width: 100%; }
     .fd { box-shadow: 6px 6px 0 #ff6a2b; }
+  }
+
+  /* ----------------------------------------------------------------
+     Above-the-fold header: a one-line "FRIENDS" title and a compact
+     masthead so the carousel spread is visible on first paint.
+     ---------------------------------------------------------------- */
+  .masthead { padding-top: 18px; padding-bottom: 12px; }
+  .breadcrumb { margin-bottom: 8px; }
+  .masthead__row { flex-wrap: nowrap; align-items: flex-end; gap: 8px 28px; }
+  .masthead__intro { flex: 1 1 auto; }
+  .masthead__kicker { margin: 0 0 4px; font-size: 0.72rem; }
+  .masthead__title { font-size: clamp(2.5rem, 4.6vw, 3.75rem); line-height: 0.92; white-space: nowrap; }
+  .masthead__lede { margin: 8px 0 0; font-size: 1.02rem; line-height: 1.4; max-width: none; }
+  .masthead__count { flex: none; }
+  .masthead__num { font-size: 2.35rem; }
+  .stories { padding-top: 0; }
+
+  @media (min-width: 821px) {
+    .carousel .story {
+      padding-top: clamp(14px, 2.2vh, 24px);
+      padding-bottom: clamp(10px, 1.8vh, 18px);
+      align-items: center;
+    }
+    .carousel .story__frame { width: fit-content; max-width: 100%; margin-inline: auto; }
+    .carousel .story__frame img,
+    .carousel .story__placeholder {
+      width: auto;
+      max-width: 100%;
+      height: min(46vh, 400px);
+      margin-inline: auto;
+    }
+    .story__credit { margin-top: 12px; }
+    .story__name { margin-bottom: var(--space-3); font-size: clamp(2rem, 3.6vw, 3.1rem); }
+    .story__summary { font-size: 1.05rem; line-height: 1.5; }
+    .story__latest { margin-top: var(--space-3); padding-top: var(--space-3); line-height: 1.45; }
+    .story__links { margin-top: var(--space-4); }
+    .carousel__viewport { padding-top: 8px; }
+    .carousel__controls { padding: 8px 0 10px; }
+    .carousel__nav { width: 44px; height: 44px; }
+  }
+
+  /* Shorter laptop viewports (e.g. 1280×800): keep the spread and controls above the fold. */
+  @media (min-width: 821px) and (max-height: 860px) {
+    .masthead { padding-top: 14px; padding-bottom: 10px; }
+    .carousel .story__frame img,
+    .carousel .story__placeholder { height: min(42vh, 340px); }
+    .carousel .story { padding-top: 12px; padding-bottom: 8px; }
+  }
+
+  @media (max-width: 820px) {
+    .masthead { padding-top: 14px; padding-bottom: 10px; }
+    .breadcrumb { margin-bottom: 6px; }
+    .masthead__title { font-size: clamp(2.35rem, 11vw, 3rem); }
+    .masthead__lede { font-size: 0.95rem; line-height: 1.4; margin-top: 6px; }
+    .masthead__num { font-size: 2rem; }
+    .masthead__count { font-size: 0.68rem; }
+    .carousel .story { padding: 16px 0 14px; gap: 16px; }
+    .carousel .story__frame img { aspect-ratio: 5 / 4; max-height: 230px; }
+    .story__credit { margin-top: 10px; }
+    .story__role { margin-bottom: 6px; }
+    .story__name { margin-bottom: 10px; }
   }
 </style>
