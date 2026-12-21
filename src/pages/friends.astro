@@ -60,7 +60,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <div class="masthead__row">
         <div class="masthead__intro">
           <p class="masthead__kicker">The friends issue</p>
-          <h1 class="masthead__title"><span class="masthead__hl">Heart <span class="masthead__amp">&amp;</span> Rigor</span></h1>
+          <h1 class="masthead__title"><span class="masthead__hl masthead__hl--heart">Heart</span> <span class="masthead__amp">&amp;</span> <span class="masthead__hl masthead__hl--rigor">Rigor</span></h1>
         </div>
         <p class="masthead__count" aria-hidden="true">
           <span class="masthead__num">{pad(friends.length)}</span>
@@ -615,6 +615,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .masthead__title { margin: 0; font-family: var(--font-heading); font-weight: 400; font-size: clamp(2.75rem, 8vw, 5.75rem); line-height: 0.95; text-transform: uppercase; color: var(--ln-ink); }
   .masthead__amp { font-family: Georgia, 'Iowan Old Style', 'Times New Roman', serif; font-style: italic; font-weight: 400; text-transform: none; padding: 0 0.02em; }
   .masthead__hl { background: #ff6a2b; color: #13302f; padding: 0 0.12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  /* Two-tone title: Heart in warm terracotta, Rigor in a cool slate block, echoing the two spread themes. */
+  .masthead__hl--heart { background: #8a3b22; color: #f2ece0; padding: 0 0.12em; }
+  .masthead__hl--rigor { background: #2f4a5e; color: #f2ece0; padding: 0 0.12em; }
+  .masthead__title .masthead__amp { color: var(--ln-ink); }
+  :global(html.style-liner:not(.theme-warm)) .masthead__hl--heart { background: #f2b08a; color: #0e2524; }
+  :global(html.style-liner:not(.theme-warm)) .masthead__hl--rigor { background: #a9c3d6; color: #0e2524; }
   .masthead__lede { margin: var(--space-5) 0 0; font-size: 1.25rem; line-height: 1.55; color: var(--ln-ink-soft); max-width: 600px; }
   .masthead__count { margin: 0; display: flex; align-items: center; gap: 12px; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ln-muted); line-height: 1.4; }
   .masthead__num { font-family: var(--font-heading); font-size: 3.5rem; letter-spacing: 0; color: var(--ln-ink); line-height: 1; }
