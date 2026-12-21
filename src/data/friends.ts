@@ -2,16 +2,29 @@
  * Friends, companies, and people worth following, shown on /friends/.
  * To add someone, add an object to this array. Every detail and link should come
  * from the person's own site or profile; don't fill in anything unverified.
+ * Photos are saved under public/friends/ (downloaded from the person's own site).
  */
 export interface FriendLink {
   label: string;
   url: string;
 }
 
+export interface FriendPhoto {
+  /** Path under public/, e.g. "/friends/demian-reidel.webp". */
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  /** CSS object-position for cropping, e.g. "50% 30%". */
+  position?: string;
+  /** Where the photo came from, shown as a small credit line. */
+  credit: string;
+}
+
 export interface Friend {
-  /** Person or company name shown as the card heading. */
+  /** Person or company name shown as the story heading. */
   name: string;
-  /** Short role or description line under the name. */
+  /** Short role or description line above the name. */
   role: string;
   /** One or two sentences on who they are and what they're building. */
   summary: string;
@@ -21,6 +34,8 @@ export interface Friend {
   latest?: { text: string; link?: FriendLink };
   /** Public social profiles linked from their own site. */
   socials: FriendLink[];
+  /** Editorial photo from their own site. */
+  photo?: FriendPhoto;
 }
 
 export const friends: Friend[] = [
@@ -38,6 +53,14 @@ export const friends: Friend[] = [
       { label: 'LinkedIn', url: 'https://www.linkedin.com/in/demianreidel/' },
       { label: 'X', url: 'https://x.com/dreidel1' },
     ],
+    photo: {
+      src: '/friends/demian-reidel.webp',
+      alt: 'Demian Reidel seated at a table in a yellow room, mid-conversation, a glass in his hand',
+      width: 1400,
+      height: 799,
+      position: '50% 30%',
+      credit: 'Photo: demianreidel.com',
+    },
   },
   {
     name: 'Cetadora',
@@ -53,5 +76,13 @@ export const friends: Friend[] = [
       { label: 'Instagram', url: 'https://www.instagram.com/cetadora' },
       { label: 'LinkedIn (Shayla)', url: 'https://www.linkedin.com/in/shaylaauld/' },
     ],
+    photo: {
+      src: '/friends/cetadora.webp',
+      alt: 'Shayla Auld, founder of Cetadora, seated and smiling in a white T-shirt printed "The Year of Me / The End of The Hustle"',
+      width: 1200,
+      height: 1800,
+      position: '50% 25%',
+      credit: 'Photo: cetadora.com',
+    },
   },
 ];
