@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Footer from '../components/Footer.astro';
 import { friends } from '../data/friends';
 
-const title = 'Heart & Rigor: Friends & People to Follow | Mulloy Morrow';
+const title = 'Reason & Rhythm: Friends & People to Follow | Mulloy Morrow';
 const description =
   "Friends, companies, and people worth following: their websites, what they're building, and where to find them on socials. Friends can ask to be featured with a short form.";
 const canonicalUrl = new URL('/friends/', Astro.site).toString();
@@ -50,6 +50,9 @@ const schema = {
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <Layout title={title} description={description} canonicalUrl={canonicalUrl}>
+  <Fragment slot="head">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
+  </Fragment>
   <script type="application/ld+json" set:html={JSON.stringify(schema)} slot="head" />
 
   <main class="friends">
@@ -60,7 +63,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <div class="masthead__row">
         <div class="masthead__intro">
           <p class="masthead__kicker">The friends issue</p>
-          <h1 class="masthead__title"><span class="masthead__hl masthead__hl--heart">Heart</span> <span class="masthead__amp">&amp;</span> <span class="masthead__hl masthead__hl--rigor">Rigor</span></h1>
+          <h1 class="masthead__title masthead__title--voices"><span class="voice--reason">Reason</span> <span class="voice--amp">&amp;</span> <span class="voice--rhythm">Rhythm</span></h1>
         </div>
         <p class="masthead__count" aria-hidden="true">
           <span class="masthead__num">{pad(friends.length)}</span>
@@ -68,7 +71,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
         </p>
       </div>
       <p class="masthead__lede">
-        Friends, companies, and people I admire: what they're building, their latest work, and where to follow them.
+        Two ways to build, the method and the heart, and the friends who live by each.
       </p>
     </header>
 
@@ -613,14 +616,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .masthead__intro { flex: 1 1 520px; min-width: 0; }
   .masthead__kicker { margin: 0 0 var(--space-3); font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ln-accent-text); }
   .masthead__title { margin: 0; font-family: var(--font-heading); font-weight: 400; font-size: clamp(2.75rem, 8vw, 5.75rem); line-height: 0.95; text-transform: uppercase; color: var(--ln-ink); }
-  .masthead__amp { font-family: Georgia, 'Iowan Old Style', 'Times New Roman', serif; font-style: italic; font-weight: 400; text-transform: none; padding: 0 0.02em; }
   .masthead__hl { background: #ff6a2b; color: #13302f; padding: 0 0.12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-  /* Two-tone title: Heart in warm terracotta, Rigor in a cool slate block, echoing the two spread themes. */
-  .masthead__hl--heart { background: #8a3b22; color: #f2ece0; padding: 0 0.12em; }
-  .masthead__hl--rigor { background: #2f4a5e; color: #f2ece0; padding: 0 0.12em; }
-  .masthead__title .masthead__amp { color: var(--ln-ink); }
-  :global(html.style-liner:not(.theme-warm)) .masthead__hl--heart { background: #f2b08a; color: #0e2524; }
-  :global(html.style-liner:not(.theme-warm)) .masthead__hl--rigor { background: #a9c3d6; color: #0e2524; }
   .masthead__lede { margin: var(--space-5) 0 0; font-size: 1.25rem; line-height: 1.55; color: var(--ln-ink-soft); max-width: 600px; }
   .masthead__count { margin: 0; display: flex; align-items: center; gap: 12px; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ln-muted); line-height: 1.4; }
   .masthead__num { font-family: var(--font-heading); font-size: 3.5rem; letter-spacing: 0; color: var(--ln-ink); line-height: 1; }
@@ -1103,4 +1099,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
     .story__role { margin-bottom: 6px; }
     .story__name { margin-bottom: 10px; }
   }
+  /* Title in two voices: Reason (structure, slate sans) then Rhythm (feeling, terracotta italic serif). */
+  .masthead__title--voices { text-transform: none; display: flex; align-items: baseline; gap: 0.22em; padding-bottom: 0.14em; }
+  .voice--reason { font-family: var(--font-heading); text-transform: uppercase; color: #2f4a5e; }
+  .voice--amp, .voice--rhythm { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: 0; }
+  .voice--amp { color: #ff6a2b; font-size: 1.15em; line-height: 0.8; }
+  .voice--rhythm { color: #8a3b22; font-size: 1.32em; line-height: 0.8; }
+  :global(html.style-liner:not(.theme-warm)) .voice--reason { color: #a9c3d6; }
+  :global(html.style-liner:not(.theme-warm)) .voice--rhythm { color: #f2b08a; }
 </style>
