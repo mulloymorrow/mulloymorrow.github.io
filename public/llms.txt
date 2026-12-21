@@ -1,6 +1,6 @@
 # Mulloy Morrow
 
-> Mulloy Morrow is Founding CTO at Trellis Health (since August 2026), where he leads product and engineering for a maternal and family health platform and builds multi-agent LLM systems. He formerly led Spotify's Home personalization org for 600M+ users, founded the data and ML teams at OfferUp, and was a founding ML engineer at Compass. He also offers AI consulting and advisory, including his latest consulting and advisory work with Parenity (https://parenity.app), a Duolingo for (pre-)parent education.
+> Mulloy Morrow is Founding CTO at Trellis Health (since August 2026), a 2.5-person team where he owns tech and engineering decisions and shares product decisions with the CEO, and where he builds multi-agent LLM systems for a maternal and family health platform. He formerly led Spotify's Home personalization org for 600M+ users, founded the data and ML teams at OfferUp, and was a founding ML engineer at Compass. He also offers AI consulting and advisory, including his latest consulting and advisory work with Parenity (https://parenity.app), a Duolingo for (pre-)parent education.
 
 Mulloy holds an M.S. in Intelligent Systems, Robotics and Control from UC San Diego. His writing covers AI agents, generative AI safety in regulated industries, recommendation systems, personalization, and human-centered AI.
 

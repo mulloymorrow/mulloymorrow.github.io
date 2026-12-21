@@ -8,7 +8,7 @@ export const experiences: any[] = [
     companyUrl: "https://www.jointrellishealth.com/",
     role: "Founding CTO",
     period: "August 2026 - Present",
-    summary: "Lead all product and engineering for a maternal and family health platform: consumer app, health system platform, and lab ordering system.",
+    summary: "Trellis is a 2.5-person team where I own tech and engineering decisions and share product decisions with the CEO. We build a maternal and family health platform: consumer app, health system platform, and lab ordering system.",
     highlights: [
       "Built a multi-agent development system in which persona agents with distinct contexts move work through shared engineering, legal, and visual QA registries, from design to production.",
       "Architecting a HIPAA-compliant agentic health assistant that books appointments, sets reminders, and builds care cards for the whole family, with role-based access for parents, co-guardians, and teens.",
